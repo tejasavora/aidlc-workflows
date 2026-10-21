@@ -70,8 +70,8 @@ const manifest: HarnessManifest = {
 
   // core/<src> → .devin/<dst>. Devin keeps every core dir name, exactly like
   // Claude: the method itself lives at the workspace-root
-  // aidlc/spaces/default/memory/ and reaches ambient context through the
-  // always-on AGENTS.md (Devin's primary rules file), not through a copy in here.
+  // aidlc/spaces/<space>/memory/ and reaches ambient context through the
+  // always-on .devin/rules/aidlc.md pointer, not through a copy in here.
   coreDirs: [
     { src: "tools", dst: "tools" },
     { src: "aidlc-common", dst: "aidlc-common" },
@@ -90,9 +90,15 @@ const manifest: HarnessManifest = {
     // The orchestrator skill. Devin discovers .devin/skills/<name>/SKILL.md.
     { src: "skills/aidlc/SKILL.md", dst: "skills/aidlc/SKILL.md" },
     { src: "skills/aidlc/question-rendering.md", dst: "skills/aidlc/question-rendering.md" },
+    // 2.11 split the conductor: the composer gate and the generated scope and
+    // stage tables live beside SKILL.md (the packager regenerates tables.md).
+    { src: "skills/aidlc/composer.md", dst: "skills/aidlc/composer.md" },
+    { src: "skills/aidlc/tables.md", dst: "skills/aidlc/tables.md" },
     // The method pointer: an always-on Devin rule naming the layered method
-    // files (Devin expands no @-imports). aidlc-includes.ts re-points it on a
-    // space switch, the way it re-points Cursor's rules/*.mdc.
+    // files (Devin expands no @-imports). It names aidlc/active-memory/, the
+    // engine's git-ignored copy of the active space's memory, so it is the same
+    // file for every teammate and a space switch rewrites nothing tracked
+    // (aidlc-includes.ts refreshActiveMemory), exactly like Cursor's rules/*.mdc.
     { src: "rules-aidlc.md", dst: "rules/aidlc.md" },
     { src: "dot-gitignore", dst: ".gitignore", projectRoot: true },
     // Scoped permission allowlist for the framework's own deterministic tools.

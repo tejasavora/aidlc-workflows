@@ -450,9 +450,10 @@ describe("t266 conversation-language rule layer", () => {
           // @-import expansion, so the lines are a named POINTER the conductor
           // is instructed to read rather than content the host injects. The
           // path must still be named here, and the read instruction below is
-          // what makes the pointer load-bearing.
+          // what makes the pointer load-bearing. Like Cursor's, it names the
+          // engine's copy of the active space's memory.
           surface = join(harness.engineRoot, "rules", "aidlc.md");
-          required = `${MEMORY_DIR}/org.md`;
+          required = `- ${COPY_DIR}/org.md`;
           break;
         case "kiro-steering":
           // The IDE's real surface: an always-included steering file that

@@ -116,9 +116,14 @@ describe("devin distribution shape", () => {
     // ships byte-identical, so Devin's method pointer cannot live there.
     const rule = readFileSync(join(TREE, "rules", "aidlc.md"), "utf-8");
     expect(rule).toMatch(/^---\n[\s\S]*?^trigger: always_on$[\s\S]*?\n---\n/m);
-    const pointers = rule.split("\n").filter((l) => l.startsWith("- aidlc/spaces/default/memory/"));
+    // 2.11: every include reads aidlc/active-memory/ (the engine's git-ignored
+    // copy of the ACTIVE space's memory), never a space-specific path, so a
+    // space switch changes no tracked file.
+    const pointers = rule.split("\n").filter((l) => l.startsWith("- aidlc/active-memory/"));
     expect(pointers.length).toBe(7); // org, team, project + 4 phases
-    expect(pointers).toContain("- aidlc/spaces/default/memory/org.md");
+    expect(pointers).toContain("- aidlc/active-memory/org.md");
+    expect(rule.split("\n").filter((l) => /^- aidlc\/spaces\//.test(l))).toEqual([]);
+    expect(readFileSync(join(TREE, "..", ".gitignore"), "utf-8")).toContain("aidlc/active-memory/");
     const onboarding = readFileSync(join(TREE, "rules", "aidlc-onboarding.md"), "utf-8");
     expect(onboarding).toMatch(/^---\n[\s\S]*?^trigger: always_on$/m);
     expect(readFileSync(join(DIST, "AGENTS.md"), "utf-8"))

@@ -22,6 +22,7 @@ const TREES: ReadonlyArray<readonly [string, string, string]> = [
   ["kiro-ide", ".kiro", "Kiro IDE"],
   ["codex", ".codex", "Codex CLI"],
   ["cursor", ".cursor", "Cursor"],
+  ["devin", ".devin", "Devin"],
   ["opencode", ".aidlc", "opencode"],
   ["copilot", ".aidlc", "GitHub Copilot"],
 ];
@@ -161,7 +162,7 @@ describe("t-own-harness-bindings", () => {
 
   test("a binding run that is missing a tool fails the build", async () => {
     const { keepOwnHarnessBindings } = await import("../../scripts/harness-bindings.ts");
-    const partial = TOOLS.slice(0, 6).map((tool) => `### ${tool}\n\n${tool} body.\n`).join("\n");
+    const partial = TOOLS.slice(0, -1).map((tool) => `### ${tool}\n\n${tool} body.\n`).join("\n");
     expect(() => keepOwnHarnessBindings(`## Bindings\n\n${partial}`, "claude", "partial.md"))
       .toThrow("missing GitHub Copilot");
     expect(() => keepOwnHarnessBindings("### Cursor\n\nalone\n\n### Next\n", "cursor", "lone.md"))

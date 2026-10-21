@@ -425,6 +425,12 @@ If `directive.reviewer` is present, invoke the reviewer as a sub-agent (via the 
 
 ---
 
+### Devin
+
+If `directive.reviewer` is present, invoke the reviewer as a sub-agent (via a foreground `run_subagent` call (leave `is_background` unset, so its completion is recorded) with `profile` set to the reviewer agent).
+
+---
+
 ### opencode
 
 If `directive.reviewer` is present, invoke the reviewer as a sub-agent (via the `task` tool targeting the reviewer agent).

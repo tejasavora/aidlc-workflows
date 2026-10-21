@@ -11029,10 +11029,10 @@ function prepareModelsSection(
       harness,
       current,
     );
-    // On Cursor and GitHub Copilot the session sets every agent's model and
+    // On Cursor, GitHub Copilot and Devin the session (Devin: the org default) sets every agent's model and
     // effort, so a clean check names the session, as doctor does, not the
     // recorded policy.
-    const sessionSet = harness === "cursor" || harness === "copilot";
+    const sessionSet = harness === "cursor" || harness === "copilot" || harness === "devin";
     emitResult(
       drift.length === 0
         ? success(
