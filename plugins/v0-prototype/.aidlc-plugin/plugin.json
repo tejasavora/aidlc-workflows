@@ -1,0 +1,17 @@
+{
+  "name": "v0-prototype",
+  "version": "0.1.0",
+  "description": "Turns the product owner's Figma screens into a clickable v0 prototype as an AI-DLC Ideation stage, and feeds the product owner's click-through findings into Requirements Analysis and Refined Mockups.",
+  "author": {
+    "name": "Tejas Vora"
+  },
+  "dependencies": [
+    "core"
+  ],
+  "aidlc": {
+    "contributes": {
+      "stages": "stages/",
+      "overlays": "contributions/"
+    }
+  }
+}
