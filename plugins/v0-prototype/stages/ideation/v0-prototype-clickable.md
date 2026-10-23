@@ -108,6 +108,12 @@ change request means: adjust and ask again.
   blocking call can time out. Then poll `chats_getPreview` (about every 30
   seconds) until it returns a preview, and read the last assistant message with
   `messages_list` for what v0 reports it built.
+- While polling, check the last assistant message with `messages_list`. When
+  it stopped to ask for a permission (for example to use its Figma tool) or a
+  question (`finishReason` `tool-calls` with no further progress), tell the
+  person exactly what v0 asks. They approve it in the v0 chat, or say yes here
+  and you pass that answer with `messages_resolveAsync`. Never approve on the
+  person's behalf.
 - Message: the frame links with their screen names; "Recreate these screens as
   one clickable app. Every flow below must click through end to end." followed
   by the flows; the states, each reachable from the app (add a small state
