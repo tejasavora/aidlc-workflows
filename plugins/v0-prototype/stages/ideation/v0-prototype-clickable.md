@@ -78,10 +78,12 @@ Follow stage-protocol.md question flow.
 
 ### Step 3: Check the v0 Connection
 
-- Confirm this session has the v0 MCP tools (`chats_create`, `messages_send`,
-  `chats_getUrl`, `chats_getPreview`). If they are missing, stop and tell the
-  person how to connect: `claude mcp add --transport http v0 https://v0.app/api/mcp`,
-  then `/mcp`, sign in, and pick the v0 team. Never ask for or store a v0 API key.
+- Confirm this session has the v0 MCP tools (`chats_createAsync`, `messages_sendAsync`,
+  `messages_list`, `chats_getUrl`, `chats_getPreview`). If they are missing, or
+  only an `authenticate` tool is offered (the sign-in expired), stop and tell the
+  person how to connect: `claude mcp add --transport http v0 https://v0.app/api/mcp`
+  if it is not configured, then `/mcp`, sign in, and pick the v0 team. Never ask
+  for or store a v0 API key.
 - v0 reads Figma links through the Figma connection of the signed-in v0 account.
   Tell the person that account must be able to open the Figma file.
 
@@ -99,9 +101,13 @@ change request means: adjust and ask again.
 
 ### Step 5: Build the Prototype in v0
 
-- New chat: call `chats_create` with `privacy: "private"`,
+- New chat: call `chats_createAsync` with `privacy: "private"`,
   `modelConfiguration.modelId: "v0-pro"`, a title from the intent, and the
-  message below. Existing chat: call `messages_send` on that chat with the same message.
+  message below. Existing chat: call `messages_sendAsync` on that chat with the
+  same message. Use the async calls: a many-screen build runs for minutes and a
+  blocking call can time out. Then poll `chats_getPreview` (about every 30
+  seconds) until it returns a preview, and read the last assistant message with
+  `messages_list` for what v0 reports it built.
 - Message: the frame links with their screen names; "Recreate these screens as
   one clickable app. Every flow below must click through end to end." followed
   by the flows; the states, each reachable from the app (add a small state
