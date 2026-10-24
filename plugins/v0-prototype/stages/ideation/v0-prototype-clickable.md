@@ -107,7 +107,12 @@ change request means: adjust and ask again.
   same message. Use the async calls: a many-screen build runs for minutes and a
   blocking call can time out. Then poll `chats_getPreview` (about every 30
   seconds) until it returns a preview, and read the last assistant message with
-  `messages_list` for what v0 reports it built.
+  `messages_list` for what v0 reports it built. Always read the NEWEST
+  assistant message (`messages_list` with a small limit), never a message id
+  saved earlier: a later turn (for example after the person clicks Continue in
+  v0) supersedes it. v0 responses run to 150 KB or more, so extract only
+  `updatedAt`, `finishReason`, the final text and `usage.creditsCost.total`.
+  Report credits as the sum over every assistant turn of this build.
 - While polling, check the last assistant message with `messages_list`. When
   it stopped to ask for a permission (for example to use its Figma tool) or a
   question (`finishReason` `tool-calls` with no further progress), tell the
