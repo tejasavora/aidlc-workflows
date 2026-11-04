@@ -1,0 +1,630 @@
+{
+  "version": "corners-plan/1",
+  "lane": "express",
+  "input": "tinyurl",
+  "thresholds": {
+    "high": 0.6313,
+    "propose": 0.6,
+    "highCount": 13,
+    "proposeCount": 52
+  },
+  "routes": {
+    "intent::C-INTENT-COMPLIANCE": "ASK",
+    "observability::C-OBS-AUDIT": "ASK",
+    "observability::C-OBS-SENSITIVE-LOGS": "ASK",
+    "persistence::C-SENS-PROTECT": "ASK",
+    "persistence::C-AUTH-TENANT": "ASK",
+    "security::C-CFG-SECRET": "PROPOSE",
+    "security::C-SENS-ROTATION": "PROPOSE",
+    "persistence::C-NET-CASCADE": "PROPOSE",
+    "intent::C-INTENT-DATA": "PROPOSE",
+    "observability::C-OBS-CONSENT": "PROPOSE",
+    "observability::C-NOT-LEAK": "PROPOSE",
+    "observability::C-SENS-EXPOSURE": "PROPOSE",
+    "operator-ux::C-AUTH-OBJECT": "PROPOSE",
+    "operator-ux::C-MONEY-DUPLICATE": "PROPOSE",
+    "operator-ux::C-MONEY-RECONCILE": "PROPOSE",
+    "operator-ux::C-MONEY-REPRESENTATION": "PROPOSE",
+    "operator-ux::C-NET-TLS": "PROPOSE",
+    "operator-ux::C-SENS-EXPOSURE": "PROPOSE",
+    "operator-ux::C-SENS-PROTECT": "PROPOSE",
+    "operator-ux::C-SRCH-SCOPE": "PROPOSE",
+    "performance-and-consistency::C-AUTH-OBJECT": "PROPOSE",
+    "performance-and-consistency::C-NET-TLS": "PROPOSE",
+    "performance-and-consistency::C-SENS-EXPOSURE": "PROPOSE",
+    "performance-and-consistency::C-SENS-PROTECT": "PROPOSE",
+    "persistence::C-AUTH-OBJECT": "PROPOSE",
+    "persistence::C-MONEY-REPRESENTATION": "PROPOSE",
+    "persistence::C-NET-TLS": "PROPOSE",
+    "persistence::C-SENS-EXPOSURE": "PROPOSE",
+    "security::C-AI-DATA-LEAK": "PROPOSE",
+    "security::C-AUTH-RECOVERY": "PROPOSE",
+    "security::C-AUTH-ROLE-CHANGE": "PROPOSE",
+    "security::C-AUTH-TENANT": "PROPOSE",
+    "security::C-ID-ENUMERABLE": "PROPOSE",
+    "security::C-INTG-TRUST": "PROPOSE",
+    "security::C-MONEY-REPRESENTATION": "PROPOSE",
+    "security::C-NET-TLS": "PROPOSE",
+    "security::C-NOT-LEAK": "PROPOSE",
+    "security::C-OBS-AUDIT": "PROPOSE",
+    "security::C-OBS-SENSITIVE-LOGS": "PROPOSE",
+    "security::C-SENS-EXPOSURE": "PROPOSE",
+    "security::C-SRCH-SCOPE": "PROPOSE",
+    "persistence::C-DB-INJECTION": "PROPOSE",
+    "persistence::C-DB-LOST-UPDATE": "PROPOSE",
+    "persistence::C-DB-MIGRATION": "PROPOSE",
+    "persistence::C-DB-PARTIAL-WRITE": "PROPOSE",
+    "persistence::C-DB-RESTORE": "PROPOSE",
+    "persistence::C-DB-UNAVAILABLE": "PROPOSE",
+    "persistence::C-DEP-ROLLBACK": "PROPOSE",
+    "security::C-FORM-DOUBLE-SUBMIT": "PROPOSE",
+    "security::C-FORM-SERVER-TRUST": "PROPOSE",
+    "security::C-UI-DESTRUCTIVE": "PROPOSE",
+    "persistence::C-SENS-RESIDENCY": "PROPOSE",
+    "security::C-A11Y-ERRORS": "ASSUME",
+    "security::C-A11Y-KEYBOARD": "ASSUME",
+    "intent::C-INTENT-BUDGET": "ASSUME",
+    "intent::C-INTENT-INTEGRATIONS": "ASSUME",
+    "intent::C-INTENT-OPERATE": "ASSUME",
+    "intent::C-INTENT-PLATFORM": "ASSUME",
+    "intent::C-INTENT-PROBLEM": "ASSUME",
+    "intent::C-INTENT-ROLLOUT": "ASSUME",
+    "intent::C-INTENT-SCOPE": "ASSUME",
+    "intent::C-INTENT-SUCCESS": "ASSUME",
+    "intent::C-INTENT-USERS": "ASSUME",
+    "observability::C-INTENT-OPERATE": "ASSUME",
+    "observability::C-OBS-ALERTS": "ASSUME",
+    "observability::C-OBS-CORRELATION": "ASSUME",
+    "observability::C-OBS-HEALTH": "ASSUME",
+    "infrastructure::C-DB-MIGRATION": "ASSUME",
+    "infrastructure::C-DEP-ROLLBACK": "ASSUME",
+    "infrastructure::C-DEP-SUPPLY-CHAIN": "ASSUME",
+    "infrastructure::C-DEP-UPGRADE": "ASSUME",
+    "observability::C-TXT-INJECTION": "ASSUME",
+    "observability::C-UI-DESTRUCTIVE": "ASSUME",
+    "operator-ux::C-FORM-DOUBLE-SUBMIT": "ASSUME",
+    "operator-ux::C-FORM-SERVER-TRUST": "ASSUME",
+    "operator-ux::C-NET-CASCADE": "ASSUME",
+    "operator-ux::C-NET-RETRY": "ASSUME",
+    "operator-ux::C-NET-TIMEOUT": "ASSUME",
+    "performance-and-consistency::C-FORM-DOUBLE-SUBMIT": "ASSUME",
+    "performance-and-consistency::C-FORM-SERVER-TRUST": "ASSUME",
+    "performance-and-consistency::C-NET-CASCADE": "ASSUME",
+    "performance-and-consistency::C-NET-RETRY": "ASSUME",
+    "performance-and-consistency::C-NET-TIMEOUT": "ASSUME",
+    "persistence::C-FORM-DOUBLE-SUBMIT": "ASSUME",
+    "persistence::C-FORM-SERVER-TRUST": "ASSUME",
+    "persistence::C-NET-RETRY": "ASSUME",
+    "persistence::C-NET-TIMEOUT": "ASSUME",
+    "security::C-AI-INJECTION": "ASSUME",
+    "security::C-AUTH-BRUTE": "ASSUME",
+    "observability::C-A11Y-ALT": "ASSUME",
+    "observability::C-A11Y-CONTRAST": "ASSUME",
+    "observability::C-A11Y-KEYBOARD": "ASSUME",
+    "observability::C-A11Y-MOTION": "ASSUME",
+    "observability::C-A11Y-REFLOW": "ASSUME",
+    "observability::C-A11Y-SR": "ASSUME",
+    "observability::C-NOT-PREFERENCES": "ASSUME",
+    "observability::C-SENS-CLIENT-RESIDUE": "ASSUME",
+    "operator-ux::C-MONEY-CURRENCY": "ASSUME",
+    "operator-ux::C-MONEY-ESTIMATE": "ASSUME",
+    "operator-ux::C-MONEY-PERIOD": "ASSUME",
+    "operator-ux::C-MONEY-RATE-CHANGE": "ASSUME",
+    "operator-ux::C-MONEY-UNKNOWN-RATE": "ASSUME",
+    "persistence::C-MONEY-UNKNOWN-RATE": "ASSUME",
+    "security::C-AUTH-DEPROVISION": "ASSUME",
+    "security::C-AUTH-FORBIDDEN": "ASSUME",
+    "security::C-INTENT-DATA": "ASSUME",
+    "security::C-MONEY-UNKNOWN-RATE": "ASSUME",
+    "security::C-OBS-CONSENT": "ASSUME",
+    "security::C-SENS-CLIENT-RESIDUE": "ASSUME",
+    "security::C-SENS-MINIMIZE": "ASSUME",
+    "security::C-SENS-RESIDENCY": "ASSUME",
+    "security::C-SENS-RIGHTS": "ASSUME",
+    "security::C-FORM-UNSAVED": "ASSUME",
+    "operator-ux::C-AI-COST-LATENCY": "ASSUME",
+    "persistence::C-DB-CACHE-STALE": "ASSUME",
+    "persistence::C-DB-CONSTRAINT": "ASSUME",
+    "persistence::C-DB-GROWTH": "ASSUME",
+    "persistence::C-ID-DANGLING": "ASSUME",
+    "persistence::C-SRCH-STALE-INDEX": "ASSUME",
+    "persistence::C-SYNC-SOURCE-OF-TRUTH": "ASSUME",
+    "security::C-FORM-REAL-VALUES": "ASSUME",
+    "security::C-TXT-NAMES": "ASSUME",
+    "infrastructure::C-AI-MODEL-CHANGE": "ASSUME",
+    "infrastructure::C-CFG-PARITY": "ASSUME",
+    "infrastructure::C-DEP-FIRST-RUN": "ASSUME",
+    "infrastructure::C-DEP-MIXED-VERSIONS": "ASSUME",
+    "infrastructure::C-DEP-OS-DIFF": "ASSUME",
+    "infrastructure::C-DEP-PARITY": "ASSUME",
+    "infrastructure::C-DEP-RESOURCES": "ASSUME",
+    "infrastructure::C-DEP-RUNTIME": "ASSUME",
+    "infrastructure::C-FS-PLATFORM": "ASSUME",
+    "infrastructure::C-INTENT-PLATFORM": "ASSUME",
+    "infrastructure::C-INTENT-ROLLOUT": "ASSUME",
+    "infrastructure::C-OBS-HEALTH": "ASSUME",
+    "observability::C-CONC-MULTI-SESSION": "ASSUME",
+    "observability::C-CONC-STALE-RESPONSE": "ASSUME",
+    "observability::C-DEP-FIRST-RUN": "ASSUME",
+    "observability::C-L10N-RTL": "ASSUME",
+    "observability::C-MONEY-OVERRUN": "ASSUME",
+    "observability::C-NOT-DELIVERY-FAIL": "ASSUME",
+    "observability::C-NOT-STORM": "ASSUME",
+    "observability::C-UI-CONSISTENCY": "ASSUME",
+    "observability::C-UI-ERROR": "ASSUME",
+    "observability::C-UI-STALE": "ASSUME",
+    "operator-ux::C-COLL-PAGE-DRIFT": "ASSUME",
+    "operator-ux::C-COLL-PARTIAL": "ASSUME",
+    "operator-ux::C-CONC-BACKPRESSURE": "ASSUME",
+    "operator-ux::C-CONC-STALE-RESPONSE": "ASSUME",
+    "operator-ux::C-DEP-MIXED-VERSIONS": "ASSUME",
+    "operator-ux::C-INTENT-BUDGET": "ASSUME",
+    "operator-ux::C-L10N-CASE": "ASSUME",
+    "operator-ux::C-MONEY-OVERRUN": "ASSUME",
+    "operator-ux::C-NET-CONTRACT": "ASSUME",
+    "operator-ux::C-NET-ERROR-BODY": "ASSUME",
+    "operator-ux::C-NET-OFFLINE": "ASSUME",
+    "operator-ux::C-NET-PARTIAL": "ASSUME",
+    "operator-ux::C-NET-RATE-LIMIT": "ASSUME",
+    "operator-ux::C-NOT-DELIVERY-FAIL": "ASSUME",
+    "operator-ux::C-NUM-PRECISION": "ASSUME",
+    "operator-ux::C-NUM-UNKNOWN-VS-ZERO": "ASSUME",
+    "operator-ux::C-OBS-CORRELATION": "ASSUME",
+    "operator-ux::C-SRCH-BROAD": "ASSUME",
+    "operator-ux::C-SRCH-SPECIAL": "ASSUME",
+    "operator-ux::C-SRCH-STALE-INDEX": "ASSUME",
+    "operator-ux::C-SYNC-OFFLINE-QUEUE": "ASSUME",
+    "performance-and-consistency::C-AI-COST-LATENCY": "ASSUME",
+    "performance-and-consistency::C-COLL-PAGE-DRIFT": "ASSUME",
+    "performance-and-consistency::C-COLL-PARTIAL": "ASSUME",
+    "performance-and-consistency::C-CONC-BACKPRESSURE": "ASSUME",
+    "performance-and-consistency::C-CONC-STALE-RESPONSE": "ASSUME",
+    "performance-and-consistency::C-DEP-MIXED-VERSIONS": "ASSUME",
+    "performance-and-consistency::C-NET-CONTRACT": "ASSUME",
+    "performance-and-consistency::C-NET-ERROR-BODY": "ASSUME",
+    "performance-and-consistency::C-NET-OFFLINE": "ASSUME",
+    "performance-and-consistency::C-NET-PARTIAL": "ASSUME",
+    "performance-and-consistency::C-NET-RATE-LIMIT": "ASSUME",
+    "performance-and-consistency::C-NOT-DELIVERY-FAIL": "ASSUME",
+    "performance-and-consistency::C-OBS-CORRELATION": "ASSUME",
+    "performance-and-consistency::C-SYNC-OFFLINE-QUEUE": "ASSUME",
+    "persistence::C-AI-COST-LATENCY": "ASSUME",
+    "persistence::C-COLL-GROUP-SUM": "ASSUME",
+    "persistence::C-COLL-PAGE-DRIFT": "ASSUME",
+    "persistence::C-COLL-PARTIAL": "ASSUME",
+    "persistence::C-CONC-BACKPRESSURE": "ASSUME",
+    "persistence::C-CONC-STALE-RESPONSE": "ASSUME",
+    "persistence::C-DEP-MIXED-VERSIONS": "ASSUME",
+    "persistence::C-L10N-FORMAT": "ASSUME",
+    "persistence::C-NET-CONTRACT": "ASSUME",
+    "persistence::C-NET-ERROR-BODY": "ASSUME",
+    "persistence::C-NET-OFFLINE": "ASSUME",
+    "persistence::C-NET-PARTIAL": "ASSUME",
+    "persistence::C-NET-RATE-LIMIT": "ASSUME",
+    "persistence::C-NOT-DELIVERY-FAIL": "ASSUME",
+    "persistence::C-NUM-BOUNDARY": "ASSUME",
+    "persistence::C-NUM-NONNUMERIC": "ASSUME",
+    "persistence::C-NUM-PRECISION": "ASSUME",
+    "persistence::C-NUM-UNITS": "ASSUME",
+    "persistence::C-NUM-UNKNOWN-VS-ZERO": "ASSUME",
+    "persistence::C-NUM-ZERO": "ASSUME",
+    "persistence::C-OBS-CORRELATION": "ASSUME",
+    "persistence::C-SYNC-OFFLINE-QUEUE": "ASSUME",
+    "persistence::C-UI-CONSISTENCY": "ASSUME",
+    "security::C-AUTH-EXPIRED": "ASSUME",
+    "security::C-CFG-OLD-VERSION": "ASSUME",
+    "security::C-CFG-PARITY": "ASSUME",
+    "security::C-CFG-PRECEDENCE": "ASSUME",
+    "security::C-COLL-GROUP-SUM": "ASSUME",
+    "security::C-CONC-MULTI-SESSION": "ASSUME",
+    "security::C-INTG-CREDS": "ASSUME",
+    "security::C-L10N-FORMAT": "ASSUME",
+    "security::C-NUM-BOUNDARY": "ASSUME",
+    "security::C-NUM-NONNUMERIC": "ASSUME",
+    "security::C-NUM-PRECISION": "ASSUME",
+    "security::C-NUM-UNITS": "ASSUME",
+    "security::C-NUM-UNKNOWN-VS-ZERO": "ASSUME",
+    "security::C-NUM-ZERO": "ASSUME",
+    "security::C-TIME-DEADLINE": "ASSUME",
+    "security::C-UI-CONSISTENCY": "ASSUME",
+    "intent::C-INTENT-ALTERNATIVES": "ASSUME",
+    "intent::C-INTENT-CONSISTENCY": "ASSUME",
+    "intent::C-INTENT-DECISION": "ASSUME",
+    "intent::C-INTENT-TEAM": "ASSUME",
+    "intent::C-INTENT-TIMELINE": "ASSUME",
+    "observability::C-OBS-VOLUME": "ASSUME",
+    "security::C-FORM-DEFAULTS": "ASSUME",
+    "security::C-FORM-PASTE": "ASSUME",
+    "security::C-TXT-EMPTY": "ASSUME",
+    "observability::C-COLL-EMPTY": "ASSUME",
+    "observability::C-L10N-EXPANSION": "ASSUME",
+    "observability::C-NOT-DUPLICATE": "ASSUME",
+    "observability::C-NOT-STALE": "ASSUME",
+    "observability::C-SRCH-FILTER-STATE": "ASSUME",
+    "observability::C-TIME-RELATIVE": "ASSUME",
+    "observability::C-TXT-LONG": "ASSUME",
+    "observability::C-TXT-TRUNCATE": "ASSUME",
+    "observability::C-UI-EMPTY": "ASSUME",
+    "observability::C-UI-FEEDBACK": "ASSUME",
+    "observability::C-UI-LOADING": "ASSUME",
+    "observability::C-UI-NAV-STATE": "ASSUME",
+    "observability::C-UI-OVERFLOW": "ASSUME",
+    "observability::C-UI-THEME": "ASSUME",
+    "operator-ux::C-COLL-ORDER": "ASSUME",
+    "operator-ux::C-OBS-VOLUME": "ASSUME",
+    "operator-ux::C-SRCH-FILTER-STATE": "ASSUME",
+    "operator-ux::C-SRCH-NONE": "ASSUME",
+    "operator-ux::C-SRCH-SORT": "ASSUME",
+    "persistence::C-NUM-DISPLAY": "ASSUME",
+    "security::C-CFG-LIVE-CHANGE": "ASSUME",
+    "security::C-CFG-SCOPE": "ASSUME",
+    "security::C-NUM-DISPLAY": "ASSUME",
+    "security::C-AUTH-OBJECT": "ASSUME",
+    "security::C-SENS-PROTECT": "ASSUME",
+    "intent::C-INTENT-QUALITY": "ASSUME",
+    "intent::C-INTENT-RISKS": "ASSUME",
+    "observability::C-OBS-SILENT-FAIL": "ASSUME",
+    "security::C-FORM-VALIDATION": "ASSUME",
+    "security::C-CFG-INVALID": "ASSUME",
+    "security::C-CFG-MISSING": "ASSUME"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "condition": "C-INTENT-COMPLIANCE",
+      "conditionName": "Compliance regime",
+      "text": "Which regulations or standards must the intent meet, and who confirmed that?",
+      "score": 0.725,
+      "cells": [
+        "intent::C-INTENT-COMPLIANCE"
+      ],
+      "components": [
+        "intent"
+      ]
+    },
+    {
+      "id": "Q2",
+      "condition": "C-OBS-AUDIT",
+      "conditionName": "Audit trail completeness and integrity",
+      "text": "Which actions in Observability must be auditable, and could anyone alter or delete the record?",
+      "score": 0.725,
+      "cells": [
+        "observability::C-OBS-AUDIT"
+      ],
+      "components": [
+        "observability"
+      ]
+    },
+    {
+      "id": "Q3",
+      "condition": "C-OBS-SENSITIVE-LOGS",
+      "conditionName": "Sensitive data written to logs",
+      "text": "Could Observability's logs or error reports ever contain credentials or personal data?",
+      "score": 0.725,
+      "cells": [
+        "observability::C-OBS-SENSITIVE-LOGS"
+      ],
+      "components": [
+        "observability"
+      ]
+    },
+    {
+      "id": "Q4",
+      "condition": "C-SENS-PROTECT",
+      "conditionName": "Sensitive data at rest and in transit",
+      "text": "How is sensitive data protected wherever Persistence stores or sends it?",
+      "score": 0.6938,
+      "cells": [
+        "persistence::C-SENS-PROTECT"
+      ],
+      "components": [
+        "persistence"
+      ]
+    },
+    {
+      "id": "Q5",
+      "condition": "C-AUTH-TENANT",
+      "conditionName": "Cross-tenant or cross-account isolation",
+      "text": "How does Persistence guarantee that one customer or account never sees another's data?",
+      "score": 0.6625,
+      "cells": [
+        "persistence::C-AUTH-TENANT"
+      ],
+      "components": [
+        "persistence"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "cell": "security::C-CFG-SECRET",
+      "text": "In Security, use a secrets manager, redact secrets in config dumps and logs, and scan commits for secrets.",
+      "score": 0.6625,
+      "flagged": true
+    },
+    {
+      "cell": "security::C-SENS-ROTATION",
+      "text": "In Security, support dual active keys during rotation, automate rotation, and keep a revocation runbook.",
+      "score": 0.6625,
+      "flagged": true
+    },
+    {
+      "cell": "persistence::C-NET-CASCADE",
+      "text": "In Persistence, always paginate and cap result sizes, limit concurrency per dependency, and use load shedding and circuit breakers.",
+      "score": 0.6438,
+      "flagged": true
+    },
+    {
+      "cell": "intent::C-INTENT-DATA",
+      "text": "In the intent, write a short data statement: owner, location, retention, sync model, export/exit.",
+      "score": 0.6417,
+      "flagged": true
+    },
+    {
+      "cell": "observability::C-OBS-CONSENT",
+      "text": "In Observability, document collected events, default to off where consent is required, and honour opt-out everywhere.",
+      "score": 0.6417,
+      "flagged": true
+    },
+    {
+      "cell": "observability::C-NOT-LEAK",
+      "text": "In Observability, send minimal content with a link to view details after authentication.",
+      "score": 0.6313,
+      "flagged": true
+    },
+    {
+      "cell": "observability::C-SENS-EXPOSURE",
+      "text": "In Observability, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.6313,
+      "flagged": true
+    },
+    {
+      "cell": "operator-ux::C-AUTH-OBJECT",
+      "text": "In Operator UX, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.6313,
+      "flagged": true
+    },
+    {
+      "cell": "operator-ux::C-MONEY-DUPLICATE",
+      "text": "In Operator UX, assign each charge or usage event a unique id, dedupe on it, and make ledger writes idempotent.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-RECONCILE",
+      "text": "In Operator UX, run a reconciliation check, surface differences with their cause, and treat unexplained drift as an error.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-REPRESENTATION",
+      "text": "In Operator UX, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-TLS",
+      "text": "In Operator UX, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SENS-EXPOSURE",
+      "text": "In Operator UX, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SENS-PROTECT",
+      "text": "In Operator UX, use TLS everywhere, encrypt storage with managed keys, and restrict and audit access.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-SCOPE",
+      "text": "In Operator UX, apply authorization filters inside the search query and to counts and suggestions.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-AUTH-OBJECT",
+      "text": "In Performance and consistency, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-TLS",
+      "text": "In Performance and consistency, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-SENS-EXPOSURE",
+      "text": "In Performance and consistency, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-SENS-PROTECT",
+      "text": "In Performance and consistency, use TLS everywhere, encrypt storage with managed keys, and restrict and audit access.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-AUTH-OBJECT",
+      "text": "In Persistence, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-MONEY-REPRESENTATION",
+      "text": "In Persistence, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-TLS",
+      "text": "In Persistence, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SENS-EXPOSURE",
+      "text": "In Persistence, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AI-DATA-LEAK",
+      "text": "In Security, classify and redact inputs, use providers with suitable data terms, isolate per-user context, and filter outputs.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-RECOVERY",
+      "text": "In Security, provide verified reset flows, a documented break-glass procedure, and audit every recovery.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-ROLE-CHANGE",
+      "text": "In Security, keep access tokens short-lived, check permissions server-side per request, and revoke sessions on role change.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-TENANT",
+      "text": "In Security, carry tenant context on every request, enforce it in the data layer, scope cache keys by tenant, and run cross-tenant tests.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-ID-ENUMERABLE",
+      "text": "In Security, check authorization on every object access and prefer unguessable ids for externally visible references.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-INTG-TRUST",
+      "text": "In Security, apply least-privilege scopes, sandbox untrusted code, validate integration data, and show granted permissions.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-MONEY-REPRESENTATION",
+      "text": "In Security, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NET-TLS",
+      "text": "In Security, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NOT-LEAK",
+      "text": "In Security, send minimal content with a link to view details after authentication.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-OBS-AUDIT",
+      "text": "In Security, write audit events to an append-only store with integrity protection and restricted access.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-OBS-SENSITIVE-LOGS",
+      "text": "In Security, redact by field allowlist, scrub known secret patterns, and review log statements that dump objects.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-EXPOSURE",
+      "text": "In Security, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SRCH-SCOPE",
+      "text": "In Security, apply authorization filters inside the search query and to counts and suggestions.",
+      "score": 0.6313,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-INJECTION",
+      "text": "In Persistence, use parameterized queries and allowlist dynamic identifiers like sort columns.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-LOST-UPDATE",
+      "text": "In Persistence, use optimistic concurrency (version or ETag check) and show a conflict resolution step.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-MIGRATION",
+      "text": "In Persistence, use expand-then-contract migrations, backfill in batches, and test migrations on a copy of production-shaped data.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-PARTIAL-WRITE",
+      "text": "In Persistence, use transactions, or an outbox / write-ahead pattern with idempotent replay.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-RESTORE",
+      "text": "In Persistence, define RPO/RTO, enable point-in-time recovery or versioned backups, and run periodic restore tests.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-UNAVAILABLE",
+      "text": "In Persistence, use connection pools with limits and timeouts, return a retriable error, and reconnect automatically.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DEP-ROLLBACK",
+      "text": "In Persistence, keep releases backward compatible for one version, automate rollback, and separate schema changes from code releases.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-DOUBLE-SUBMIT",
+      "text": "In Security, disable the control while pending and send an idempotency key with the request.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-SERVER-TRUST",
+      "text": "In Security, share one validation schema between client and server, and enforce on the server always.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-UI-DESTRUCTIVE",
+      "text": "In Security, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "score": 0.6125,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SENS-RESIDENCY",
+      "text": "In Persistence, pin storage and processing regions, list sub-processors, and block cross-region replication where restricted.",
+      "score": 0.6,
+      "flagged": false
+    }
+  ],
+  "assumed": 206,
+  "totals": {
+    "cells": 258,
+    "ask": 5,
+    "propose": 47,
+    "assume": 206,
+    "questions": 5
+  }
+}

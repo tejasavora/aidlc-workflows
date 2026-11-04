@@ -1,0 +1,1921 @@
+{
+ "judge": "blind false-positive judge (batch 1 + batch 2 merged for the E1 high set)",
+ "labels": {
+  "environment-and-constraints::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "environment-and-constraints::C-OBS-AUDIT": {
+   "label": "relevant",
+   "why": "app-owned logs"
+  },
+  "headless-runs-and-the-one-runner-guard::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "process may be killed mid-work"
+  },
+  "live-refresh::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "process may be killed mid-work"
+  },
+  "autonomy-and-model-governance::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "autonomy-and-model-governance::C-OBS-AUDIT": {
+   "label": "relevant",
+   "why": "mode changes are consequential"
+  },
+  "drive-observability::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "drive-observability::C-OBS-AUDIT": {
+   "label": "found",
+   "why": "drive-log.jsonl records every drive attempt (tasks drive observability)"
+  },
+  "installation-and-distribution::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "questions-decisions-and-learnings::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "role-lens-and-capabilities-panel::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "actions-menu::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "actions-menu::C-OBS-AUDIT": {
+   "label": "relevant",
+   "why": "sends should be recorded"
+  },
+  "activity-panel::C-OBS-AUDIT": {
+   "label": "relevant",
+   "why": "presents audit trail; completeness matters"
+  },
+  "ai-dlc-sources::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "configuration-and-settings::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "headless-runs-and-the-one-runner-guard::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "headless-runs-and-the-one-runner-guard::C-OBS-AUDIT": {
+   "label": "relevant",
+   "why": "spawns are consequential; spawn record"
+  },
+  "installation-and-distribution::C-OBS-AUDIT": {
+   "label": "irrelevant",
+   "why": "no security/business action to audit here"
+  },
+  "live-refresh::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "live-refresh::C-OBS-AUDIT": {
+   "label": "irrelevant",
+   "why": "no security/business action to audit here"
+  },
+  "project-discovery::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "quality-gate::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "role-lens-and-capabilities-panel::C-OBS-AUDIT": {
+   "label": "irrelevant",
+   "why": "no security/business action to audit here"
+  },
+  "run-state-and-stage-display::C-OBS-AUDIT": {
+   "label": "irrelevant",
+   "why": "no security/business action to audit here"
+  },
+  "safe-install-and-harness-management::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "tokenomics::C-AUTH-TENANT": {
+   "label": "irrelevant",
+   "why": "no tenants/accounts: single-operator local tool"
+  },
+  "tokenomics::C-OBS-AUDIT": {
+   "label": "irrelevant",
+   "why": "no security/business action to audit here"
+  },
+  "tool-approvals::C-OBS-AUDIT": {
+   "label": "found",
+   "why": "approval decisions logged kind: approval (tasks tool approvals)"
+  },
+  "drive-observability::C-OBS-SENSITIVE-LOGS": {
+   "label": "found",
+   "why": "drive-log: secret-looking keys dropped, strings <=200 (tasks drive observability)"
+  },
+  "actions-menu::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "questions-decisions-and-learnings::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tool-approvals::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "active-intent-scoping::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only/no irreversible action here"
+  },
+  "ai-dlc-sources::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "source re-prepare over existing"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "does not present model factual claims; shows state verbatim"
+  },
+  "environment-and-constraints::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "does not present model factual claims; shows state verbatim"
+  },
+  "environment-and-constraints::C-DB-LOST-UPDATE": {
+   "label": "found",
+   "why": "0.4.0 config lock guarding /prefs and /settings; reset-vs-save race fixed"
+  },
+  "environment-and-constraints::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "app data survives reinstall"
+  },
+  "environment-and-constraints::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only/no irreversible action here"
+  },
+  "headless-runs-and-the-one-runner-guard::C-DB-LOST-UPDATE": {
+   "label": "relevant",
+   "why": "two runners on one project"
+  },
+  "installation-and-distribution::C-DEP-UPGRADE": {
+   "label": "found",
+   "why": "0.4.0 prefs carry over; config outside install so Sync never touches it"
+  },
+  "installation-and-distribution::C-UI-DESTRUCTIVE": {
+   "label": "relevant",
+   "why": "reinstall replaces install"
+  },
+  "safe-install-and-harness-management::C-DEP-UPGRADE": {
+   "label": "found",
+   "why": "Upgrade action with mid-run acknowledgement (tasks feat/activity-adopt)"
+  },
+  "start-a-new-run::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "existing folder install"
+  },
+  "start-a-new-run::C-UI-DESTRUCTIVE": {
+   "label": "found",
+   "why": "headless start confirm; existing-folder install skipped (tasks A4, safe install)"
+  },
+  "actions-menu::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "active-intent-scoping::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "active-intent-scoping::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "--download support detected; pre-2.9 layout supported"
+  },
+  "ai-dlc-sources::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-OBS-HEALTH": {
+   "label": "found",
+   "why": "source status ready/needs-prepare/error"
+  },
+  "configuration-and-settings::C-CFG-INVALID": {
+   "label": "found",
+   "why": "h_config_set validation; unknown saved value falls back (0.3.0)"
+  },
+  "conversation-offers-continue-and-stalled-session::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "offer hidden when same ask as logged decision"
+  },
+  "drive-observability::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-UI-ERROR": {
+   "label": "found",
+   "why": "ErrorNotice text= invisible on host, fixed to message"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "unreadable session list treated as stale (intent; tasks stale session)"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "Crew 503 store_unavailable on slot create handled (tasks slot-create)"
+  },
+  "environment-and-constraints::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "0.4.2 F3 unreadable runs reported, not crashing"
+  },
+  "environment-and-constraints::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-UI-ERROR": {
+   "label": "found",
+   "why": "0.4.2 whole UI crashed on unreadable run, fixed"
+  },
+  "installation-and-distribution::C-OBS-HEALTH": {
+   "label": "found",
+   "why": "/build,/health backendVersion skew banners (0.2.0)"
+  },
+  "installation-and-distribution::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "header version from installed /build (0.2.0)"
+  },
+  "installation-and-distribution::C-UI-ERROR": {
+   "label": "found",
+   "why": "stale-tab banner 'reload the page' (0.2.0)"
+  },
+  "notifications::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "questions-decisions-and-learnings::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "0.2.0 one backend Ask model; card no longer parses files"
+  },
+  "questions-decisions-and-learnings::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "one ask one panel (answer routing)"
+  },
+  "questions-decisions-and-learnings::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "stamp/manifest classification incl. unknown"
+  },
+  "safe-install-and-harness-management::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "start-a-new-run::C-FORM-VALIDATION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "start-a-new-run::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "0.4.1 runs + overhead = total checked; unattributed shown"
+  },
+  "environment-and-constraints::C-OBS-SENSITIVE-LOGS": {
+   "label": "relevant",
+   "why": "app writes drive-log on disk"
+  },
+  "active-intent-scoping::C-CONC-CRASH-RESUME": {
+   "label": "irrelevant",
+   "why": "pure display rule, no work to interrupt"
+  },
+  "activity-panel::C-CONC-CRASH-RESUME": {
+   "label": "irrelevant",
+   "why": "read-only display"
+  },
+  "ai-dlc-sources::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "prepare failure keeps nothing"
+  },
+  "autonomy-and-model-governance::C-CONC-CRASH-RESUME": {
+   "label": "irrelevant",
+   "why": "single POST, nothing to resume"
+  },
+  "configuration-and-settings::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "0.4.0 migration in one atomic write"
+  },
+  "conversation-offers-continue-and-stalled-session::C-DB-PARTIAL-WRITE": {
+   "label": "irrelevant",
+   "why": "writes no records"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "failed create after rotate: history-less key adopted (slot-create fix)"
+  },
+  "environment-and-constraints::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "0.4.0 atomic config writes under lock"
+  },
+  "installation-and-distribution::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "0.2.0 half-landed Sync made visible"
+  },
+  "live-refresh::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "quality-gate::C-DB-PARTIAL-WRITE": {
+   "label": "irrelevant",
+   "why": "test gate writes no data"
+  },
+  "questions-decisions-and-learnings::C-CONC-CRASH-RESUME": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "role-lens-and-capabilities-panel::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-DB-PARTIAL-WRITE": {
+   "label": "found",
+   "why": "cli.json restored if apply fails; plan-token apply"
+  },
+  "tokenomics::C-DB-PARTIAL-WRITE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "active-intent-scoping::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "ai-dlc-sources::C-AUTH-OBJECT": {
+   "label": "irrelevant",
+   "why": "no per-caller object rights: single-user local tool: no accounts, roles or other users"
+  },
+  "ai-dlc-sources::C-NET-TLS": {
+   "label": "relevant",
+   "why": "downloads releases from GitHub over network"
+  },
+  "ai-dlc-sources::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "ai-dlc-sources::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "configuration-and-settings::C-CFG-SECRET": {
+   "label": "irrelevant",
+   "why": "handles no secrets"
+  },
+  "configuration-and-settings::C-SENS-ROTATION": {
+   "label": "irrelevant",
+   "why": "cockpit owns no secrets; tokens/creds belong to host tools"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AI-ACTIONS": {
+   "label": "relevant",
+   "why": "Continue/chips trigger agent work"
+  },
+  "conversation-offers-continue-and-stalled-session::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "drive-observability::C-SENS-EXPOSURE": {
+   "label": "relevant",
+   "why": "shows raw Crew error bodies verbatim"
+  },
+  "drive-observability::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-ACTIONS": {
+   "label": "relevant",
+   "why": "auto-begin and sends drive agent work"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-DATA-LEAK": {
+   "label": "relevant",
+   "why": "seeds sent to the model"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-HARMFUL": {
+   "label": "irrelevant",
+   "why": "dev control plane; no content-moderation audience concern"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-MONEY-DUPLICATE": {
+   "label": "relevant",
+   "why": "duplicate sends spend credits"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "environment-and-constraints::C-AI-ACTIONS": {
+   "label": "relevant",
+   "why": "agents with full fs/shell"
+  },
+  "environment-and-constraints::C-AI-DATA-LEAK": {
+   "label": "irrelevant",
+   "why": "forwards operator's own commands; no other users' data or provider policy surface"
+  },
+  "environment-and-constraints::C-AI-HARMFUL": {
+   "label": "irrelevant",
+   "why": "dev control plane; no content-moderation audience concern"
+  },
+  "environment-and-constraints::C-AUTH-OBJECT": {
+   "label": "relevant",
+   "why": "unsandboxed backend with gateway privileges; endpoints must contain access"
+  },
+  "environment-and-constraints::C-ID-ENUMERABLE": {
+   "label": "irrelevant",
+   "why": "no other users' objects to enumerate: single-user local tool: no accounts, roles or other users"
+  },
+  "environment-and-constraints::C-MONEY-DUPLICATE": {
+   "label": "irrelevant",
+   "why": "does not count or charge usage"
+  },
+  "environment-and-constraints::C-MONEY-REPRESENTATION": {
+   "label": "irrelevant",
+   "why": "handles no money amounts"
+  },
+  "environment-and-constraints::C-NET-TLS": {
+   "label": "relevant",
+   "why": "network needed for releases/main"
+  },
+  "environment-and-constraints::C-SENS-EXPOSURE": {
+   "label": "relevant",
+   "why": "gateway token/creds near app surfaces"
+  },
+  "environment-and-constraints::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "gates::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "headless-runs-and-the-one-runner-guard::C-MONEY-DUPLICATE": {
+   "label": "found",
+   "why": "409 runner-busy before spawn budget is spent (tasks L2)"
+  },
+  "headless-runs-and-the-one-runner-guard::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "installation-and-distribution::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "live-refresh::C-MONEY-DUPLICATE": {
+   "label": "irrelevant",
+   "why": "does not count or charge usage"
+  },
+  "live-refresh::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "quality-gate::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "questions-decisions-and-learnings::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "tokenomics::C-MONEY-DUPLICATE": {
+   "label": "found",
+   "why": "credits attributed once per shared folder (B1); runs+overhead=total check (0.4.1)"
+  },
+  "tokenomics::C-MONEY-REPRESENTATION": {
+   "label": "relevant",
+   "why": "displays $ amounts; float vs fixed unverified"
+  },
+  "tool-approvals::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "activity-panel::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "display panel has no health signal"
+  },
+  "activity-panel::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "stall: unread slot list = unknown, not stale (tasks)"
+  },
+  "conversation-offers-continue-and-stalled-session::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "measured against AI-DLC 2.10.0 and 2.8.2"
+  },
+  "file-browser-and-artifacts::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "display panel has no health signal"
+  },
+  "gates::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "gates::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "no host done-probe -> card poll decides liveness"
+  },
+  "headless-runs-and-the-one-runner-guard::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "live-refresh::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "drawer vs board copy: declared winner rule"
+  },
+  "live-refresh::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "drawer vs board copies reconciled"
+  },
+  "live-refresh::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "notifications::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "quality-gate::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "quality-gate::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "test gate, not a service"
+  },
+  "quality-gate::C-UI-CONSISTENCY": {
+   "label": "irrelevant",
+   "why": "no UI"
+  },
+  "questions-decisions-and-learnings::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "AI-DLC 2.8.2 vs 2.10 records handled (S1, R1)"
+  },
+  "questions-decisions-and-learnings::C-FORM-VALIDATION": {
+   "label": "found",
+   "why": "Submit only when all answered; >=1 pick required"
+  },
+  "run-state-and-stage-display::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "0.4.0 current phase from stage table (backplane mismatch)"
+  },
+  "safe-install-and-harness-management::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "A1: partial tokenomics crashed on .toFixed, fixed"
+  },
+  "tokenomics::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "V5: chip vs sort key disagreed (?? vs ||), fixed"
+  },
+  "tool-approvals::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tool-approvals::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "0.3.1 Needs-you count missed paused approval, fixed"
+  },
+  "tool-approvals::C-UI-ERROR": {
+   "label": "found",
+   "why": "403/not-owned explained with Open conversation"
+  },
+  "activity-panel::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only/no irreversible action here"
+  },
+  "ai-dlc-sources::C-DB-LOST-UPDATE": {
+   "label": "relevant",
+   "why": "Build writes into local repo"
+  },
+  "autonomy-and-model-governance::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "does not present model factual claims; shows state verbatim"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "does not present model factual claims; shows state verbatim"
+  },
+  "conversation-offers-continue-and-stalled-session::C-DB-LOST-UPDATE": {
+   "label": "irrelevant",
+   "why": "sends messages; no record updates"
+  },
+  "conversation-offers-continue-and-stalled-session::C-UI-DESTRUCTIVE": {
+   "label": "relevant",
+   "why": "chips/Continue send irreversibly"
+  },
+  "file-browser-and-artifacts::C-DEP-UPGRADE": {
+   "label": "irrelevant",
+   "why": "no upgrade path of its own"
+  },
+  "live-refresh::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only/no irreversible action here"
+  },
+  "notifications::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only/no irreversible action here"
+  },
+  "project-discovery::C-DB-LOST-UPDATE": {
+   "label": "irrelevant",
+   "why": "read-only walk"
+  },
+  "quality-gate::C-DEP-UPGRADE": {
+   "label": "irrelevant",
+   "why": "no upgrade path of its own"
+  },
+  "questions-decisions-and-learnings::C-DB-LOST-UPDATE": {
+   "label": "found",
+   "why": "explicit design: card never writes the questions file (tasks answer routing)"
+  },
+  "restart-safety::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "does not present model factual claims; shows state verbatim"
+  },
+  "restart-safety::C-DB-LOST-UPDATE": {
+   "label": "irrelevant",
+   "why": "read-only check script"
+  },
+  "tool-approvals::C-UI-DESTRUCTIVE": {
+   "label": "relevant",
+   "why": "Trust/Allow are consequential"
+  },
+  "activity-panel::C-OBS-SENSITIVE-LOGS": {
+   "label": "irrelevant",
+   "why": "writes no logs"
+  },
+  "live-refresh::C-OBS-SENSITIVE-LOGS": {
+   "label": "irrelevant",
+   "why": "writes no logs"
+  },
+  "run-state-and-stage-display::C-OBS-SENSITIVE-LOGS": {
+   "label": "irrelevant",
+   "why": "writes no logs"
+  },
+  "tokenomics::C-OBS-SENSITIVE-LOGS": {
+   "label": "irrelevant",
+   "why": "writes no logs"
+  },
+  "tool-approvals::C-OBS-SENSITIVE-LOGS": {
+   "label": "relevant",
+   "why": "approval commands go to drive-log"
+  },
+  "actions-menu::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "verified against 2.10.0 and 2.8.2 installs (tasks Actions)"
+  },
+  "actions-menu::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "active-intent-scoping::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-CFG-INVALID": {
+   "label": "found",
+   "why": "localRepo must have scripts/package.ts + aidlc-version.ts (intent/tasks sources)"
+  },
+  "ai-dlc-sources::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "drive log records HTTP status + raw error body"
+  },
+  "drive-observability::C-OBS-SILENT-FAIL": {
+   "label": "found",
+   "why": "drive log added because nothing recorded Crew's answer"
+  },
+  "drive-observability::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-INTG-ABSENT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "stated limits: no bun/gh/network handled"
+  },
+  "environment-and-constraints::C-OBS-SILENT-FAIL": {
+   "label": "found",
+   "why": "0.4.0 failed prefs save no longer swallowed"
+  },
+  "environment-and-constraints::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "gates::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "live-refresh::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-CFG-MISSING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "flat v1 and V2 layouts; 0.3.2 archived trees"
+  },
+  "project-discovery::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "0.4.2 unreadable_run shape-complete; UI normalizes every run"
+  },
+  "project-discovery::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-UI-ERROR": {
+   "label": "found",
+   "why": "0.4.2 board stays up, unreadable card says why"
+  },
+  "quality-gate::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "quality-gate::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "CI blocks once a runner is attached (A10)"
+  },
+  "quality-gate::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "questions-decisions-and-learnings::C-DB-CACHE-STALE": {
+   "label": "found",
+   "why": "/learnings cached by memory.md mtime+size"
+  },
+  "questions-decisions-and-learnings::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "questions-decisions-and-learnings::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "restart-safety::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "restart-safety::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "safe_restart fails closed on paging inconsistencies, exit 2"
+  },
+  "restart-safety::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "403 vs 404 interpreted; 403 stays UNSAFE (README)"
+  },
+  "run-state-and-stage-display::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-CFG-MISSING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "start-a-new-run::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "0.4.1 Crew rows' cost/turns 0; 0.4.2 rate card flat alias map rejected"
+  },
+  "tokenomics::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-UI-ERROR": {
+   "label": "found",
+   "why": "A1 crash on partial tokenomics fixed"
+  },
+  "tool-approvals::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tool-approvals::C-ID-DANGLING": {
+   "label": "found",
+   "why": "stale request ids refreshed and said"
+  },
+  "tool-approvals::C-NET-ERROR-BODY": {
+   "label": "found",
+   "why": "404/409/400 stale ids, 403 no grant handled"
+  },
+  "actions-menu::C-MONEY-DUPLICATE": {
+   "label": "irrelevant",
+   "why": "does not count or charge usage"
+  },
+  "activity-panel::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "ai-dlc-sources::C-MONEY-DUPLICATE": {
+   "label": "irrelevant",
+   "why": "does not count or charge usage"
+  },
+  "autonomy-and-model-governance::C-AI-DATA-LEAK": {
+   "label": "irrelevant",
+   "why": "forwards operator's own commands; no other users' data or provider policy surface"
+  },
+  "autonomy-and-model-governance::C-AI-HARMFUL": {
+   "label": "irrelevant",
+   "why": "dev control plane; no content-moderation audience concern"
+  },
+  "autonomy-and-model-governance::C-AUTH-OBJECT": {
+   "label": "relevant",
+   "why": "sessionApproval permission gates mode changes"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AI-DATA-LEAK": {
+   "label": "irrelevant",
+   "why": "forwards operator's own commands; no other users' data or provider policy surface"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AI-HARMFUL": {
+   "label": "irrelevant",
+   "why": "dev control plane; no content-moderation audience concern"
+  },
+  "conversation-offers-continue-and-stalled-session::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AUTH-OBJECT": {
+   "label": "relevant",
+   "why": "only own slots may be bound/driven; host 403 boundary"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-NET-TLS": {
+   "label": "irrelevant",
+   "why": "talks only to localhost gateway/local files"
+  },
+  "environment-and-constraints::C-AUTH-RECOVERY": {
+   "label": "irrelevant",
+   "why": "no accounts or credentials to recover: single-user local tool: no accounts, roles or other users"
+  },
+  "environment-and-constraints::C-AUTH-ROLE-CHANGE": {
+   "label": "relevant",
+   "why": "gateway access to folders can be revoked mid-session (0.4.2 handled crash, not rights)"
+  },
+  "environment-and-constraints::C-SRCH-SCOPE": {
+   "label": "irrelevant",
+   "why": "no per-user visibility: single-user local tool: no accounts, roles or other users"
+  },
+  "headless-runs-and-the-one-runner-guard::C-INTG-TRUST": {
+   "label": "found",
+   "why": "explicit decision on runner tool surface (tasks Phase B)"
+  },
+  "notifications::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "project-discovery::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "quality-gate::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "questions-decisions-and-learnings::C-SENS-PROTECT": {
+   "label": "irrelevant",
+   "why": "local localhost tool on operator's disk; managed-key encryption not applicable"
+  },
+  "restart-safety::C-AI-DATA-LEAK": {
+   "label": "irrelevant",
+   "why": "forwards operator's own commands; no other users' data or provider policy surface"
+  },
+  "restart-safety::C-MONEY-DUPLICATE": {
+   "label": "irrelevant",
+   "why": "does not count or charge usage"
+  },
+  "restart-safety::C-SENS-EXPOSURE": {
+   "label": "relevant",
+   "why": "handles KIROCREW_TOKEN; must not print it"
+  },
+  "safe-install-and-harness-management::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "start-a-new-run::C-AI-ACTIONS": {
+   "label": "found",
+   "why": "Start headless explicit confirm (tasks A4, Phase B confirm dialog)"
+  },
+  "tokenomics::C-SENS-EXPOSURE": {
+   "label": "irrelevant",
+   "why": "shows operator's own data; no secrets/personal data surface here"
+  },
+  "actions-menu::C-DB-LOST-UPDATE": {
+   "label": "irrelevant",
+   "why": "sends commands; no record updates"
+  },
+  "activity-panel::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "autonomy-and-model-governance::C-UI-DESTRUCTIVE": {
+   "label": "relevant",
+   "why": "Trust/Autonomous mode is consequential"
+  },
+  "drive-observability::C-DB-LOST-UPDATE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-INTG-SHELL": {
+   "label": "irrelevant",
+   "why": "no subprocess calls here"
+  },
+  "environment-and-constraints::C-INTG-SHELL": {
+   "label": "relevant",
+   "why": "spawns bun/git/osascript"
+  },
+  "live-refresh::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-DEP-UPGRADE": {
+   "label": "found",
+   "why": "0.3.2 maxDepth meaning changed, nothing dropped, no config change"
+  },
+  "project-discovery::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only component; nothing irreversible"
+  },
+  "quality-gate::C-INTG-SHELL": {
+   "label": "irrelevant",
+   "why": "no subprocess calls here"
+  },
+  "quality-gate::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only component; nothing irreversible"
+  },
+  "questions-decisions-and-learnings::C-DEP-UPGRADE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "run-state-and-stage-display::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only component; nothing irreversible"
+  },
+  "start-a-new-run::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "presents no model factual claims"
+  },
+  "tokenomics::C-AI-GROUNDING": {
+   "label": "irrelevant",
+   "why": "presents no model factual claims"
+  },
+  "tokenomics::C-UI-DESTRUCTIVE": {
+   "label": "irrelevant",
+   "why": "read-only component; nothing irreversible"
+  },
+  "tool-approvals::C-DB-LOST-UPDATE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "UI menu has no health signal"
+  },
+  "active-intent-scoping::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-OBS-SILENT-FAIL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-DB-CACHE-STALE": {
+   "label": "found",
+   "why": "releases API cached 15 min; local repo 'needs build'"
+  },
+  "ai-dlc-sources::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "no gh -> attestation 'unavailable'; offline uses prepared release"
+  },
+  "autonomy-and-model-governance::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "autonomy-and-model-governance::C-FORM-VALIDATION": {
+   "label": "irrelevant",
+   "why": "dial/select, no free input"
+  },
+  "autonomy-and-model-governance::C-INTG-ABSENT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "autonomy-and-model-governance::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "autonomy-and-model-governance::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "autonomy-and-model-governance::C-UI-ERROR": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "unknown values fall back; old flat keys accepted (0.3.0/0.4.0)"
+  },
+  "configuration-and-settings::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "configuration-and-settings::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "0.4.0 ONE preferences store"
+  },
+  "conversation-offers-continue-and-stalled-session::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-FMT-ESCAPING": {
+   "label": "found",
+   "why": "comma-containing conversation labels rejoined (0.2.0)"
+  },
+  "conversation-offers-continue-and-stalled-session::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "older host without deriveFollowUpOptions shows no panel"
+  },
+  "conversation-offers-continue-and-stalled-session::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "conversation-offers-continue-and-stalled-session::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-DB-CACHE-STALE": {
+   "label": "found",
+   "why": "0.3.1 cached slot; stale slot detection"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-ID-DANGLING": {
+   "label": "found",
+   "why": "missing slot with lingering session = stale, rotate (tasks)"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "0.3.1 resolved slot in one sticky store; drive-slots.json canonical record"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-UI-CONSISTENCY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-UI-ERROR": {
+   "label": "found",
+   "why": "'Send failed:' shows Crew error, code, HTTP status"
+  },
+  "environment-and-constraints::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-CFG-MISSING": {
+   "label": "found",
+   "why": "documented precedence env > config > shipped defaults"
+  },
+  "environment-and-constraints::C-DB-CACHE-STALE": {
+   "label": "found",
+   "why": "discovery stale-while-revalidate, 120 s TTL"
+  },
+  "environment-and-constraints::C-FORM-VALIDATION": {
+   "label": "irrelevant",
+   "why": "no form of its own"
+  },
+  "environment-and-constraints::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "gates::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "gates::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "gates::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "known gate-line formats; unverifiable options flagged (0.2.0)"
+  },
+  "gates::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "display panel has no health signal"
+  },
+  "headless-runs-and-the-one-runner-guard::C-CFG-INVALID": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-ID-COLLISION": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "headless-runs-and-the-one-runner-guard::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-DB-CACHE-STALE": {
+   "label": "found",
+   "why": "stale tab bundle refuses to drive (drive observability)"
+  },
+  "installation-and-distribution::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-FMT-SCHEMA-DRIFT": {
+   "label": "found",
+   "why": "0.4.0 old-bundle POST /settings still accepted"
+  },
+  "installation-and-distribution::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-INTG-ABSENT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "installation-and-distribution::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "0.2.0 app.json single source of version"
+  },
+  "live-refresh::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "0.4.2 F3 denied re-walk no longer replaces snapshot with []"
+  },
+  "live-refresh::C-ID-DANGLING": {
+   "label": "found",
+   "why": "deleted runs pruned, no crash (B1)"
+  },
+  "live-refresh::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "app events never reach UI on 0.8.0-insider.1 -> polling (tasks)"
+  },
+  "live-refresh::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "live-refresh::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "live-refresh::C-OBS-SILENT-FAIL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-COLL-PARTIAL": {
+   "label": "found",
+   "why": "0.4.2 'Couldn't read N runs', unreadable runs stay on board"
+  },
+  "project-discovery::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "project-discovery::C-ID-DANGLING": {
+   "label": "found",
+   "why": "deleted runs pruned (B1); denied stat is not a delete (0.4.2)"
+  },
+  "project-discovery::C-OBS-HEALTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "quality-gate::C-DB-CACHE-STALE": {
+   "label": "irrelevant",
+   "why": "no cache"
+  },
+  "quality-gate::C-FMT-ESCAPING": {
+   "label": "irrelevant",
+   "why": "no data parsing"
+  },
+  "quality-gate::C-FMT-SCHEMA-DRIFT": {
+   "label": "irrelevant",
+   "why": "parses no input format"
+  },
+  "quality-gate::C-ID-DANGLING": {
+   "label": "irrelevant",
+   "why": "test gate holds no references"
+  },
+  "quality-gate::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "test_release pins app.json vs CHANGELOG; test_board_view pins TS registries"
+  },
+  "questions-decisions-and-learnings::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "questions-decisions-and-learnings::C-FMT-ESCAPING": {
+   "label": "found",
+   "why": "S1 comma-split option labels; 0.2.0 comma labels rejoined"
+  },
+  "questions-decisions-and-learnings::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "/learnings falls back to memory.md when engine unavailable (L1)"
+  },
+  "restart-safety::C-UI-CONSISTENCY": {
+   "label": "irrelevant",
+   "why": "CLI with one verdict output"
+  },
+  "restart-safety::C-UI-ERROR": {
+   "label": "found",
+   "why": "verdict + reason per slot; exit 2 could not check"
+  },
+  "role-lens-and-capabilities-panel::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "role-lens-and-capabilities-panel::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "role-lens-and-capabilities-panel::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "0.4.0 defaultRole moved into one prefs store"
+  },
+  "role-lens-and-capabilities-panel::C-UI-CONSISTENCY": {
+   "label": "found",
+   "why": "0.4.0 rail counts the lens's stages"
+  },
+  "role-lens-and-capabilities-panel::C-UI-ERROR": {
+   "label": "found",
+   "why": "0.4.0 failed prefs save shown with Retry (role persisted there)"
+  },
+  "run-state-and-stage-display::C-FMT-ESCAPING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "run-state-and-stage-display::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "run-state-and-stage-display::C-NET-ERROR-BODY": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "run-state-and-stage-display::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "display has no health signal"
+  },
+  "run-state-and-stage-display::C-OBS-SILENT-FAIL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-ID-DANGLING": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "safe-install-and-harness-management::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "no bun -> install refused, never copied"
+  },
+  "start-a-new-run::C-COLL-PARTIAL": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "start-a-new-run::C-FMT-SCHEMA-DRIFT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "start-a-new-run::C-INTG-ABSENT": {
+   "label": "found",
+   "why": "no drive harness -> add-harness flow (tasks safe install)"
+  },
+  "start-a-new-run::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-DB-CACHE-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "tokenomics::C-ID-DANGLING": {
+   "label": "found",
+   "why": "F8 deleted folder/legacy slot usage kept in Overhead"
+  },
+  "tokenomics::C-OBS-SILENT-FAIL": {
+   "label": "found",
+   "why": "C5: dropped second unpriced reason fixed"
+  },
+  "tokenomics::C-SYNC-SOURCE-OF-TRUTH": {
+   "label": "found",
+   "why": "vendored rate card never edited; costKeyOf twin of chipOf (V5)"
+  },
+  "tool-approvals::C-OBS-HEALTH": {
+   "label": "irrelevant",
+   "why": "no health signal"
+  },
+  "tool-approvals::C-OBS-SILENT-FAIL": {
+   "label": "found",
+   "why": "sticky result + drive-log kind: approval"
+  },
+  "actions-menu::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "active-intent-scoping::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "activity-panel::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "ai-dlc-sources::C-DB-MIGRATION": {
+   "label": "relevant",
+   "why": "pre-2.9 vs current release layouts"
+  },
+  "ai-dlc-sources::C-DEP-ROLLBACK": {
+   "label": "relevant",
+   "why": "older prepared release / pinned source"
+  },
+  "ai-dlc-sources::C-FORM-DOUBLE-SUBMIT": {
+   "label": "found",
+   "why": "re-prepare race test (tasks distribution sources)"
+  },
+  "ai-dlc-sources::C-FORM-SERVER-TRUST": {
+   "label": "relevant",
+   "why": "backend has full fs access; enforce rules server-side"
+  },
+  "ai-dlc-sources::C-NET-CASCADE": {
+   "label": "relevant",
+   "why": "remote fan-out should be bounded"
+  },
+  "ai-dlc-sources::C-NET-RETRY": {
+   "label": "relevant",
+   "why": "prepare retries"
+  },
+  "ai-dlc-sources::C-NET-TIMEOUT": {
+   "label": "found",
+   "why": "heavy prepare work in background thread with timeouts (tasks sources)"
+  },
+  "conversation-offers-continue-and-stalled-session::C-NET-RETRY": {
+   "label": "relevant",
+   "why": "Continue resends"
+  },
+  "drive-observability::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-INJECTION": {
+   "label": "relevant",
+   "why": "agents with tool access read repo/model content; applies"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-CONC-DOUBLE-RUN": {
+   "label": "found",
+   "why": "0.3.1 one in-flight slot refresh per folder; auto-begin exactly once"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-CONC-RACE": {
+   "label": "found",
+   "why": "rotate compare-and-swap; claimBegin exactly once (tasks stale session/new intent)"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-NET-CASCADE": {
+   "label": "relevant",
+   "why": "remote fan-out should be bounded"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-NET-RETRY": {
+   "label": "found",
+   "why": "0.2.0 duplicate-send confirm (message delivered 5x); adopt history-less keys"
+  },
+  "environment-and-constraints::C-AI-INJECTION": {
+   "label": "relevant",
+   "why": "agents with tool access read repo/model content; applies"
+  },
+  "environment-and-constraints::C-CONC-DOUBLE-RUN": {
+   "label": "relevant",
+   "why": "polled/background jobs may overlap"
+  },
+  "environment-and-constraints::C-CONC-RACE": {
+   "label": "relevant",
+   "why": "several tabs/actors on one folder"
+  },
+  "environment-and-constraints::C-DB-MIGRATION": {
+   "label": "found",
+   "why": "0.4.0/0.4.1 prefs v0->v1->v2 migration in config.json"
+  },
+  "environment-and-constraints::C-DEP-ROLLBACK": {
+   "label": "relevant",
+   "why": "app versions"
+  },
+  "environment-and-constraints::C-DEP-SUPPLY-CHAIN": {
+   "label": "relevant",
+   "why": "bun/gh/host SDK deps"
+  },
+  "environment-and-constraints::C-FORM-DOUBLE-SUBMIT": {
+   "label": "relevant",
+   "why": "repeat submits possible"
+  },
+  "environment-and-constraints::C-FORM-SERVER-TRUST": {
+   "label": "relevant",
+   "why": "backend has full fs access; enforce rules server-side"
+  },
+  "environment-and-constraints::C-FS-FULL": {
+   "label": "relevant",
+   "why": "writes app files to disk"
+  },
+  "environment-and-constraints::C-FS-PARTIAL": {
+   "label": "found",
+   "why": "0.4.0 prefs migration as one atomic write under config lock"
+  },
+  "environment-and-constraints::C-FS-SYMLINK": {
+   "label": "found",
+   "why": "0.3.2/0.4.2 symlinked roots deduped by inode, identity containment"
+  },
+  "environment-and-constraints::C-NET-CASCADE": {
+   "label": "relevant",
+   "why": "remote fan-out should be bounded"
+  },
+  "environment-and-constraints::C-NET-RETRY": {
+   "label": "relevant",
+   "why": "gateway calls"
+  },
+  "environment-and-constraints::C-NET-TIMEOUT": {
+   "label": "relevant",
+   "why": "remote calls need timeouts"
+  },
+  "environment-and-constraints::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "gates::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "headless-runs-and-the-one-runner-guard::C-CONC-DOUBLE-RUN": {
+   "label": "found",
+   "why": "one-runner guard: no second headless spawn (tasks L2)"
+  },
+  "headless-runs-and-the-one-runner-guard::C-CONC-RACE": {
+   "label": "found",
+   "why": "one-runner guard vs attended slot (tasks L2, TESTING 4l)"
+  },
+  "headless-runs-and-the-one-runner-guard::C-NET-RETRY": {
+   "label": "relevant",
+   "why": "spawn retry must not double-spawn"
+  },
+  "installation-and-distribution::C-DB-MIGRATION": {
+   "label": "found",
+   "why": "0.2.0 skew banners; 0.4.0 old-tab POST /settings still accepted, prefs migrated"
+  },
+  "installation-and-distribution::C-DEP-ROLLBACK": {
+   "label": "relevant",
+   "why": "app reinstall rollback via tags"
+  },
+  "installation-and-distribution::C-DEP-SUPPLY-CHAIN": {
+   "label": "relevant",
+   "why": "committed bundle, npm ci"
+  },
+  "installation-and-distribution::C-TXT-INJECTION": {
+   "label": "irrelevant",
+   "why": "no displayed text surface"
+  },
+  "live-refresh::C-CONC-DOUBLE-RUN": {
+   "label": "relevant",
+   "why": "polled/background jobs may overlap"
+  },
+  "live-refresh::C-CONC-RACE": {
+   "label": "found",
+   "why": "drawer vs board copy conflict: newest read wins (tasks answer-mode merge)"
+  },
+  "live-refresh::C-NET-RETRY": {
+   "label": "irrelevant",
+   "why": "idempotent reads only"
+  },
+  "quality-gate::C-DB-MIGRATION": {
+   "label": "irrelevant",
+   "why": "no persisted schema owned here"
+  },
+  "quality-gate::C-DEP-ROLLBACK": {
+   "label": "irrelevant",
+   "why": "no release/version of its own to roll back"
+  },
+  "quality-gate::C-DEP-SUPPLY-CHAIN": {
+   "label": "relevant",
+   "why": "CI deps"
+  },
+  "questions-decisions-and-learnings::C-DB-MIGRATION": {
+   "label": "found",
+   "why": "S1: AI-DLC 2.8.2 vs 2.10 audit formats handled (tasks)"
+  },
+  "questions-decisions-and-learnings::C-FORM-DOUBLE-SUBMIT": {
+   "label": "found",
+   "why": "answered lock + Answer again anyway (0.2.0, tasks V1)"
+  },
+  "questions-decisions-and-learnings::C-FORM-SERVER-TRUST": {
+   "label": "relevant",
+   "why": "backend has full fs access; enforce rules server-side"
+  },
+  "questions-decisions-and-learnings::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "restart-safety::C-NET-RETRY": {
+   "label": "irrelevant",
+   "why": "idempotent reads only"
+  },
+  "safe-install-and-harness-management::C-DB-MIGRATION": {
+   "label": "relevant",
+   "why": "installs of mixed AI-DLC versions"
+  },
+  "safe-install-and-harness-management::C-DEP-ROLLBACK": {
+   "label": "relevant",
+   "why": "AI-DLC install rollback; cli.json restored on failed apply"
+  },
+  "safe-install-and-harness-management::C-DEP-SUPPLY-CHAIN": {
+   "label": "found",
+   "why": "Prepare verified release: checksum + gh attestation (tasks adopt)"
+  },
+  "safe-install-and-harness-management::C-SYNC-CONFLICT": {
+   "label": "found",
+   "why": "plan token refuses if project changed; conflicts refused; cli.json backup + merge-back"
+  },
+  "safe-install-and-harness-management::C-TXT-INJECTION": {
+   "label": "relevant",
+   "why": "displays audit/model/file text; must be escaped"
+  },
+  "start-a-new-run::C-DB-MIGRATION": {
+   "label": "relevant",
+   "why": "installer version differences"
+  },
+  "start-a-new-run::C-DEP-ROLLBACK": {
+   "label": "irrelevant",
+   "why": "no release/version of its own to roll back"
+  },
+  "start-a-new-run::C-FORM-DOUBLE-SUBMIT": {
+   "label": "relevant",
+   "why": "repeat submits possible"
+  },
+  "start-a-new-run::C-FORM-SERVER-TRUST": {
+   "label": "found",
+   "why": "/upload server caps, basename sanitize, containment (tasks T1.2, T5.3)"
+  },
+  "tool-approvals::C-NET-RETRY": {
+   "label": "relevant",
+   "why": "approve POST then poll; stale ids refreshed"
+  },
+  "actions-menu::C-COLL-HUGE": {
+   "label": "irrelevant",
+   "why": "item count bounded by the install (~42 skills)"
+  },
+  "actions-menu::C-DEP-FIRST-RUN": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "actions-menu::C-UI-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "active-intent-scoping::C-DEP-FIRST-RUN": {
+   "label": "found",
+   "why": "no cursor / flat layout drives as before (intentScope tests)"
+  },
+  "active-intent-scoping::C-UI-STALE": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-COLL-HUGE": {
+   "label": "found",
+   "why": "last 200 events, collapsed to 8 rows with Show all"
+  },
+  "activity-panel::C-DEP-FIRST-RUN": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "activity-panel::C-TXT-EQUALITY": {
+   "label": "irrelevant",
+   "why": "no text dedup/comparison that matters here"
+  },
+  "ai-dlc-sources::C-AI-COST-LATENCY": {
+   "label": "irrelevant",
+   "why": "makes no model calls of its own"
+  },
+  "ai-dlc-sources::C-DEP-FIRST-RUN": {
+   "label": "found",
+   "why": "status 'unconfigured'; Start disabled until ready"
+  },
+  "ai-dlc-sources::C-FMT-DUP-KEYS": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-ID-ALIAS": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-NET-RATE-LIMIT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "ai-dlc-sources::C-TXT-EQUALITY": {
+   "label": "relevant",
+   "why": "version/repo string comparisons"
+  },
+  "autonomy-and-model-governance::C-AI-COST-LATENCY": {
+   "label": "relevant",
+   "why": "model choice; deprecated model ids"
+  },
+  "conversation-offers-continue-and-stalled-session::C-AI-COST-LATENCY": {
+   "label": "irrelevant",
+   "why": "makes no model calls of its own"
+  },
+  "conversation-offers-continue-and-stalled-session::C-DEP-FIRST-RUN": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-observability::C-DEP-FIRST-RUN": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-CONTEXT-LIMIT": {
+   "label": "irrelevant",
+   "why": "cockpit forwards short commands; context handling is the agent's"
+  },
+  "drive-sessions-and-the-stale-session-guard::C-AI-COST-LATENCY": {
+   "label": "irrelevant",
+   "why": "makes no model calls of its own"
+  },
+  "environment-and-constraints::C-AI-CONTEXT-LIMIT": {
+   "label": "irrelevant",
+   "why": "cockpit forwards short commands; context handling is the agent's"
+  },
+  "environment-and-constraints::C-AI-COST-LATENCY": {
+   "label": "relevant",
+   "why": "model spend via runs"
+  },
+  "environment-and-constraints::C-DEP-FIRST-RUN": {
+   "label": "found",
+   "why": "first walk with no snapshot is synchronous (fixes 2026-09-25)"
+  },
+  "environment-and-constraints::C-FS-CHANGED": {
+   "label": "found",
+   "why": "watch signature mtime/size re-describe (live refresh)"
+  },
+  "environment-and-constraints::C-FS-MISSING": {
+   "label": "found",
+   "why": "0.4.2 permission-denied folders reported"
+  },
+  "environment-and-constraints::C-NET-RATE-LIMIT": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  },
+  "environment-and-constraints::C-NUM-UNKNOWN-VS-ZERO": {
+   "label": "found",
+   "why": "0.4.1 Cost $ '\u2014' vs Turns '0'; unpriced never free"
+  },
+  "environment-and-constraints::C-UI-STALE": {
+   "label": "found",
+   "why": "'updated Ns ago' freshness indicator (live refresh)"
+  },
+  "gates::C-DEP-FIRST-RUN": {
+   "label": "relevant",
+   "why": "applies to this local tool; no evidence it mattered"
+  }
+ }
+}

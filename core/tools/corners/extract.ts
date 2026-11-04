@@ -96,10 +96,14 @@ function fromClauses(doc: InputDoc): Component[] {
   const clauses: string[] = [];
   let depth = 0;
   let buf = "";
-  for (const ch of text) {
+  const chars = [...text];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
     if (ch === "(") depth++;
     if (ch === ")") depth = Math.max(0, depth - 1);
-    if (depth === 0 && (ch === "," || ch === ";" || ch === ".")) {
+    // a "." between digits is a decimal or version ("WCAG 2.1"), not a clause end
+    const decimal = ch === "." && /\d/.test(chars[i - 1] ?? "") && /\d/.test(chars[i + 1] ?? "");
+    if (depth === 0 && !decimal && (ch === "," || ch === ";" || ch === ".")) {
       clauses.push(buf);
       buf = "";
     } else buf += ch;

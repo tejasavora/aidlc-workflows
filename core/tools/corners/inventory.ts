@@ -8,6 +8,7 @@ import {
   blastRadiusOf,
   type CellJudge,
   combine,
+  externalOf,
   intentIsRegulated,
   noveltyOf,
   nullJudge,
@@ -116,7 +117,7 @@ export function buildInventory(docs: InputDoc[], opts: BuildOptions): Inventory 
         ambiguity: amb.value,
         novelty: noveltyOf(norm, config, opts.profile),
         blastRadius: comp.kind === "intent" ? round(cond.severity / 3) : blastRadiusOf(cond.severity, exposure, config),
-        regulatory: regulatoryOf(cond, intentRegulated),
+        regulatory: regulatoryOf(cond, intentRegulated, config),
         priorFindings: prior.value,
       };
       const cell: Cell = {
@@ -138,7 +139,7 @@ export function buildInventory(docs: InputDoc[], opts: BuildOptions): Inventory 
       const v = judge.judge(cell, comp);
       if (v?.ambiguity !== undefined) cell.factors.ambiguity = round(Math.max(0, Math.min(1, v.ambiguity)));
       if (v?.mustBeTrue) cell.mustBeTrue = v.mustBeTrue;
-      cell.score = combine(cell.factors, config);
+      cell.score = combine(cell.factors, config, externalOf(on, config));
       cells.push(cell);
     }
   }

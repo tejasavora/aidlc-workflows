@@ -1,0 +1,552 @@
+[
+  {
+    "condition": "C-CFG-INVALID",
+    "finding": "Cloudification tool accepts unknown flags silently with exit 0, so wrong dataset was fetched",
+    "source": "SAP#12"
+  },
+  {
+    "condition": "C-OBS-HEALTH",
+    "finding": "Doctor cache check validates age not variant, reports green on wrong dataset",
+    "source": "SAP#13"
+  },
+  {
+    "condition": "C-CFG-PRECEDENCE",
+    "finding": "--check ignores resolved variant pin and silently defaults to public cloud",
+    "source": "SAP#17"
+  },
+  {
+    "condition": "C-OBS-HEALTH",
+    "finding": "Doctor MCP check passes on .mcp.json presence while host skipped the malformed server entry",
+    "source": "SAP#19"
+  },
+  {
+    "condition": "C-CFG-INVALID",
+    "finding": "Doctor MCP check passes on .mcp.json presence while host skipped the malformed server entry",
+    "source": "SAP#19"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "Approved upstream artifact cannot be corrected; two documents left asserting different facts with no propagation path",
+    "source": "SAP#34"
+  },
+  {
+    "condition": "C-UI-CONSISTENCY",
+    "finding": "Progress counter in-scope figure disagrees with the state file's own completion count",
+    "source": "SAP#44"
+  },
+  {
+    "condition": "C-CONC-CRASH-RESUME",
+    "finding": "Per-stage revision count lives only in conversation, lost on park so escape hatch never fires",
+    "source": "SAP#43"
+  },
+  {
+    "condition": "C-OBS-HEALTH",
+    "finding": "Hook whose matcher cannot fire in host reported identically to not-yet-fired",
+    "source": "SAP#51"
+  },
+  {
+    "condition": "C-INTG-ABSENT",
+    "finding": "Hook whose matcher cannot fire in host reported identically to not-yet-fired",
+    "source": "SAP#51"
+  },
+  {
+    "condition": "C-OBS-AUDIT",
+    "finding": "File written by shell invisible to the artifact ledger; ledger and disk disagree",
+    "source": "SAP#47"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "File written by shell invisible to the artifact ledger; ledger and disk disagree",
+    "source": "SAP#47"
+  },
+  {
+    "condition": "C-FMT-ESCAPING",
+    "finding": "Control character in engine directive breaks JSON parse of its own output",
+    "source": "SAP#48"
+  },
+  {
+    "condition": "C-AI-CONTEXT-LIMIT",
+    "finding": "Resume re-emits full stage-entry context load; context occupancy grows to a silent wall",
+    "source": "SAP#40"
+  },
+  {
+    "condition": "C-AI-COST-LATENCY",
+    "finding": "Resume re-emits full stage-entry context load; context occupancy grows to a silent wall",
+    "source": "SAP#40"
+  },
+  {
+    "condition": "C-FMT-ESCAPING",
+    "finding": "Sensor URL extractor stops at '<' of a placeholder, reports unpinned while reading the pin from same file",
+    "source": "SAP#52"
+  },
+  {
+    "condition": "C-UI-STALE",
+    "finding": "Sensor result files never cleared on pass, so newest file can be a stale failure",
+    "source": "SAP#56"
+  },
+  {
+    "condition": "C-FMT-EMPTY",
+    "finding": "Traceability sensor fails empty-coverage unit on early return and emits uncomputed default zeros as if measured",
+    "source": "SAP#60"
+  },
+  {
+    "condition": "C-NUM-UNKNOWN-VS-ZERO",
+    "finding": "Traceability sensor fails empty-coverage unit on early return and emits uncomputed default zeros as if measured",
+    "source": "SAP#60"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Unit settles with an empty diary and nothing says so; learnings ritual runs on a fraction of units and reports success",
+    "source": "SAP#65"
+  },
+  {
+    "condition": "C-COLL-PARTIAL",
+    "finding": "Unit settles with an empty diary and nothing says so; learnings ritual runs on a fraction of units and reports success",
+    "source": "SAP#65"
+  },
+  {
+    "condition": "C-COLL-HUGE",
+    "finding": "'One option per candidate' contract unsatisfiable above host cap of 16 with no batching rule",
+    "source": "SAP#68"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Deleting prior Review before recording request silently disarms the challenge guard with no diagnostic",
+    "source": "SAP#69"
+  },
+  {
+    "condition": "C-FMT-MALFORMED",
+    "finding": "One table row missing a column aborts the gate brief; positional read with no arity check, error names wrong cause",
+    "source": "SAP#70"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "One table row missing a column aborts the gate brief; positional read with no arity check, error names wrong cause",
+    "source": "SAP#70"
+  },
+  {
+    "condition": "C-DB-PARTIAL-WRITE",
+    "finding": "Approve command writes a rejection backfill then fails its own precondition, mutating state on failure",
+    "source": "SAP#71"
+  },
+  {
+    "condition": "C-NET-ERROR-BODY",
+    "finding": "check_syntax never transmits source; parses 'Resource does not exist' response as zero errors / PASS",
+    "source": "SAP#72"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "check_syntax never transmits source; parses 'Resource does not exist' response as zero errors / PASS",
+    "source": "SAP#72"
+  },
+  {
+    "condition": "C-CONC-CRASH-RESUME",
+    "finding": "Artifact presence read as unit progress; failed build routed forward and failed attempt unrecoverable, doctor stays clean",
+    "source": "SAP#74"
+  },
+  {
+    "condition": "C-OBS-HEALTH",
+    "finding": "Artifact presence read as unit progress; failed build routed forward and failed attempt unrecoverable, doctor stays clean",
+    "source": "SAP#74"
+  },
+  {
+    "condition": "C-INTENT-RISKS",
+    "finding": "Load-bearing assumption 'object creation allowed' never tested until final build stage, and false",
+    "source": "SAP#76"
+  },
+  {
+    "condition": "C-UI-DESTRUCTIVE",
+    "finding": "aidlc-jump backward resets the completed target stage with no confirmation of what it destroys",
+    "source": "SAP#77"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "Workspace-mutation guard message says plan is 'approved' in the branch where approval is not current",
+    "source": "SAP#78"
+  },
+  {
+    "condition": "C-UI-CONSISTENCY",
+    "finding": "Workspace-mutation guard message says plan is 'approved' in the branch where approval is not current",
+    "source": "SAP#78"
+  },
+  {
+    "condition": "C-ID-DANGLING",
+    "finding": "Review pass can drop prior finding IDs; human dispositions attached to them vanish from the view",
+    "source": "SAP#79"
+  },
+  {
+    "condition": "C-FS-JUNK",
+    "finding": "Code-generation source floor measures .DS_Store and installed plugin tree",
+    "source": "SAP#80"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Bridge verification layer: 3 of 4 instruments report success for work never performed",
+    "source": "SAP#84"
+  },
+  {
+    "condition": "C-ID-DANGLING",
+    "finding": "run_atc_check reports 'No issues found' for an object that cannot exist",
+    "source": "SAP#81"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "run_atc_check reports 'No issues found' for an object that cannot exist",
+    "source": "SAP#81"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "run_unit_tests reports 'N passed' for methods it did not execute and counts a keyword as a test",
+    "source": "SAP#82"
+  },
+  {
+    "condition": "C-NUM-BOUNDARY",
+    "finding": "create_or_update_test_class reports success for an over-length 31-char name",
+    "source": "SAP#83"
+  },
+  {
+    "condition": "C-INTG-ABSENT",
+    "finding": "Plugin never states the bridge's executable envelope; absent capabilities offered as live choices",
+    "source": "SAP#32"
+  },
+  {
+    "condition": "C-DEP-UPGRADE",
+    "finding": "Compose refuses to overwrite differing plugin file; plugin-sync reports success exit 0, install silently stale",
+    "source": "SAP#15"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Compose refuses to overwrite differing plugin file; plugin-sync reports success exit 0, install silently stale",
+    "source": "SAP#15"
+  },
+  {
+    "condition": "C-CFG-MISSING",
+    "finding": "plugin-sync discovers plugins from env vars only and says 'no installed plugins' when unset",
+    "source": "SAP#14"
+  },
+  {
+    "condition": "C-ID-ALIAS",
+    "finding": "Directive publishes artifact stem; --reject-finding matches only full path; error misattributes cause",
+    "source": "SAP#27"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "Directive publishes artifact stem; --reject-finding matches only full path; error misattributes cause",
+    "source": "SAP#27"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "Review-cap message instructs 'do not ask again' while the other tool demands a review",
+    "source": "SAP#28"
+  },
+  {
+    "condition": "C-FORM-VALIDATION",
+    "finding": "Status-enum refusal names the invalid value but not the valid ones",
+    "source": "SAP#30"
+  },
+  {
+    "condition": "C-FMT-ESCAPING",
+    "finding": "Learnings surface truncates candidates at first comma and persists the fragment",
+    "source": "SAP#23"
+  },
+  {
+    "condition": "C-TXT-TRUNCATE",
+    "finding": "Learnings surface truncates candidates at first comma and persists the fragment",
+    "source": "SAP#23"
+  },
+  {
+    "condition": "C-FMT-SCHEMA-DRIFT",
+    "finding": "persist's selections schema uses candidate_id while surface emits id",
+    "source": "SAP#24"
+  },
+  {
+    "condition": "C-FORM-VALIDATION",
+    "finding": "Refusal names no offending construct",
+    "source": "SAP#22"
+  },
+  {
+    "condition": "C-ID-DANGLING",
+    "finding": "Stage consumed a nonexistent artifact; optional consume silently resolved to nothing",
+    "source": "SAP#16"
+  },
+  {
+    "condition": "C-NET-ERROR-BODY",
+    "finding": "MCP server converts '400 Session Timed Out' into 'No objects found'; no re-auth",
+    "source": "SAP#35"
+  },
+  {
+    "condition": "C-AUTH-EXPIRED",
+    "finding": "MCP server converts '400 Session Timed Out' into 'No objects found'; no re-auth",
+    "source": "SAP#35"
+  },
+  {
+    "condition": "C-INTG-VERSION",
+    "finding": "Agent-config-only hooks do not fire on newer kiro-cli; runtime-graph goes stale",
+    "source": "SAP#R2-K1"
+  },
+  {
+    "condition": "C-DB-CACHE-STALE",
+    "finding": "Agent-config-only hooks do not fire on newer kiro-cli; runtime-graph goes stale",
+    "source": "SAP#R2-K1"
+  },
+  {
+    "condition": "C-COLL-PARTIAL",
+    "finding": "Stage advanced to Complete while one unit's final review produced no valid verdict",
+    "source": "SAP#R2-K8"
+  },
+  {
+    "condition": "C-DB-PARTIAL-WRITE",
+    "finding": "Blocked steering continue mutates token state before refusing; token field renamed w vs wb causes HMAC mismatch",
+    "source": "SAP#R2-K9"
+  },
+  {
+    "condition": "C-FMT-SCHEMA-DRIFT",
+    "finding": "Blocked steering continue mutates token state before refusing; token field renamed w vs wb causes HMAC mismatch",
+    "source": "SAP#R2-K9"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "Fingerprint reports 'no valid JSON block' for a byte mismatch caused by a newline reflowed to a space",
+    "source": "SAP#R2-K10"
+  },
+  {
+    "condition": "C-TXT-EQUALITY",
+    "finding": "Fingerprint reports 'no valid JSON block' for a byte mismatch caused by a newline reflowed to a space",
+    "source": "SAP#R2-K10"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Bridge run_unit_tests is placeholder-only and returns placeholder as if a run",
+    "source": "SAP#R2-K11"
+  },
+  {
+    "condition": "C-FS-JUNK",
+    "finding": "Source floor fails closed on .DS_Store OS artifact, blocking stage completion",
+    "source": "SAP#R2-K13"
+  },
+  {
+    "condition": "C-UI-CONSISTENCY",
+    "finding": "Terminal reports both 'complete' and 'drifted / needs revalidation' despite sound results",
+    "source": "SAP#R2-K16"
+  },
+  {
+    "condition": "C-DEP-FIRST-RUN",
+    "finding": "VL Stop gate blocks every turn-end from stage 1.1 on a fresh workflow, unsatisfiable until 2.7",
+    "source": "VL#1"
+  },
+  {
+    "condition": "C-FS-MISSING",
+    "finding": "Autonomy guard probed a path the framework never writes, silently dead; test passed on hand-created fixture",
+    "source": "VL#2"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Advisory sensors printed nothing on pass:false; failure and clean pass byte-identical",
+    "source": "VL#7"
+  },
+  {
+    "condition": "C-FS-CHANGED",
+    "finding": "Predicate not in probe seal; rewritten predicate kept verifying",
+    "source": "VL#8"
+  },
+  {
+    "condition": "C-AUTH-TENANT",
+    "finding": "Spec tenant trust chain: mutable custom tenant claim; cross-tenant negative test never attempts mutation",
+    "source": "VL#11"
+  },
+  {
+    "condition": "C-NET-RATE-LIMIT",
+    "finding": "Spec promises 429 with no throttling producer configured",
+    "source": "VL#12"
+  },
+  {
+    "condition": "C-INTENT-CONSISTENCY",
+    "finding": "Spec rates React UI as both a Must and a Should",
+    "source": "VL#13"
+  },
+  {
+    "condition": "C-ID-COLLISION",
+    "finding": "Colliding R- ID namespace with two meanings per id",
+    "source": "VL#14"
+  },
+  {
+    "condition": "C-INTENT-SCOPE",
+    "finding": "No artifact specifies how a user signs in; unspecified, not excluded",
+    "source": "VL#15"
+  },
+  {
+    "condition": "C-FMT-ESCAPING",
+    "finding": "Markdown section helpers stripped fenced code blocks from promoted content, exit 0",
+    "source": "VL#16"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Markdown section helpers stripped fenced code blocks from promoted content, exit 0",
+    "source": "VL#16"
+  },
+  {
+    "condition": "C-INTENT-CONSISTENCY",
+    "finding": "Spec user_description called both override and augment",
+    "source": "VL#17"
+  },
+  {
+    "condition": "C-INTENT-CONSISTENCY",
+    "finding": "Spec section implies a third endpoint another section never defines",
+    "source": "VL#18"
+  },
+  {
+    "condition": "C-DB-CACHE-STALE",
+    "finding": "review.ts reads a ledger recorded at detonation; reports stale criticals",
+    "source": "VL#20"
+  },
+  {
+    "condition": "C-CFG-MISSING",
+    "finding": "codegraph-sourced primitives with no anchor red unconditionally without naming the misconfiguration",
+    "source": "VL#26"
+  },
+  {
+    "condition": "C-FORM-PASTE",
+    "finding": "Blind reviewer's bolded AGREE/OBJECT markers swallowed by parser; round silently void",
+    "source": "VL#28"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Blind reviewer's bolded AGREE/OBJECT markers swallowed by parser; round silently void",
+    "source": "VL#28"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "review reported READY while mob lenses' NOT-READY findings were computed and discarded",
+    "source": "VL#29"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "project wrote a correct unit-of-work.md beside a stale unit-of-work-dependency.md the engine reads",
+    "source": "VL#30"
+  },
+  {
+    "condition": "C-AUTH-TENANT",
+    "finding": "must-call cannot prove tenantId flowed; defective tenant-key builder verified green",
+    "source": "VL#32"
+  },
+  {
+    "condition": "C-OBS-AUDIT",
+    "finding": "Only closing verb for a rejected assumption erased the human's rejection reason",
+    "source": "VL#36"
+  },
+  {
+    "condition": "C-UI-CONSISTENCY",
+    "finding": "verify re-runs a probe but never checks its seal; verify green while gate disagrees",
+    "source": "VL#38"
+  },
+  {
+    "condition": "C-CONC-CRASH-RESUME",
+    "finding": "Dispatched background reviewer died at park leaving no trace",
+    "source": "VL#41"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Dispatched background reviewer died at park leaving no trace",
+    "source": "VL#41"
+  },
+  {
+    "condition": "C-DB-LOST-UPDATE",
+    "finding": "Tool-generated artifact overwrote a review written into it",
+    "source": "VL#42"
+  },
+  {
+    "condition": "C-INTG-SHELL",
+    "finding": "Shell expansion corrupted batch writes and sealed values; stderr discarded",
+    "source": "VL#43"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Shell expansion corrupted batch writes and sealed values; stderr discarded",
+    "source": "VL#43"
+  },
+  {
+    "condition": "C-OBS-AUDIT",
+    "finding": "QUESTION_ANSWERED audit pair never enforced; zero pairs logged and nothing notices",
+    "source": "VL#45"
+  },
+  {
+    "condition": "C-FORM-PASTE",
+    "finding": "Stop hook regex fails when [Answer]: tag is wrapped in markdown emphasis",
+    "source": "VL#46"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "Four artifacts disagree where TENANT_CLAIM is bound; no instrument covers it",
+    "source": "VL#47"
+  },
+  {
+    "condition": "C-ID-COLLISION",
+    "finding": "must-not-call matches by name across whole index; anchorFile parameter never read",
+    "source": "VL#50"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "Remediation mints assertion symbols without updating naming-contract; sibling artifact goes stale",
+    "source": "VL#51"
+  },
+  {
+    "condition": "C-FS-JUNK",
+    "finding": "Sensors fire on out-of-stage files and JSON control files (unfalsifiable false positives) with no audit row",
+    "source": "VL#52"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Sensors fire on out-of-stage files and JSON control files (unfalsifiable false positives) with no audit row",
+    "source": "VL#52"
+  },
+  {
+    "condition": "C-CONC-CRASH-RESUME",
+    "finding": "Conductor persona delivered only on first run-stage of workflow; resumed sessions silently lack it",
+    "source": "VL#53"
+  },
+  {
+    "condition": "C-UI-ERROR",
+    "finding": "Gate's hold message prescribes a remedy the mint-time guard refuses",
+    "source": "VL#54"
+  },
+  {
+    "condition": "C-AI-GROUNDING",
+    "finding": "'Verified live' predicate from a doc read was wrong and mandated a vacuous test instrument",
+    "source": "VL#57"
+  },
+  {
+    "condition": "C-OBS-SILENT-FAIL",
+    "finding": "Unit kind assigned by slug regex; filter silently drops artifacts and unit reads as fully covered",
+    "source": "VL#59"
+  },
+  {
+    "condition": "C-COLL-PARTIAL",
+    "finding": "Unit kind assigned by slug regex; filter silently drops artifacts and unit reads as fully covered",
+    "source": "VL#59"
+  },
+  {
+    "condition": "C-OBS-SENSITIVE-LOGS",
+    "finding": "Closed TS interface claimed to prevent logging secrets; guard covers 1 of 4 call forms",
+    "source": "VL#61"
+  },
+  {
+    "condition": "C-AUTH-TENANT",
+    "finding": "Tenant isolation rule covers read path only; cross-tenant write has no instrument",
+    "source": "VL#62"
+  },
+  {
+    "condition": "C-FMT-DUP-KEYS",
+    "finding": "Superseded node drafts stored with live ids nested in live nodes; walks double-count and read stale copies",
+    "source": "VL#64"
+  },
+  {
+    "condition": "C-SYNC-SOURCE-OF-TRUTH",
+    "finding": "Superseded node drafts stored with live ids nested in live nodes; walks double-count and read stale copies",
+    "source": "VL#64"
+  },
+  {
+    "condition": "C-FMT-SCHEMA-DRIFT",
+    "finding": "Duplicate-pair check keyed at wrong depth compared null to null on all nodes and could not fail",
+    "source": "VL#65"
+  }
+]

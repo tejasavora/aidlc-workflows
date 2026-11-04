@@ -1,0 +1,2363 @@
+{
+  "intent": "260927-scientific-calculator",
+  "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "market-research",
+    "feasibility",
+    "scope-definition",
+    "team-formation",
+    "rough-mockups",
+    "approval-handoff",
+    "practices-discovery",
+    "requirements-analysis",
+    "user-stories",
+    "refined-mockups",
+    "domain-design",
+    "units-generation",
+    "contract-design",
+    "delivery-planning",
+    "functional-design"
+  ],
+  "phases": [
+    "initialization",
+    "ideation",
+    "inception",
+    "construction"
+  ],
+  "questions": [
+    {
+      "id": "functional-design#Q1",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 1,
+      "title": "Which existing Unit should own the versioned common operation, result, error, and schema-version convention?",
+      "options": [
+        "A. U1 owns the common structural convention (recommended). Move change authority for `org.scientific-calculator.contract.common` to U1. Every provider declares a conforming subset, while additions or semantic changes require U1 review and the normal compatibility policy. This closes accepted finding CD-R13 without adding a Unit or reversing dependencies.",
+        "B. Remove the convention's independent schema identity. Keep the shapes as Contract Design prose only; any change requires revisiting Contract Design, and each provider owns its concrete copy.",
+        "C. U4 owns the common convention. Treat interaction-contract ownership as the common source for every provider.",
+        "D. Each provider owns an unrelated copy. Allow U2, U3, U4, and U5-U8 to version similar envelopes independently.",
+        "E. Defer authority. Keep `owner: contract-design-convention` until technology selection.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q2",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 2,
+      "title": "What byte-stable grammar should represent every finite real value in U1 cases and downstream durable contracts?",
+      "options": [
+        "A. One normalized scientific-decimal form (recommended). Use lowercase scientific notation with one non-zero digit before the decimal point, no trailing fractional zeros, an explicit exponent sign, and no exponent leading zeros. Encode zero as `0e+0` and observable signed zero as `-0e+0`; keep selected precision in a separate field. Examples: `1e+0`, `-1.25e+3`, `4.2e-7`.",
+        "B. Canonical plain decimal only. Prohibit exponents, remove leading and trailing zeros, and use arbitrarily long integer/fraction strings for every magnitude.",
+        "C. Allow plain or scientific input but canonicalize only during comparison. Preserve either spelling in stored cases and exports.",
+        "D. Preserve the displayed string. Treat each platform's user-facing formatting as the durable numeric representation.",
+        "E. Defer the grammar. Name `canonical-decimal-string` without defining its byte form until Code Generation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q3",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 3,
+      "title": "How should finite values, IEEE special values, and complex values be represented without ambiguous string overloading?",
+      "options": [
+        "A. Use a closed tagged value union (recommended). Represent `finite`, `nan`, `positive-infinity`, `negative-infinity`, and `complex` as distinct variants. A finite variant carries the Q2 decimal; a complex variant carries finite `real` and `imaginary` decimals. IEEE special variants are valid only in `IEEE Real`; `Strict Real` and complex components cannot silently use them.",
+        "B. Use reserved strings. Store finite canonical decimals and the literals `NaN`, `+Infinity`, and `-Infinity` in the same scalar field; keep complex values as a two-string object.",
+        "C. Use JSON numbers. Use native numbers for finite values and implementation-specific special-value serialization.",
+        "D. Put special values only in expected-outcome metadata. Use one representation for conformance cases but leave History, ports, and export encoding unspecified.",
+        "E. Defer special-value encoding. Define it separately in each consuming Unit.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q4",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 4,
+      "title": "What deterministic comparison contract should a conformance case declare?",
+      "options": [
+        "A. Use an explicit per-case comparator (recommended). Each case selects exact typed equality, exact equality after the approved single rounding step, or a combined absolute/relative tolerance. Tolerances are Q2 canonical decimals; approximate comparison passes when absolute error is at most the greater of the declared absolute tolerance and relative tolerance times expected magnitude. No implicit platform default is allowed, and a case explicitly states when signed zero must match.",
+        "B. Compare significant digits only. A case declares the number of matching significant digits and ignores absolute/relative error.",
+        "C. Use one tolerance per function family. Trigonometric, logarithmic, complex, and other families each inherit a shared default rather than recording case-level semantics.",
+        "D. Use each platform's native test-library comparator. Permit different comparison implementations if displayed results agree.",
+        "E. Defer comparison semantics. Record expected values now and select tolerances during platform implementation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q5",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 5,
+      "title": "How should one stateful data-lifecycle or privacy conformance case describe behavior and failure atomicity?",
+      "options": [
+        "A. Use a declarative state-transition envelope (recommended). Record bounded pre-state, one command or observed condition, expected result, expected post-state or state digest, and invariants. Terminal categories are `success`, `typed-failure`, `cancelled`, and `unchanged`; failure, cancellation, timeout, or rejected validation must explicitly preserve the last valid state.",
+        "B. Use input/output pairs only. Record the command and returned result without pre-state, post-state, or invariant fields.",
+        "C. Use imperative workflow scripts. Define setup and assertions as executable framework-specific steps in U1.",
+        "D. Use separate unrelated schemas per domain. History, persistence, import/export, counters, offline behavior, and privacy each define their own case shape.",
+        "E. Defer stateful case shape. Let U2 and each application define it independently.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q6",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 6,
+      "title": "How should U1 prove coverage when it is a secondary participant in all 41 committed stories but must not own U4 interaction assertions?",
+      "options": [
+        "A. Use AC-level applicability with explicit exclusions (recommended). Every U1 case references applicable requirement, story, and acceptance-criterion IDs. Every committed acceptance criterion has at least one U1 case or an explicit `not-applicable-to-U1` rationale naming the owning specification or implementation concern. One case may satisfy several IDs; do not manufacture one case per criterion.",
+        "B. Trace only to requirements and stories. Omit acceptance-criterion IDs from U1 and rely on U8 to infer detailed coverage.",
+        "C. Require exactly one U1 case per acceptance criterion. Duplicate cases whenever one behavior supports several criteria.",
+        "D. Trace only primary U1 stories. Because U1 has no primary feature story, record no story or acceptance-criterion coverage.",
+        "E. Defer detailed traceability. Add acceptance-criterion links only when U8 is built.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "functional-design#Q7",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 7,
+      "title": "How should stable case identity, corrections, and corpus releases evolve?",
+      "options": [
+        "A. Use immutable active revisions (recommended). Give each behavior a stable `caseId`, each correction a monotonic `caseRevision`, and each published corpus a versioned release manifest. An active revision is immutable; a correction creates a superseding revision with rationale and retained predecessor. Backward-compatible expectation corrections stay within the schema major; semantic or structural breaks require a major version.",
+        "B. Keep only a mutable latest case. Edit an active case in place and rely on source-control history for prior expectations.",
+        "C. Create a new case ID for every correction. Never preserve identity across corrected expectations.",
+        "D. Tie cases to application versions. Case identity and lifecycle follow web, iOS, or Android release numbers.",
+        "E. Defer revision semantics. Use stable IDs now and decide correction behavior after implementation begins.",
+        "X. Other (please specify)"
+      ],
+      "answer": "",
+      "value": "unanswered"
+    },
+    {
+      "id": "functional-design#Q8",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 8,
+      "title": "What composition should the deterministic corpus use?",
+      "options": [
+        "A. Use three complementary layers (recommended). Include normative worked examples, systematic boundary/equivalence matrices, and deterministic property/reference cases with recorded seeds and oracle metadata. Generated cases are reproducible and supplement rather than replace mandatory examples for precedence, modes, rounding, complex branches, typed failures, state transitions, privacy, and offline behavior.",
+        "B. Use curated examples only. Hand-author every case and omit generated property families.",
+        "C. Use property cases only. Generate broad inputs and omit stable worked examples except smoke tests.",
+        "D. Maintain separate platform corpora. Let web, iOS, and Android select different examples and generators against shared prose.",
+        "E. Defer corpus composition. Define only schemas in U1 and choose cases when consumers are implemented.",
+        "X. Other (please specify)"
+      ],
+      "answer": "",
+      "value": "unanswered"
+    },
+    {
+      "id": "functional-design#Q9",
+      "stage": "functional-design",
+      "channel": "file",
+      "number": 9,
+      "title": "How should U1 represent resource and performance boundaries whose numeric values belong to the later NFR Requirements stage?",
+      "options": [
+        "A. Bind named versioned parameters (recommended). U1 cases reference parameter keys for token count, nesting, integer digits, time, memory, progress, cancellation, import size, record count, string length, and allocation. NFR Requirements supplies values and baseline profiles; boundary families then exercise below, at, and above each limit. No provisional number enters U1, and a corpus release records the exact parameter-profile version it used.",
+        "B. Use provisional constants. Choose conservative numeric values now and allow NFR Requirements to replace them later without revising cases.",
+        "C. Omit bounded-resource cases. Leave resource, progress, cancellation, and import-bound behavior entirely to NFR tests.",
+        "D. Define platform-specific values now. Give web, iOS, and Android independent limits before baseline evidence exists.",
+        "E. Leave free-text placeholders. Mention future limits without stable parameter keys or release binding.",
+        "X. Other (please specify)"
+      ],
+      "answer": "",
+      "value": "unanswered"
+    },
+    {
+      "id": "approval-handoff#Q1",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 1,
+      "title": "Is the current market evidence sufficient to authorize detailed Inception work?",
+      "options": [
+        "A. Yes. Authorize Inception using the current competitive evidence, while keeping customer demand and differentiation as hypotheses that still require validation before launch claims.",
+        "B. Pause before Inception and require primary interviews or usability research with representative students, educators, technical professionals, and general consumers.",
+        "C. Pause before Inception and require hands-on competitor benchmarking of numerical behavior, offline workflows, History reuse, and accessibility.",
+        "D. Pause before Inception and require both primary user research and hands-on competitor benchmarking.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q2",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 2,
+      "title": "What resource and budget commitment should authorize Inception?",
+      "options": [
+        "A. Authorize Inception with the existing one-person human team plus AI and automated assurance; require a quantified sustainability and delivery budget before Construction begins.",
+        "B. Set a financial ceiling before Inception begins (specify the amount and period).",
+        "C. Add planned budget now for blocker-driven external numerical, accessibility, mobile, privacy, or release specialists.",
+        "D. Add another human implementation or review contributor before Inception begins.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- one-person human team plus AI and no upper limit on cost or budget",
+      "value": "informative"
+    },
+    {
+      "id": "approval-handoff#Q3",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 3,
+      "title": "Which unresolved areas must be explicit Inception exit conditions before Construction can begin? (select all that apply)",
+      "options": [
+        "A. Numerical contract: supported syntax and domains, finite precision choices, rounding, tolerances, limits, error behavior, and a shared conformance corpus.",
+        "B. Local-data lifecycle: persistence, migration, eviction, reset, uninstall, export, recovery, and whether an unfinished expression survives a restart.",
+        "C. Refined experience and accessibility: first-launch behavior, long-expression handling, scientific-control grouping, All functions, reset behavior, keyboard and assistive-technology workflows, and measurable WCAG 2.1 AA outcomes.",
+        "D. Governance boundaries: launch audiences and jurisdictions, child or school-managed use, organization-specific security guidance for local data and any future provider flow, and the condition that synchronization stays dormant until separately approved.",
+        "E. All of A through D.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "approval-handoff#Q4",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 4,
+      "title": "How should the accepted Rough Mockups assumptions and design hypotheses enter Inception?",
+      "options": [
+        "A. Carry every assumption and design hypothesis forward as an explicit Requirements Analysis or Refined Mockups decision; none becomes a default merely because the rough concept depicted it.",
+        "B. Accept Calculator as the first-launch fallback, All functions as the complete-function access path, and Reset to complete default as working defaults; keep unfinished-expression persistence and exact interaction details open.",
+        "C. Accept all current Rough Mockups assumptions and hypotheses as the baseline, including persistence of the unfinished expression across restarts.",
+        "D. Return to Rough Mockups and revise the concepts before handoff.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q5",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 5,
+      "title": "Which delivery methodology should govern the next phase?",
+      "options": [
+        "A. Continue with AI-DLC Inception after the Approval & Handoff gate is approved.",
+        "B. Pause after Ideation and use the initiative brief as the current endpoint; do not start Inception yet.",
+        "C. End this AI-DLC workflow after Ideation and proceed through direct implementation outside it.",
+        "D. Switch to a different methodology before detailed requirements and design work (specify it).",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q1",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 1,
+      "title": "What persistence and cross-device model should the first release use?",
+      "options": [
+        "A. Keep history, memory, and settings on each device only; no accounts or synchronization.",
+        "B. Keep data local by default and offer optional user-controlled synchronization.",
+        "C. Require account-backed synchronization across web, iOS, and Android.",
+        "D. Launch with device-local data and explicitly defer synchronization to a later release.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- I like local, but then we can use some storage like google drive and other poular ones to synchronize things - otherwise we would need our own cloud system which we do not want",
+      "value": "informative"
+    },
+    {
+      "id": "feasibility#Q2",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 2,
+      "title": "What information may leave a user's device in the first release? (select all that apply)",
+      "options": [
+        "A. None; calculations, history, memory, and settings remain local, with no analytics or uploaded diagnostics.",
+        "B. Privacy-preserving usage metrics that do not contain expressions or persistent user identifiers.",
+        "C. Crash and diagnostic reports with reviewed redaction of calculation content.",
+        "D. Account identifiers and synchronized calculation history.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q3",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 3,
+      "title": "What numeric-correctness contract should lead the feasibility assessment?",
+      "options": [
+        "A. Exact base-10 results for finite decimal arithmetic, with documented rounding and deterministic tolerance rules for trigonometric, logarithmic, exponential, and root functions.",
+        "B. User-selectable arbitrary precision across every supported operation where mathematically possible.",
+        "C. Fixed documented precision and rounding that are identical across platforms and verified against a shared reference corpus.",
+        "D. Match a named external calculator or standard as the authoritative reference (please specify it).",
+        "E. Not yet decided; carry this as a high feasibility risk.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q4",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 4,
+      "title": "How should web, iOS, and Android delivery be sequenced?",
+      "options": [
+        "A. Release web, iOS, and Android together with the same table-stakes capabilities.",
+        "B. Release web first, then iOS and Android after the calculation contract is proven.",
+        "C. Release iOS and Android together, then add the web surface.",
+        "D. Release one mobile platform first, then the other mobile platform and web (name the first platform).",
+        "E. No release sequence is committed yet.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q5",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 5,
+      "title": "What delivery-team capability should the assessment assume?",
+      "options": [
+        "A. One generalist developer owns the product initially.",
+        "B. A small team of two to five people has shared web and mobile experience.",
+        "C. Separate web, iOS, Android, quality, and accessibility specialists are available.",
+        "D. An external delivery team or partner will provide some or all implementation capacity.",
+        "E. No team or skill profile is assigned yet.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q6",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 6,
+      "title": "What schedule or organizational constraint should govern feasibility?",
+      "options": [
+        "A. No fixed deadline or organizational blocker; quality and validated scope govern timing.",
+        "B. Target an initial release within eight weeks.",
+        "C. Target an initial release within two to four months.",
+        "D. Target an initial release within five to nine months.",
+        "E. A fixed date, change freeze, or competing priority applies (please specify it).",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q7",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 7,
+      "title": "What operating-budget, cloud, and existing-system posture should the assessment assume?",
+      "options": [
+        "A. Use a client-only first release with near-zero backend operating cost and no existing-system integration.",
+        "B. Allow a low-cost optional backend if justified; prefer AWS but do not require an existing environment.",
+        "C. Require an AWS backend and use an existing account or environment that will be identified later.",
+        "D. Allow a backend and recurring cost, with provider and account decisions deferred.",
+        "E. Budget, account, and integration constraints are not yet known.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q8",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 8,
+      "title": "Which compliance constraints beyond WCAG 2.1 AA should be treated as in scope? (select all that apply)",
+      "options": [
+        "A. Global privacy and marketplace disclosure obligations if telemetry or accounts are introduced.",
+        "B. Children's and education privacy obligations because users may include minors or school-managed users.",
+        "C. Data residency, deletion, access, and portability obligations if cloud synchronization is introduced.",
+        "D. Explicitly exclude regulated medical, financial, and other safety-critical reliance and avoid associated certification claims.",
+        "E. No additional known framework; minimize scope by keeping user data local and collecting no personal information.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q9",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 9,
+      "title": "What role, if any, should AWS have in the first release?",
+      "options": [
+        "A. No AWS backend in the first release; synchronize directly with user-authorized storage providers, with local data remaining the source of truth.",
+        "B. Use AWS only for static web delivery and release operations; no AWS service stores user calculator data or mediates synchronization.",
+        "C. Use a minimal AWS coordination backend, but store synchronized calculator history in users' chosen storage providers rather than an owned cloud data store.",
+        "D. Use AWS as the first-party synchronization backend despite Q1; storage-provider integrations become optional import and export targets.",
+        "E. Not yet decided; carry this as a blocking feasibility issue.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q1",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 1,
+      "title": "What primary problem should this calculator solve?",
+      "options": [
+        "A. People need one dependable scientific calculator experience across web and mobile devices.",
+        "B. Existing calculators do not combine advanced calculations, offline use, accessibility, and persistent history well enough.",
+        "C. Learners need a clearer and more usable way to enter, revisit, and understand scientific calculations.",
+        "D. Professionals need reliable portable calculations without depending on connectivity or separate tools.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X - all A to D",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q2",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 2,
+      "title": "Who are the intended customers, and what pain do they experience? (select all that apply)",
+      "options": [
+        "A. Students and educators who need accessible scientific calculation tools for coursework and instruction.",
+        "B. Scientists, engineers, or other technical professionals who need dependable advanced calculations across devices.",
+        "C. General consumers who need more capability than a basic calculator while retaining a simple experience.",
+        "D. Internal demonstration or workshop users evaluating cross-platform product delivery.",
+        "E. Not yet identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X - all A to C",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q3",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 3,
+      "title": "Which measurable outcomes should determine whether the initiative succeeds? (select all that apply)",
+      "options": [
+        "A. Calculation correctness, including deterministic results for the same expression across supported platforms.",
+        "B. Offline reliability, measured by completion of core calculation workflows without network access.",
+        "C. Accessibility conformance, measured against WCAG 2.1 AA checks and keyboard or assistive-technology workflows.",
+        "D. User engagement or satisfaction, measured through adoption, repeat use, task completion, or feedback.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X - all A to D",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q4",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 4,
+      "title": "What is the main trigger for starting this initiative now?",
+      "options": [
+        "A. A product opportunity to offer one consistent scientific calculator across web, iOS, and Android.",
+        "B. Unmet user needs in existing calculator products, especially offline use, accessibility, or cross-device consistency.",
+        "C. A time-bound demonstration, learning, portfolio, or workshop objective.",
+        "D. A stakeholder, customer, or organizational commitment with a target date.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q5",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 5,
+      "title": "Which stakeholders must be represented, and what does each care about? (select all that apply)",
+      "options": [
+        "A. End users, focused on correct calculations, ease of use, and dependable offline behavior.",
+        "B. Users with disabilities or accessibility advocates, focused on WCAG 2.1 AA and equivalent task completion.",
+        "C. Product ownership, focused on customer value, scope, priority, and release outcomes.",
+        "D. Engineering and quality contributors, focused on cross-platform consistency, maintainability, and testability.",
+        "E. Stakeholders are not yet identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X - all A to D",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q6",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 6,
+      "title": "Who has final authority over scope and priority, and who influences those decisions?",
+      "options": [
+        "A. I am the sole decision-maker, with specialist input treated as advisory.",
+        "B. A named product owner makes final decisions after consulting engineering, design, and quality contributors.",
+        "C. A cross-functional group makes decisions by consensus.",
+        "D. An external customer, sponsor, or workshop owner makes final decisions.",
+        "E. Not yet identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q7",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 7,
+      "title": "What communication or reporting cadence is needed? (select all that apply)",
+      "options": [
+        "A. Review only at the workflow's existing decision points.",
+        "B. A concise daily progress update while implementation is active.",
+        "C. A weekly written summary of progress, risks, and decisions.",
+        "D. Demonstrations at major product milestones or usable increments.",
+        "E. None or not applicable beyond the final deliverables.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q8",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 8,
+      "title": "Does the workflow-selected `feature` scope match the intended product boundary?",
+      "options": [
+        "A. Confirm `feature` scope and treat all capabilities in the initial description as the intended product boundary.",
+        "B. Keep `feature` scope, but split the listed capabilities between an initial release and later releases.",
+        "C. Use a different workflow scope while preserving the full listed product boundary.",
+        "D. Redefine the product boundary before continuing.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q1",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 1,
+      "title": "Which competitive categories should the analysis cover? (select all that apply)",
+      "options": [
+        "A. Built-in operating-system and browser calculators.",
+        "B. Dedicated scientific-calculator apps.",
+        "C. Graphing and education-focused mathematics platforms.",
+        "D. Computational knowledge and symbolic-mathematics tools.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q2",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 2,
+      "title": "Which product attributes should anchor the intended differentiation? (select all that apply)",
+      "options": [
+        "A. A consistent experience across web, iOS, and Android that also works offline.",
+        "B. Accessibility-first workflows aligned with WCAG 2.1 AA.",
+        "C. Decimal-safe calculation correctness and deterministic cross-platform results.",
+        "D. Searchable history, memory functions, and efficient expression reuse.",
+        "E. Not yet prioritized.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q3",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 3,
+      "title": "Which capabilities should be treated as table stakes for the target market? (select all that apply)",
+      "options": [
+        "A. Standard arithmetic and scientific functions with operator precedence and parentheses.",
+        "B. Angle modes, constants, powers, roots, logarithms, trigonometry, and factorials.",
+        "C. History, memory functions, settings, and themes.",
+        "D. Reliable offline operation and accessible keyboard or assistive-technology use.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q4",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 4,
+      "title": "What pricing or monetization model should the research evaluate as the preferred direction?",
+      "options": [
+        "A. Free with no advertising.",
+        "B. Free and advertising-supported.",
+        "C. Freemium, with core calculations free and advanced value behind payment.",
+        "D. One-time purchase or paid download.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q5",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 5,
+      "title": "What initial market and geographic ambition should guide the research?",
+      "options": [
+        "A. Global product for students, educators, technical professionals, and general consumers.",
+        "B. Education-first product, with broader users treated as secondary.",
+        "C. Professional and STEM niche, with general consumers treated as secondary.",
+        "D. A specific country, region, institution, or customer segment.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- X - A to D all",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q6",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 6,
+      "title": "Which build-versus-buy posture should be evaluated as the leading option?",
+      "options": [
+        "A. Build the complete calculator product and calculation engine.",
+        "B. Build the user experience while evaluating a compatible open-source calculation engine or library.",
+        "C. Build the product while evaluating a commercial calculation SDK or library.",
+        "D. Partner with or embed an existing calculator product.",
+        "E. No leading posture yet; compare all options neutrally.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q7",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 7,
+      "title": "What level of market sizing is useful for this initiative?",
+      "options": [
+        "A. Directional audience sizing by customer segment, without a revenue forecast.",
+        "B. A top-down TAM, SAM, and SOM revenue estimate.",
+        "C. A bottom-up usage or adoption estimate rather than revenue sizing.",
+        "D. No market sizing is required; focus on competitive positioning and product decisions.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q8",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 8,
+      "title": "Which market or regulatory trends should receive explicit attention? (select all that apply)",
+      "options": [
+        "A. Digital accessibility expectations and applicable accessibility regulation.",
+        "B. Privacy, local-first behavior, and demand for dependable offline functionality.",
+        "C. Education technology and demand for transparent or reusable calculation workflows.",
+        "D. Cross-device ecosystems and user expectations for consistent experiences across platforms.",
+        "E. None or not applicable.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q9",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 9,
+      "title": "How should the conflicting Q5 choices be prioritized for the initial market focus?",
+      "options": [
+        "A. Launch globally with students, educators, technical professionals, and general consumers treated as equal priorities.",
+        "B. Keep a global ambition but launch education-first, with other users secondary.",
+        "C. Keep a global ambition but launch professional and STEM-first, with general consumers secondary.",
+        "D. Keep a global ambition; launch with education and professional or STEM users as co-primary segments, with general consumers secondary.",
+        "E. Start in a specific country, region, institution, or customer segment (name it in the answer).",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q1",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 1,
+      "title": "What should users see immediately on launch, and how should Calculator, History, and Settings be reached?",
+      "options": [
+        "A. Open directly to Calculator, with clearly labeled History and Settings actions available from the same screen.",
+        "B. Use three persistent top-level destinations—Calculator, History, and Settings—shown as tabs or equivalent navigation.",
+        "C. Open to Calculator with History visible alongside it on wide screens and below or behind a control on narrow screens; keep Settings separate.",
+        "D. Restore whichever of Calculator, History, or Settings the user last viewed.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "rough-mockups#Q2",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 2,
+      "title": "How should full expressions be entered and edited?",
+      "options": [
+        "A. Use one fully editable expression field plus a complete on-screen keypad, with keyboard and touch treated as equal input methods.",
+        "B. Use a keypad-first experience with an editable expression display and comprehensive keyboard shortcuts for experienced users.",
+        "C. Use a keyboard-first expression editor on larger screens, with a compact on-screen keypad that expands on touch devices.",
+        "D. Use a worksheet-style sequence of editable expression rows rather than one current expression.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q3",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 3,
+      "title": "How should the scientific functions be organized across narrow and wide screens?",
+      "options": [
+        "A. Keep an essential keypad visible and reveal a clearly labeled scientific panel when needed.",
+        "B. Keep all standard and scientific functions visible in one grouped keypad, accepting a denser layout.",
+        "C. Group scientific functions into labeled categories or tabs while keeping arithmetic controls persistent.",
+        "D. Let users customize which scientific controls remain visible, with a complete default layout.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "rough-mockups#Q4",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 4,
+      "title": "How should searchable history and expression reuse fit into the calculator experience?",
+      "options": [
+        "A. Use a side panel on wide screens and a drawer or sheet on narrow screens, with search and one-action expression reuse.",
+        "B. Use a dedicated History view with search, filters, result details, and an explicit action to reuse an expression.",
+        "C. Show recent calculations beside or below the calculator and provide a separate searchable view for the complete history.",
+        "D. Use a search overlay that can find and insert prior expressions without leaving the calculator.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q5",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 5,
+      "title": "What should happen while an expression is evaluated, succeeds, or contains an error?",
+      "options": [
+        "A. Evaluate only on an explicit Equals action; show the result separately, keep the expression editable, and place a specific error beside the invalid part.",
+        "B. Show a live result preview while editing, then use an explicit Equals action to commit the calculation to history; show errors inline.",
+        "C. Evaluate automatically after a short pause whenever the expression is valid; record only calculations the user explicitly confirms.",
+        "D. Treat each evaluation as a worksheet row containing the expression, result or error, and a new blank row.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "rough-mockups#Q6",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 6,
+      "title": "Where should angle mode, precision, and calculator memory appear during calculation?",
+      "options": [
+        "A. Use a persistent compact status-and-control strip for angle and precision, plus visible memory keys and a stored-memory indicator.",
+        "B. Use clearly labeled mode controls above the keypad, with memory actions in their own keypad row and a stored-memory indicator.",
+        "C. Keep angle and precision choices in Settings, show their current values on Calculator, and keep memory actions visible on the keypad.",
+        "D. Use one contextual toolbar that switches between mode, precision, and memory controls.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "rough-mockups#Q7",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 7,
+      "title": "Which visual direction should guide the low-fidelity hierarchy and later themes?",
+      "options": [
+        "A. Neutral and professional, with clear grouping and planned light, dark, and high-contrast themes.",
+        "B. Learner-friendly, with larger labels, more guidance, and progressive disclosure of advanced controls.",
+        "C. Dense and technical, maximizing visible controls and information for experienced users.",
+        "D. Follow each platform’s familiar visual conventions while preserving the same labels, structure, and behavior.",
+        "E. Keep the rough mockups visually neutral and defer the direction until Refined Mockups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q8",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 8,
+      "title": "Which platform framing should the rough mockups emphasize?",
+      "options": [
+        "A. Detail the responsive web experience first, with explicit narrow-screen adaptations that can inform later mobile parity.",
+        "B. Give web, iOS, and Android concepts equal detail now, while preserving the approved web-first release order.",
+        "C. Start with the smallest touch layout, then show how the same hierarchy expands for tablet and desktop web.",
+        "D. Define one shared structure and show separate navigation variants for web, iOS, and Android.",
+        "E. Not yet decided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q1",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 1,
+      "title": "When should optional direct storage-provider synchronization enter the release sequence?",
+      "options": [
+        "A. Release the complete selected web scope with local data only, then add direct-provider synchronization in a later increment.",
+        "B. Include one direct storage provider in the first web release.",
+        "C. Include multiple direct storage providers in the first web release and accept the added schedule and support risk.",
+        "D. Build synchronization alongside the first web release but keep it unavailable until provider, privacy, conflict, and recovery checks pass.",
+        "E. Not yet decided; keep synchronization outside the committed release scope until this is resolved.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q2",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 2,
+      "title": "Which provider set should define the first synchronized release?",
+      "options": [
+        "A. Google Drive only at first; evaluate additional providers after it is stable.",
+        "B. Google Drive and Microsoft OneDrive at first.",
+        "C. Google Drive, Microsoft OneDrive, and Dropbox at first.",
+        "D. Select no provider yet; complete provider diligence before synchronization becomes committed scope.",
+        "E. Use a different named provider set.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q3",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 3,
+      "title": "Which capability groups are Must Have for the first web release? (select all that apply)",
+      "options": [
+        "A. Complete expression entry and the declared arithmetic/scientific function set: precedence, parentheses, trigonometry, logarithms, exponents, roots, factorials, π, and e.",
+        "B. Degrees, radians, gradians, plus a finite and measurable user-selectable precision contract with deterministic cross-platform reference cases.",
+        "C. Persistent searchable local history and M+, M−, MR, MC, and MS memory functions.",
+        "D. Fully offline core workflows and WCAG 2.1 AA evidence for expression input, results, history, controls, settings, and errors.",
+        "E. Customizable themes and the settings screen.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q4",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 4,
+      "title": "What data should the first synchronized release synchronize?",
+      "options": [
+        "A. Searchable calculation history only.",
+        "B. Calculation history and calculator memory.",
+        "C. Calculation history and settings, including angle and precision preferences.",
+        "D. Calculation history, memory, settings, and theme preferences.",
+        "E. Not yet decided; define this during Requirements Analysis before synchronization is committed.",
+        "X. Other (please specify)"
+      ],
+      "answer": "E",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q5",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 5,
+      "title": "What platform-version support window should belong to the committed product scope?",
+      "options": [
+        "A. Current and previous two major iOS and Android versions, plus the current and previous major versions of Chrome, Safari, Firefox, and Edge.",
+        "B. Current and previous major iOS and Android versions, plus current evergreen Chrome, Safari, Firefox, and Edge.",
+        "C. Current major mobile versions and current evergreen browsers only.",
+        "D. Support three or more prior mobile major versions and correspondingly broad browser coverage.",
+        "E. Defer exact support windows until platform and provider diligence, while requiring a documented window before implementation planning.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q6",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 6,
+      "title": "Which policy should govern backlog priority and delivery sequence?",
+      "options": [
+        "A. Risk-adjusted MoSCoW: classify release scope with MoSCoW, then order Must Haves by numerical-conformance, data-loss, accessibility, and provider risk.",
+        "B. Value-first MoSCoW: classify with MoSCoW, then deliver the broadest usable web journey before deeper risk reduction.",
+        "C. Dependency-first: establish calculation and local-data foundations, then web workflows, synchronization, iOS, and Android.",
+        "D. Platform-first: finish all committed web capabilities, then iOS parity, Android parity, and synchronization.",
+        "E. Use direct user judgment without a formal prioritization framework.",
+        "X. Other (please specify)"
+      ],
+      "answer": "E",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q7",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 7,
+      "title": "Which adjacent capabilities should be explicitly outside this initiative? (select all that apply)",
+      "options": [
+        "A. Graphing, symbolic algebra, equation solving, and computer-algebra-system capabilities.",
+        "B. Unit or currency conversion and programmer-calculator modes.",
+        "C. Tutoring, step-by-step solutions, collaboration, and social sharing.",
+        "D. Product-operated user accounts or synchronization backend, advertising, analytics, and uploaded crash diagnostics.",
+        "E. No additional exclusions beyond the constraints already approved.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D, E",
+      "value": "divergent"
+    },
+    {
+      "id": "team-formation#Q1",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 1,
+      "title": "How much sustained implementation capacity should the delivery plan assume from the one generalist developer?",
+      "options": [
+        "A. Full-time focus, approximately 30 or more hours per week.",
+        "B. Substantial part-time focus, approximately 20 to 30 hours per week.",
+        "C. Limited part-time focus, approximately 10 to 20 hours per week.",
+        "D. Spare-time focus, fewer than 10 hours per week.",
+        "E. Variable capacity with no stable weekly commitment; plan by completed increments rather than calendar forecasts.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q2",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 2,
+      "title": "Which capability areas are current strengths for the generalist developer? (select all that apply)",
+      "options": [
+        "A. Product framing, requirements, and solution architecture.",
+        "B. Web application development, offline behavior, and local persistence.",
+        "C. Numerical algorithms, decimal arithmetic, and scientific-function conformance.",
+        "D. Native or cross-platform iOS and Android delivery.",
+        "E. Automated testing, accessibility, security/privacy, CI, and release engineering.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q3",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 3,
+      "title": "Which areas should receive explicit specialist or independent-review assistance? (select all that apply)",
+      "options": [
+        "A. Numerical methods, precision semantics, and reference-corpus review.",
+        "B. WCAG 2.1 AA and assistive-technology evaluation.",
+        "C. iOS and Android packaging, platform behavior, and marketplace readiness.",
+        "D. Provider authorization, privacy, child or education use, and data-transfer review before synchronization.",
+        "E. Automated quality, CI, release, and operational-readiness review.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q4",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 4,
+      "title": "How should the human developer and AI collaborators divide mob roles?",
+      "options": [
+        "A. The human acts as navigator and approver; AI collaborators draft designs, code, tests, and evidence under explicit checkpoints.",
+        "B. The human drives implementation; AI collaborators navigate, research, generate tests, and review.",
+        "C. Rotate by task: AI drives routine or well-specified work, while the human drives high-risk numerical, accessibility, privacy, and release decisions.",
+        "D. Use AI only for planning and review; the human writes all production code and tests.",
+        "E. Do not use an AI-supported mob; keep all delivery work human-only.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q5",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 5,
+      "title": "What external human assistance is expected during this initiative? (select all that apply)",
+      "options": [
+        "A. No external human assistance is currently planned; use AI collaboration and automated evidence, escalating only if a release blocker remains.",
+        "B. Time-boxed numerical-methods or scientific-computing expert review.",
+        "C. Time-boxed accessibility specialist review or independent audit.",
+        "D. Time-boxed mobile-platform or marketplace specialist review.",
+        "E. Add contractor, partner, or internal team capacity later if the approved scope cannot progress safely with one developer.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q6",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 6,
+      "title": "What work-in-progress limit should protect the one-developer plan?",
+      "options": [
+        "A. One active delivery workstream at a time.",
+        "B. One active delivery workstream plus one bounded research or review item.",
+        "C. Up to two active delivery workstreams when AI collaborators can work independently and both have clear acceptance checks.",
+        "D. Allow broad parallel work and reconcile at milestone gates.",
+        "E. No fixed limit; decide case by case.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "team-formation#Q7",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 7,
+      "title": "Which conditions should stop delivery and require explicit user review or specialist escalation? (select all that apply)",
+      "options": [
+        "A. Numerical semantics or reference results remain ambiguous enough that correctness cannot be tested consistently.",
+        "B. A committed workflow cannot meet WCAG 2.1 AA or equivalent assistive-technology task completion.",
+        "C. Scope or capacity conflict would require dropping a confirmed Must Have or weakening a quality boundary.",
+        "D. Provider authorization, privacy, child or education use, or data-transfer questions remain unresolved before synchronization work.",
+        "E. All of A through D.",
+        "X. Other (please specify)"
+      ],
+      "answer": "E",
+      "value": "divergent"
+    },
+    {
+      "id": "contract-design#Q1",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 1,
+      "title": "Where should each formal interface definition live so compile-time dependencies match the approved Unit DAG?",
+      "options": [
+        "A. Provider or upstream specification ownership (recommended). The depended-on Unit owns the interface it provides: U2 owns data ports; U3 owns calculator ports; U4 owns interaction/accessibility schemas; U1 owns conformance-case schemas. U5-U7 own only platform adapter implementations, and U8 owns evidence aggregation schemas. A contract shared across several consumers may live only in the existing upstream U1 or U4 specification Unit.",
+        "B. Caller-owned ports. Each consuming Unit defines the interface it needs and providers implement it. This would invert some compile-time dependencies and require a Units Generation revision before Construction.",
+        "C. Application-owned contracts. U5, U6, and U7 each own their own copies of calculator and data interfaces. This maximizes platform autonomy but permits drift.",
+        "D. New neutral contract package. Move all interfaces to a ninth shared Unit. This requires reopening the approved Unit catalogue and DAG.",
+        "E. Defer ownership. Record operation names now and choose owners during Functional Design. This leaves parallel implementation direction ambiguous.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q2",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 2,
+      "title": "What common result, error, progress, and cancellation shape should every typed command/query boundary use?",
+      "options": [
+        "A. Discriminated result unions with stable codes (recommended). Commands and queries return explicit success or typed failure variants; preview additionally supports neutral incomplete state, and long evaluation supports progress plus an idempotent cancellation handle. Expected failures never cross Unit boundaries as exceptions. Every failure carries a stable code, safe user-action category, operation identifier, and optional field/token location without leaking expression or result content into logs or events.",
+        "B. Result unions plus programmer exceptions. Expected domain, validation, storage, and cancellation outcomes use typed results; invariant violations may cross Unit boundaries as exceptions and terminate the operation.",
+        "C. Exceptions for all failures. Successful calls return values and every failure throws a typed exception.",
+        "D. Platform-native result shapes. Web, iOS, and Android translate directly to independent native error and cancellation models without a shared union.",
+        "E. Defer the common shape. Define failures independently in each later Functional Design.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q3",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 3,
+      "title": "How should passive local events and idempotency work without turning events into another data channel?",
+      "options": [
+        "A. Finite content-free vocabulary plus idempotent commands (recommended). Durable state, History commits, imports, exports, resets, and snapshots use explicit typed commands with an `operationId` or domain idempotency key. Passive events are limited to allowlisted usage signals such as launch, successful/failed commit category, History search/reuse, import/export outcome, and offline launch. Each event carries only `eventId`, schema version, event type, occurrence time, and source operation identifier. Consumers deduplicate safely; events are never the source of truth.",
+        "B. Process-local exactly-once events. Rely on one in-memory delivery per action and omit event identifiers or deduplication.",
+        "C. Event-carried state. Put expression, result, History, settings, and snapshot payloads directly into events so consumers do not call ports.",
+        "D. One generic event map. Use a single event name with arbitrary key/value attributes added by producers.",
+        "E. Defer the vocabulary. Let each Unit emit events as needed during implementation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q4",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 4,
+      "title": "What deterministic per-category effect should a validated JSON import have?",
+      "options": [
+        "A. History merge; selected singleton categories replace (recommended). History merges by stable identifier: an identical duplicate is a no-op, while the same identifier with different canonical content rejects the whole import. Selected preferences/theme/layout, calculator memory, unfinished workspace, and local counters replace their corresponding categories only after preview and confirmation. Unselected categories remain unchanged. Validation and migration finish before one failure-atomic commit.",
+        "B. Replace every selected category. History and all singleton categories replace local values after confirmation; importing an empty selected category clears it.",
+        "C. Merge every selected category. History merges by identifier; settings, memory, workspace, and counters use category-specific field merges.",
+        "D. Ask per category at import time. The user chooses merge or replace independently for every selected category after validation.",
+        "E. Reject when local data exists. Import is allowed only into empty selected categories unless the user resets first.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q5",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 5,
+      "title": "What compatibility and migration policy should govern persisted, import/export, conformance, interaction, and evidence schemas?",
+      "options": [
+        "A. Versioned schema identities with a bounded compatibility window (recommended). Every schema has an independent identifier plus major/minor version. Additive optional fields remain compatible within a major version and unknown optional fields are ignored safely. Readers accept the current major and one immediately preceding major through explicit deterministic migration; older majors and unknown required capabilities fail before mutation with an actionable unsupported-version result. Migrations are sequential, testable, and failure-atomic.",
+        "B. Exact-version only. Every reader accepts only its exact schema version; any difference requires export with a matching application version.",
+        "C. All historical versions indefinitely. Every released major remains importable and migratable forever.",
+        "D. Schema-specific windows. Each schema owner chooses its own number of supported major versions and records it beside that schema.",
+        "E. Defer compatibility. Add version fields now but select acceptance and migration rules after the first release.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q6",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 6,
+      "title": "How should U1, U4, and U8 divide overlapping conformance, interaction, accessibility, variance, and entity schemas without adding a dependency between the two specification roots?",
+      "options": [
+        "A. Independent specifications joined by U8 (recommended). U1 owns numerical, parser, data-lifecycle, privacy, and resource-outcome case envelopes. U4 owns `InteractionState`, `PlatformViewProfile`, interaction/accessibility assertions, focus/announcement outcomes, and platform-variance records; U5-U7 implement one platform instance. U1 and U4 reference shared requirement/story IDs but never import each other. U8 owns evidence, waiver, and aggregate-link records that join U1 and U4 results.",
+        "B. U1 imports U4. U4 owns interaction/accessibility identifiers and U1 wraps all cases, requiring U1 to depend on U4 and reopening the approved root topology.",
+        "C. U4 imports U1. U1 owns every expected outcome and U4 builds interaction/accessibility schemas on it, making U4 no longer an independent root.",
+        "D. Duplicate common fields. U1 and U4 each define their own accessibility outcomes and variance structures, with U8 translating between them.",
+        "E. Defer overlap resolution. Keep both current descriptions and reconcile during test implementation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q7",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 7,
+      "title": "What timeout, retry, cancellation, and rollback policy should apply at platform-local storage and file-adapter boundaries?",
+      "options": [
+        "A. No domain-port retries; bounded adapter retries for declared transient failures (recommended). U2/U3 commands execute once per idempotency key. A U5-U7 storage or file adapter may retry only a declared transient interruption, using a bounded count/backoff selected later by NFR Design, while honoring cancellation and reusing the same idempotency key. Validation, permission denial, quota exhaustion, corruption, unsupported version, and user cancellation are never retried. Any failed mutation preserves the last valid state and returns an actionable typed result.",
+        "B. No automatic retries anywhere. Every adapter failure returns immediately; the user explicitly retries.",
+        "C. Three retries for every adapter failure. Retry all failures with exponential backoff before returning an error.",
+        "D. Platform-specific policy. Web, iOS, and Android choose independent retry and timeout behavior.",
+        "E. Defer failure policy. Define only success contracts now and choose retry/cancellation behavior during implementation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "contract-design#Q8",
+      "stage": "contract-design",
+      "channel": "file",
+      "number": 8,
+      "title": "What must a release-evidence record contain while U8 remains the approved all-platform aggregation sink?",
+      "options": [
+        "A. Immutable target fragments plus a strict aggregate (recommended). Each applicable Unit or platform test adapter emits an immutable fragment containing contract/case version, release target, source revision, tool/runtime versions, controlled environment, outcome, timestamp, and raw-evidence reference. U8 aggregates only version-compatible fragments after all U1-U7 dependencies are available, marks missing/stale/malformed evidence as open or failed, and never infers a pass. Variances and waivers require stable IDs, scope, rationale, owner, approver, expiry/review date, and linked evidence. This does not split U8 or change its DAG.",
+        "B. U8-owned raw execution only. U8 runs every test itself after all applications exist; upstream Units emit no standard evidence fragments.",
+        "C. Platform-owned final matrices. U5-U7 each own final release evidence; U8 stores only a cross-platform summary.",
+        "D. Summary records only. Store pass/fail counts and versions without raw-evidence references, waiver expiry, or provenance.",
+        "E. Defer evidence shape. Let future test-tool selection define the record.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q1",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 1,
+      "title": "Which economic heuristic should choose the Bolt sequence within the fixed dependency DAG?",
+      "options": [
+        "A. Risk-weighted foundations, then release value (recommended). Use U1/U4 to close specification and accepted-contract uncertainty early; establish U2/U3 next; deliver the complete web application before mobile parity; finish with U8 aggregation. Within each dependency-ready set, favor the work that reduces the most downstream rework, then the work that creates the next releasable outcome.",
+        "B. Pure risk-first. Always choose the highest technical or evidence risk among dependency-ready Units, even when another choice would produce the web release sooner.",
+        "C. Pure value-first. Choose the shortest path to visible web capability, deferring specification and evidence risks until a dependent implementation forces them.",
+        "D. Pure formal ranking. Let the scoring result from Q2 determine every tie without an explicit foundation-then-release rule.",
+        "E. Walking-skeleton-first. Reopen the affirmed no-skeleton practice and make the first Bolt a thin cross-layer proof.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q2",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 2,
+      "title": "Should dependency-ready Bolts receive a formal sequence score, and how should risk, value, urgency, and size be weighted?",
+      "options": [
+        "A. Risk-adjusted WSJF (recommended). WSJF means Weighted Shortest Job First: score each dependency-ready Bolt as `(2 × risk reduction + user/business value + time criticality) ÷ relative job size`, using transparent 1-5 inputs. Risk gets double weight because unresolved numerical, persistence, accessibility, and contract errors can invalidate broad downstream work; all scores remain decision aids rather than automatic authority.",
+        "B. Standard equal-weight WSJF. Score `(risk reduction + user/business value + time criticality) ÷ relative job size` with equal 1-5 weights.",
+        "C. Qualitative ranking only. Record High/Medium/Low risk reduction, value, urgency, and size without calculating a number.",
+        "D. Value-weighted score. Double user/business value instead of risk reduction.",
+        "E. No scoring. Explain the chosen sequence narratively without a formal ranking model.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q3",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 3,
+      "title": "How granular should the planned Bolts be?",
+      "options": [
+        "A. One Unit per Bolt (recommended). Plan eight Bolts, U1 through U8, while allowing dependency-ready Bolts to execute concurrently. This gives every Unit its own Definition of Done, confidence hypothesis, review evidence, and squash-merge identity.",
+        "B. Six related-Unit Bolts. Group U1+U4 as shared specifications and U6+U7 as mobile parity; keep U2, U3, U5, and U8 separate.",
+        "C. Three release-wave Bolts. Group shared foundations, complete web, and mobile-plus-aggregate work into three large Bolts.",
+        "D. Cross-Unit capability Bolts. Slice expression, History/data, accessibility/offline, and releases across several Units, even though runtime work remains Unit-driven.",
+        "E. Defer grouping. Leave Bolt boundaries open until technology selection.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q4",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 4,
+      "title": "How should the technically independent iOS and Android application work proceed after the shared prerequisites and web application are ready?",
+      "options": [
+        "A. Parallel separate Bolts with staggered human convergence (recommended). Start U6 and U7 together with separate AI drivers and reviewers, but present one reconciled platform package at a time to the human navigator. Neither platform becomes the other's technical prerequisite.",
+        "B. iOS before Android. Complete and converge U6 before starting U7.",
+        "C. Android before iOS. Complete and converge U7 before starting U6.",
+        "D. Choose after web evidence. Keep both committed but decide their order only after U5 is complete.",
+        "E. One combined mobile Bolt. Build U6 and U7 as one review and approval package.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q5",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 5,
+      "title": "What concurrency and convergence rule should protect the one-human review bottleneck?",
+      "options": [
+        "A. Broad dependency-ready AI parallelism with serialized convergence (recommended). Run independent Units or assignments concurrently when they have fixed inputs and separate outputs. Admit only one reconciled decision package at a time to human review, and pause new work when unresolved review material exceeds what the navigator can assess substantively.",
+        "B. Maximum two active AI lanes. Keep at most two independent assignments running regardless of available dependency-ready work.",
+        "C. Strictly serial work. Start no new Bolt or assignment until the current one is approved.",
+        "D. Unlimited parallelism. Start every dependency-ready assignment and let completed outputs queue for later review.",
+        "E. Defer the concurrency rule. Decide lane limits during Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q6",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 6,
+      "title": "Which external dependencies should the delivery plan track explicitly? (select all that apply)",
+      "options": [
+        "A. Web publishing destination/account and manual approval. Track provider selection, account access, domain/TLS or equivalent setup if applicable, and publication approval as release gates rather than local-build prerequisites.",
+        "B. Apple delivery prerequisites. Track developer-account access, signing identities, current-major iOS devices/simulators, marketplace declarations, review lead time, and manual publication approval.",
+        "C. Android delivery prerequisites. Track developer-account access, signing material, current-major Android devices/emulators, marketplace declarations, review lead time, and manual publication approval.",
+        "D. Browser and assistive-technology evidence environments. Track current Chrome/Safari/Firefox/Edge plus VoiceOver, NVDA, and TalkBack access before the applicable accessibility and release evidence can close.",
+        "E. Blocker-only external specialists. Schedule no external human by default; track numerical, accessibility, privacy, mobile, or release expertise only as an escalation when independent evidence remains inconclusive.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q7",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 7,
+      "title": "Where should the 14 accepted Contract Design findings become explicit closure obligations?",
+      "options": [
+        "A. Before the first affected Unit can satisfy its Definition of Done (recommended). R-03 and common-schema ownership close in U1; restore/concurrency, complete C23 schemas, U2 import bounds/adapters/events/capacity/migration close in U2; calculator DTO, History reuse, and evaluation-commit outcomes close in U3; test-hook exclusion closes in U2/U3 plus U8 evidence; per-target verdict semantics close in U8. No affected Bolt is done while its assigned Major or Minor action remains unaddressed or newly accepted by the human.",
+        "B. Majors before affected Units; Minors before U8. Close R-01 through R-04 early and defer all ten Minor actions to final evidence aggregation.",
+        "C. Functional Design only. Carry all findings into the per-Unit Functional Design stages without making them Bolt-level closure checks.",
+        "D. Release evidence only. Leave all 14 as accepted risks until U8 detects whether they caused a failure.",
+        "E. No additional tracking. Treat the Contract Design approval as permanent closure of every finding.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#Q8",
+      "stage": "delivery-planning",
+      "channel": "file",
+      "number": 8,
+      "title": "What common Definition of Done and evidence floor should every Bolt use?",
+      "options": [
+        "A. Strict common floor with kind-specific evidence (recommended). A Bolt is done only when its required Construction artifacts are complete, applicable code or executable specification exists, deterministic checks pass, relevant tests and conformance evidence pass, traceability is current, an independent review is recorded, no Critical or Major finding remains unless the human newly accepts it, and the expected demo proves the Bolt's confidence hypothesis. UI Bolts also require incremental accessibility/offline evidence; U3 requires 100% reachable branch coverage; overall code retains at least 80% line coverage.",
+        "B. Build-and-unit-test floor. Require a successful build and Unit tests; defer integration, accessibility, conformance, security, and release evidence to U8.",
+        "C. Custom floor per Bolt only. Define every Bolt independently without shared minimum checks.",
+        "D. Release-level floor only. Mark intermediate Bolts done when their artifacts exist and enforce quality only at U5-U8 release checkpoints.",
+        "E. Defer Definition of Done. Let each Construction stage decide when work is complete.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q1",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 1,
+      "title": "What overall logical-component decomposition should Domain Design use?",
+      "options": [
+        "A. Use a balanced eight-component model: `ExpressionEngine`, `CalculatorSession`, `History`, `CalculatorMemory`, `Preferences`, `LocalState`, `UsageEvidence`, and `PlatformExperience`. Keep internal parser/evaluator/view modules inside their owning component until evidence justifies another boundary.",
+        "B. Use four broad components: `CalculatorCore` (engine, session, and memory), `UserData` (History, preferences, persistence, portability, and counters), `PlatformExperience`, and `ReleaseConformance`.",
+        "C. Use a fine-grained model that separates parser, evaluator, numerical modes, History search, persistence, portability, settings, themes, counters, and each platform experience into independent components.",
+        "D. Use one `CalculatorApplication` component with internal modules and defer every code boundary to Units Generation.",
+        "E. Keep multiple decompositions open until technology selection.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "domain-design#Q2",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 2,
+      "title": "Where should expression parsing and numerical evaluation boundaries sit?",
+      "options": [
+        "A. One `ExpressionEngine` component owns tokenization, parsing, validation, evaluation, precision, numeric-mode semantics, typed failures, and resource-policy enforcement; parser and evaluator remain internal modules with explicit internal interfaces.",
+        "B. Make `ExpressionParser` and `NumericalEvaluator` separate components with a stable abstract-syntax-tree contract between them.",
+        "C. Make the parser one component and create separate `StrictRealEngine`, `IEEERealEngine`, and `ComplexEngine` components.",
+        "D. Put parsing in `CalculatorSession` and keep only arithmetic and scientific functions in `ExpressionEngine`.",
+        "E. Keep the engine boundary undecided until the implementation language is selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q3",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 3,
+      "title": "Which component should own unfinished work and active calculation state?",
+      "options": [
+        "A. `CalculatorSession` owns a singleton `WorkspaceState` entity and active evaluation lifecycle; it references the current `PreferenceProfile` for numeric mode, angle mode, and precision.",
+        "B. `PlatformExperience` owns all unfinished work as view state and persists it directly.",
+        "C. `Preferences` owns unfinished work together with numeric and visual settings.",
+        "D. `ExpressionEngine` owns the editable expression and active evaluation state.",
+        "E. Do not model unfinished work as owned state; reconstruct it from view controls after restart.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q4",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 4,
+      "title": "Which component should own successful and failed calculation records?",
+      "options": [
+        "A. `History` exclusively owns `HistoryRecord` and `HistoryRetentionPolicy`; one record shape has a success-result or coarse typed-error outcome, and `CalculatorSession` submits only explicit Equals commits.",
+        "B. `CalculatorSession` owns History because it creates every committed evaluation.",
+        "C. `LocalState` owns History because records are persisted locally.",
+        "D. Split successful and failed records into separate components and collections.",
+        "E. Let each platform own its own History model and reconcile behavior through tests.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q5",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 5,
+      "title": "How should calculator memory and user preferences be bounded?",
+      "options": [
+        "A. Keep `CalculatorMemory` and `Preferences` separate. `CalculatorMemory` owns the singleton `MemoryRegister`; `Preferences` owns the singleton `PreferenceProfile`, including numeric mode, angle mode, precision, theme, shortcut layout, History limit, and last destination.",
+        "B. Put memory and every preference inside `CalculatorSession` as one workspace state.",
+        "C. Combine memory, preferences, History, and unfinished work in one `UserState` component.",
+        "D. Let `ExpressionEngine` own memory and numerical settings, while each platform owns visual preferences.",
+        "E. Keep ownership undecided until persistence technology is selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q6",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 6,
+      "title": "How should local persistence, import/export, and atomic multi-category changes be owned?",
+      "options": [
+        "A. `LocalState` owns `StateEnvelope`, `ImportPlan`, and `ExportPackage`; it coordinates validated snapshots across session, History, memory, preferences, and counters, then commits or rolls back atomically through a replaceable storage adapter treated as an external dependency.",
+        "B. Every domain component persists and imports its own data independently; a thin export utility concatenates the results.",
+        "C. `LocalState` owns every domain entity as a generic repository, and other components hold no durable state ownership.",
+        "D. `PlatformExperience` directly coordinates browser, iOS, and Android storage APIs.",
+        "E. Defer the logical persistence boundary until Contract Design selects merge/replace behavior.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q7",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 7,
+      "title": "Where should privacy-preserving usage counters live?",
+      "options": [
+        "A. A separate `UsageEvidence` component owns the singleton `UsageCounterSet` and accepts only allowlisted coarse domain events containing no expression, result, or persistent cross-device identifier.",
+        "B. `LocalState` owns counters as ordinary fields in the persisted state envelope.",
+        "C. `PlatformExperience` increments counters directly from UI actions.",
+        "D. Each source component owns its own counters and export combines them.",
+        "E. Remove counters from the component model and treat them only as test instrumentation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q8",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 8,
+      "title": "What interaction style should connect the logical components?",
+      "options": [
+        "A. Use explicit synchronous commands and queries for user-visible workflows, plus local domain events for passive effects such as allowlisted counters and persistence snapshots. No infrastructure queue is implied.",
+        "B. Use only synchronous calls; the caller explicitly updates every dependent component after each action.",
+        "C. Use domain events for all state changes and derive user-visible state asynchronously.",
+        "D. Use one shared mutable application-state object instead of component contracts.",
+        "E. Defer interaction styles entirely to Units Generation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q9",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 9,
+      "title": "How should the shared interaction model relate to web, iOS, and Android presentation?",
+      "options": [
+        "A. One `PlatformExperience` logical component owns platform-neutral interaction state and semantic contracts, with web, iOS, and Android view adapters inside it; a later technology decision may share or separately implement those adapters.",
+        "B. Create separate `WebExperience`, `IOSExperience`, and `AndroidExperience` components that depend independently on the domain components.",
+        "C. Put interaction state in `CalculatorSession` and treat every UI as an unmodelled external dependency.",
+        "D. Require one shared cross-platform UI implementation as a component boundary now.",
+        "E. Defer all presentation boundaries until mobile work begins.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q10",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 10,
+      "title": "Which Complex-mode convention should close Requirements Analysis OQ2?",
+      "options": [
+        "A. Use standards-aligned principal complex values: principal logarithm argument in `(-π, π]`, principal roots and powers derived from it, and standard principal inverse-function branches. Apply degrees/radians/gradians to real trigonometric inputs and real inverse-trigonometric outputs; use radian-based analytic definitions once an operand or result is complex. Display Cartesian `a ± bi` at selected precision, omit zero terms where unambiguous, normalize display-only negative zero, and retain signed-zero semantics internally only where IEEE behavior or branch-side selection depends on it.",
+        "B. Apply the selected angle unit to both real and complex trigonometric inputs and outputs, including complex inverse-function results; otherwise use standard principal branches and Cartesian display.",
+        "C. Use standard principal branches but display complex values in polar magnitude/angle form using the selected angle unit.",
+        "D. Support Complex mode for algebraic powers, roots, and logarithms but return `UnsupportedOperation` for complex trigonometric and inverse-trigonometric cases until a later scope decision.",
+        "E. Keep these conventions open and carry multiple outcomes into Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q11",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 11,
+      "title": "How should resource-limit policy be divided between Domain Design and NFR Requirements?",
+      "options": [
+        "A. Domain Design defines one `ResourcePolicy` value owned and enforced by `ExpressionEngine`, the limit categories, deterministic preflight/runtime checks, progress/cancellation semantics, and typed `ResourceLimit` outcomes. NFR Requirements must set the numeric ceilings from approved baseline-device evidence before Code Generation; all platforms use the strictest supported common profile unless a variance is separately approved.",
+        "B. Fix a conservative common numeric profile now, before technology selection, and permit NFR Requirements only to lower limits.",
+        "C. Allow each platform to select independent limits while preserving only the same typed-error categories.",
+        "D. Put all limit ownership in `PlatformExperience`, which cancels the engine when platform resources run low.",
+        "E. Treat limits as implementation details and do not expose a domain policy.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "domain-design#Q12",
+      "stage": "domain-design",
+      "channel": "file",
+      "number": 12,
+      "title": "How should the four-component choice reconcile with the later ownership answers?",
+      "options": [
+        "A. Keep Q1 B as the top-level model. Treat the seven later names as explicit internal modules: `ExpressionEngine`, `CalculatorSession`, and `CalculatorMemory` belong to `CalculatorCore`; `History`, `Preferences`, `LocalState`, and `UsageEvidence` belong to `UserData`. Assign their entities to the containing top-level component, keep their selected responsibilities and isolation seams, retain `PlatformExperience` as a top-level component, and let `ReleaseConformance` own cross-platform conformance assets without domain entities.",
+        "B. Revise Q1 to A. Catalogue the eight selected domain components separately and treat release conformance as a cross-cutting test/evidence concern rather than a component.",
+        "C. Use a two-tier catalogue containing both the four broad components and seven nested components as independently named catalogue entries, with explicit containment links in addition to call dependencies.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q1",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 1,
+      "title": "Which branch and merge practice should this team use?",
+      "options": [
+        "A. Use the organization default: short-lived branches from `main`, pull-request review, and squash merge to `main`.",
+        "B. Use trunk-based development, but preserve individual commits with a regular merge.",
+        "C. Use trunk-based development and rebase-merge approved branches into `main`.",
+        "D. Defer the merge strategy until the repository and collaboration model exist; use short-lived branches in the meantime.",
+        "E. Commit directly to `main` after local checks, without feature branches.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q2",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 2,
+      "title": "Build a thin end-to-end slice first? A walking skeleton is a minimal version that runs the whole way through, built first to prove the pieces connect before the real features go in.",
+      "options": [
+        "A. Yes. Build and approve the thin end-to-end slice before the remaining delivery slices.",
+        "B. No. Start the first full feature slice without a separate walking-skeleton checkpoint.",
+        "C. Defer this decision until Units Generation identifies the actual dependency boundaries.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "practices-discovery#Q3",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 3,
+      "title": "Which testing methodology and ordering should the team affirm?",
+      "options": [
+        "A. TDD for every layer: write a failing test before each implementation change. Example: first write `2 + 3 × 4 = 14`, then implement precedence; first write a failing History-panel keyboard test, then implement that interaction.",
+        "B. Custom mixed cadence: use test-first for the calculation engine, numerical contracts, error behavior, and regressions, while implementing interface and platform-integration behavior first and adding its tests within the same delivery slice. Example: write failing cases for `sin(30°) = 0.5` and division-by-zero before engine code, but build a History-panel interaction and then add its component and integration tests before the slice closes.",
+        "C. BDD: write executable user-behavior scenarios before implementation, then derive lower-level tests and code from them. Example: `Given angle mode is degrees, When the user evaluates sin(30), Then the result is 0.5` becomes the shared behavior specification that drives implementation.",
+        "D. ATDD: agree complete acceptance tests for a deliverable before implementation, then build until those and supporting tests pass. Example: approve an end-to-end test that an offline calculation is committed, restored after restart, found through History search, and reused before implementing that slice.",
+        "E. Test-after per layer: implement a layer first, then immediately write and run its tests before the delivery slice is complete. Example: implement precedence parsing, then add the `2 + 3 × 4 = 14`, parentheses, malformed-input, and boundary tests before moving on.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "practices-discovery#Q4",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 4,
+      "title": "Which quality checks must block merging a change? (select all that apply)",
+      "options": [
+        "A. The relevant unit and integration suites pass, and overall line coverage remains at or above 80 percent.",
+        "B. The calculation engine has a separately defined branch-coverage floor plus boundary, domain-error, precision, angle-mode, and property or conformance tests; the exact branch percentage is fixed during Requirements Analysis.",
+        "C. Automated accessibility checks pass on every user-interface change, with manual keyboard and screen-reader verification required before release.",
+        "D. Formatting, linting, and available type checks pass with no merge-blocking findings.",
+        "E. Every selected check runs in CI before merge; targets may not be lowered merely to make a change pass.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "practices-discovery#Q5",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 5,
+      "title": "What should merging and releasing mean for the local-only first release?",
+      "options": [
+        "A. A merge to `main` creates a tested, versioned release candidate; publishing to any web or mobile destination requires a separate manual approval.",
+        "B. A merge to `main` deploys automatically to a static staging environment; production publishing requires manual approval.",
+        "C. Passing changes deploy automatically to the production web destination; mobile publishing remains manually approved.",
+        "D. Do not automate release creation or deployment until the technology stack and distribution destinations are selected.",
+        "E. Use environment-specific release branches rather than one trunk.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q6",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 6,
+      "title": "Which development conventions should apply independent of the eventual technology stack? (select all that apply)",
+      "options": [
+        "A. Use language-idiomatic naming and the selected formatter and linter configuration; formatting and lint failures block merge.",
+        "B. Organize code by feature or domain where practical and keep focused tests close to the behavior they cover.",
+        "C. Keep the calculation and expression engine independent from user-interface and platform-specific code.",
+        "D. Represent expected calculation outcomes explicitly, distinguishing temporarily incomplete expressions from genuine syntax, domain, division, overflow, and precision-limit errors rather than throwing for every intermediate state.",
+        "E. Affirm no development conventions beyond whatever the future toolchain enforces.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "practices-discovery#Q7",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 7,
+      "title": "Which security and supply-chain practices should apply? (select all that apply)",
+      "options": [
+        "A. Commit ecosystem lockfiles, pin exact dependency versions, and block merge on unresolved Critical or High dependency findings unless a time-bounded risk waiver is explicitly approved.",
+        "B. Run secret scanning before commit and in CI; keep CI, signing, and publishing credentials out of source and scoped to minimum required access.",
+        "C. Run static security analysis and security-focused linting; never evaluate user expressions with `eval()`, `Function()`, or an equivalent dynamic-code path.",
+        "D. Never put expressions, results, or searchable history into CI logs, analytics, uploaded diagnostics, or telemetry; user-enabled synchronization remains governed by its later explicit data contract.",
+        "E. Record dynamic application security testing as not applicable to the local-only client release, and revisit it if a dynamic public service or backend enters scope.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, C",
+      "value": "divergent"
+    },
+    {
+      "id": "practices-discovery#Q8",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 8,
+      "title": "Which selected practices should also become hard project constraints? (select all that apply; choose E alone if none)",
+      "options": [
+        "A. ALWAYS require automated accessibility checks for interface changes and manual keyboard and screen-reader evidence before release, preserving WCAG 2.1 AA.",
+        "B. NEVER evaluate user-entered expressions through `eval()`, `Function()`, or an equivalent dynamic-code mechanism.",
+        "C. ALWAYS commit lockfiles and run dependency, secret, and static security checks before merge.",
+        "D. NEVER log or transmit expressions, results, or history except through a separately approved, user-enabled synchronization contract.",
+        "E. None. Keep the selected items as team practices rather than additional hard project constraints.",
+        "X. Other (please specify)"
+      ],
+      "answer": "E",
+      "value": "divergent"
+    },
+    {
+      "id": "refined-mockups#Q1",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 1,
+      "title": "How should the complete scientific-function catalogue be organized by default?",
+      "options": [
+        "A. Use an adaptive grouped layout: wide web shows all labeled function groups together; narrow web and mobile use labeled category tabs; `All functions` adds search across the same complete catalogue.",
+        "B. Use the same labeled category tabs on every platform, with arithmetic controls persistent and scientific groups for trigonometry, powers and logarithms, hyperbolic functions, and utilities.",
+        "C. Use one vertically scrollable grouped scientific grid on every platform, with `All functions` providing search and direct insertion at the caret.",
+        "D. Use a compact default shortcut set and place the rest only in `All functions`; selecting this would revise the existing complete-default-layout requirement.",
+        "E. Keep the grouping undecided and carry multiple layouts into usability testing.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q2",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 2,
+      "title": "How should long expressions and results behave without obscuring nearby controls?",
+      "options": [
+        "A. Soft-wrap expressions to multiple lines, grow to a bounded height, then use a contained vertical scroller; provide an expanded full-value inspector for both expression and result.",
+        "B. Keep a single-line contained horizontal editor and result viewport, automatically follow the caret, and provide an expanded full-value inspector.",
+        "C. Use soft wrapping on wide layouts and contained horizontal editing on narrow layouts, with the same expanded inspector on every platform.",
+        "D. Move expressions beyond a defined length into a dedicated full-screen editor while preserving the Calculator context underneath.",
+        "E. Keep the overflow behavior undecided pending usability and assistive-technology testing.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q3",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 3,
+      "title": "What responsive rule should switch between the Calculator-plus-History layout and the overlaid History sheet?",
+      "options": [
+        "A. Use three viewport modes: narrow below 600 CSS pixels, medium from 600 through 1023, and wide at 1024 or above; only wide mode shows History beside Calculator.",
+        "B. Use two viewport modes: below 900 CSS pixels uses the History sheet, and 900 or above uses the side panel.",
+        "C. Use container-driven behavior: show History beside Calculator only when both regions retain their documented minimum usable widths; otherwise use the sheet, regardless of device label.",
+        "D. Define separate fixed breakpoints for web, iOS, and Android while preserving the same side-by-side-versus-sheet outcome.",
+        "E. Keep the breakpoint rule undecided until implementation technology is selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q4",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 4,
+      "title": "How should successful and failed History records expose their calculation context?",
+      "options": [
+        "A. Use compact rows everywhere: expression plus result or labeled error is always visible, while mode, angle, precision, and time appear in an expandable details region.",
+        "B. Use a master-detail layout on wide web and compact cards in sheets or mobile views; selection reveals full context and the Reuse action without changing History.",
+        "C. Use self-contained cards on every platform with expression, result or error, context badges, time, and Reuse visible together.",
+        "D. Use a table on wide web and a list on narrow or mobile layouts, with a details view for complete values and calculation context.",
+        "E. Keep record density and detail disclosure undecided pending representative 10,000-entry testing.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q5",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 5,
+      "title": "Where should local-data controls and inspectable usage counters live?",
+      "options": [
+        "A. Place them under Settings > Data & privacy, split into `Local data` and `Usage evidence` sections; add no new top-level destination.",
+        "B. Add a top-level `Data & privacy` destination alongside Calculator, History, and Settings.",
+        "C. Keep import, export, reset, and disclosure under Settings, but make `Usage evidence` a separate destination.",
+        "D. Place History export and deletion in History, memory and settings reset near their controls, and counters under Settings, with one linked local-data disclosure.",
+        "E. Keep the information-architecture location undecided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q6",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 6,
+      "title": "Which confirmation pattern should govern deletion, reset, and import?",
+      "options": [
+        "A. Use a tiered pattern: a compact confirmation for selected-record deletion, a detailed category-and-count review for bulk reset or lower History limits, and a validation summary with category effects before import is applied.",
+        "B. Use one detailed review dialog or sheet for every delete, reset, limit reduction, and import action, always listing affected categories and counts where available.",
+        "C. Use a multi-step review flow for every destructive or importing action, ending with a separate confirmation screen.",
+        "D. Use each platform's native confirmation surface, while standardizing the affected-category text, cancellation behavior, and failure-atomic outcome.",
+        "E. Keep the presentation pattern undecided while retaining the confirmed behavioral contract.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q7",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 7,
+      "title": "How should visual consistency and native platform conventions be balanced?",
+      "options": [
+        "A. Define shared semantic tokens, system typography with tabular numerals, spacing, focus, status, and motion rules; map controls to native-appropriate web, iOS, and Android components.",
+        "B. Define one custom visual component system and reproduce it closely across web, iOS, and Android, adapting only navigation and operating-system chrome.",
+        "C. Use separate web, iOS, and Android visual systems following each platform's conventions; share only terminology, behavior, accessibility outcomes, and semantic color roles.",
+        "D. Specify only behavior and accessibility now, deferring visual tokens and component mapping until the technology stack is selected.",
+        "E. Keep the balance undecided and produce both shared-system and native-system alternatives.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "refined-mockups#Q8",
+      "stage": "refined-mockups",
+      "channel": "file",
+      "number": 8,
+      "title": "How should live previews, committed results, and errors be announced to screen-reader users?",
+      "options": [
+        "A. Update visually as the expression changes; announce a deduplicated valid preview after 500 milliseconds of idle time, while committed results, errors, cancellations, and mode changes are announced immediately.",
+        "B. Update visually continuously, but announce previews only when the user explicitly requests or focuses the result; committed results and errors remain immediate.",
+        "C. Use a polite live region that coalesces changes and announces at most once per second; committed results and errors use a separate immediate status.",
+        "D. Add a user preference for preview-announcement verbosity, defaulting to the delayed and deduplicated behavior in A.",
+        "E. Keep the announcement cadence undecided pending VoiceOver, NVDA, and TalkBack testing.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q1",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 1,
+      "title": "Which expression grammar and precedence model should govern every platform?",
+      "options": [
+        "A. Conventional scientific-calculator grammar: exponentiation is right-associative; exponentiation binds before unary minus (`-2^2 = -4`); implicit multiplication is accepted for constants, functions, and parentheses (`2π`, `2(3+4)`); factorial is postfix; function arguments use parentheses.",
+        "B. Use the same conventional precedence and associativity as A, but require every multiplication operator explicitly (`2×π`, `2×(3+4)`).",
+        "C. Allow implicit multiplication, but bind unary minus before exponentiation (`-2^2 = 4`); exponentiation remains right-associative.",
+        "D. Require explicit multiplication and reject expressions whose unary-sign or chained-exponent meaning is not parenthesized.",
+        "E. Keep these grammar details undecided and carry them as a blocker for the calculation contract.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q2",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 2,
+      "title": "Which scientific-function set should the committed product support?",
+      "options": [
+        "A. Core requested set: `+`, `−`, `×`, `÷`; powers; square, cube, and nth roots; `sin`, `cos`, `tan` and their inverse functions in all three angle modes; `ln`, base-10 `log`, arbitrary-base logarithm; `exp`; factorial for non-negative integers; `π` and `e`.",
+        "B. Core set A plus hyperbolic and inverse-hyperbolic functions.",
+        "C. Core set A plus common scalar utilities: absolute value, reciprocal, sign, floor, ceiling, round, minimum, maximum, permutations, and combinations.",
+        "D. Include all of A through C as the required scientific-function set.",
+        "E. Defer the exact function catalogue to Refined Mockups and Domain Design while keeping A as the minimum.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q3",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 3,
+      "title": "What finite precision range and rounding contract should replace the phrase “arbitrary precision”?",
+      "options": [
+        "A. Select 1 to 50 significant digits, default 16.",
+        "B. Select 1 to 100 significant digits, default 34.",
+        "C. Select 1 to 1,000 significant digits, default 34, with explicit time and memory limits for expensive operations.",
+        "D. Use a fixed 16-significant-digit result contract with no user-selectable precision.",
+        "E. Keep the range undecided and carry numerical precision as a blocker to Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q4",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 4,
+      "title": "How should invalid, incomplete, extreme, and non-real calculations behave?",
+      "options": [
+        "A. Real-number mode only: incomplete expressions show no error; invalid syntax, division by zero, domain errors, overflow, convergence failure, and resource-limit conditions return distinct typed errors; never return `NaN` or an unexplained infinity; preserve the editable expression and identify the failing token or operation.",
+        "B. Real-number mode with IEEE-style `NaN` and signed infinity for applicable domain and overflow results, while syntax and resource-limit failures remain explicit errors.",
+        "C. Extend scope to complex-number results whenever a real-number operation has no result, while retaining explicit syntax and resource-limit errors.",
+        "D. Reject incomplete input as a syntax error immediately and clear the expression after any committed failure.",
+        "E. Keep the error taxonomy and number domain undecided.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- Seems like A, B, C all 3 is combination is valid; pending Q12 reconciliation.",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q5",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 5,
+      "title": "What local-data lifecycle should govern History, memory, settings, and unfinished expressions?",
+      "options": [
+        "A. No app-imposed History cap; persist History, one calculator-memory register, settings, theme, last view, and unfinished expression until the user deletes or resets them; provide versioned JSON export/import; detect storage pressure and warn before writes fail.",
+        "B. Keep at most 10,000 History entries by default with a user-configurable lower limit; persist one memory register, settings, theme, last view, and unfinished expression; provide versioned JSON export/import; require explicit confirmation before deleting oldest entries or resetting data.",
+        "C. Keep at most 1,000 History entries with automatic oldest-first removal; persist memory/settings/theme/last view but not unfinished expressions; provide export but no import.",
+        "D. Persist History, memory, and settings without export/import or explicit storage-pressure behavior; restore only the last view.",
+        "E. Keep the lifecycle undecided and treat local persistence as a Construction blocker.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q6",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 6,
+      "title": "Which rough-concept behaviors should become requirements now? (select all that apply)",
+      "options": [
+        "A. First launch opens Calculator; later launches restore the last-viewed Calculator, Calculator-with-History-open, or Settings destination.",
+        "B. An unfinished expression, caret position where supported, selected angle mode, and selected precision restore after restart.",
+        "C. Customization controls visible scientific-function shortcuts, while an `All functions` surface always exposes the complete required catalogue.",
+        "D. A reset action restores the complete default scientific-control layout only after confirmation and does not erase History or calculator memory unless separately selected.",
+        "E. Keep all four details as Refined Mockups decisions rather than requirements at this stage.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E; pending Q13 reconciliation.",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q7",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 7,
+      "title": "What branch-coverage floor should apply specifically to the calculation engine?",
+      "options": [
+        "A. At least 90% branch coverage for calculation-engine code.",
+        "B. At least 95% branch coverage for calculation-engine code.",
+        "C. 100% of reachable calculation-engine branches, with only generated or demonstrably unreachable branches excluded through a reviewed waiver.",
+        "D. At least 85% branch coverage for calculation-engine code.",
+        "E. Do not set a percentage; require only the named behavior and conformance suites.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q8",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 8,
+      "title": "Which measurable accessibility and interaction targets should apply? (select all that apply)",
+      "options": [
+        "A. Normal expression editing, preview, and committed evaluation complete within 100 ms at the 95th percentile for expressions up to 200 tokens at the default precision; expensive high-precision work exposes progress and can be cancelled.",
+        "B. History search returns results within 200 ms at the 95th percentile with 10,000 stored entries on the supported baseline device.",
+        "C. The installed web app becomes usable within 2 seconds at the 95th percentile on the supported baseline device and remains fully usable after connectivity is removed.",
+        "D. Confirm the concept-stage accessibility interpretations: at least 4.5:1 normal-text contrast, 3:1 control/focus contrast, reflow at 400% browser zoom, and minimum targets of 44 CSS pixels on web, 44 points on iOS, and 48 density-independent pixels on Android where platform guidance is stricter.",
+        "E. Add no measurable targets beyond normative WCAG 2.1 AA conformance and functional acceptance tests.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E; pending Q14 reconciliation.",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q9",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 9,
+      "title": "What should the later direct-provider synchronization contract cover?",
+      "options": [
+        "A. Synchronize History only: merge entries by stable identifier, preserve both distinct entries, propagate explicit deletions with tombstones, and keep local workflows authoritative during provider failure.",
+        "B. Synchronize History plus settings and themes: use the History rules from A and latest-confirmed update for individual settings; keep calculator memory and unfinished expressions device-local.",
+        "C. Synchronize History, calculator memory, settings, and themes: use stable History identifiers, versioned setting updates, and explicit memory conflicts; keep unfinished expressions device-local.",
+        "D. Provide versioned export/import through user-authorized storage only, with no automatic multi-device merge in the current initiative.",
+        "E. Define no synchronization behavior yet; keep the candidate blocked until a provider passes diligence and a later requirements change is approved.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q10",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 10,
+      "title": "Which audience and jurisdiction posture should govern the local-only first release?",
+      "options": [
+        "A. Global general-audience utility, not directed specifically to children or schools; permit incidental use by minors, collect no product-operated personal data, and require plain local-data disclosures and applicable marketplace declarations.",
+        "B. Explicitly support child-directed and school-managed use at launch, adding age, consent, education-data, institutional-distribution, and qualified compliance review requirements.",
+        "C. Restrict launch and terms to adults, excluding known minor use.",
+        "D. Limit the first release to named jurisdictions that will be specified before Construction.",
+        "E. Keep audience and jurisdiction applicability undecided and block Construction until qualified review resolves it.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q11",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 11,
+      "title": "How should engagement and satisfaction be measured without in-app analytics?",
+      "options": [
+        "A. Use voluntary external usability studies and surveys plus aggregate marketplace install, rating, and review data where available; collect no in-app telemetry.",
+        "B. Keep local-only usage counters that users can inspect and explicitly export for a study; transmit nothing automatically.",
+        "C. Add privacy-preserving in-app analytics that exclude expressions and persistent identifiers, requiring an explicit scope and privacy change before implementation.",
+        "D. Remove engagement as a launch success measure and use only correctness, offline reliability, accessibility, and task-completion evidence.",
+        "E. Keep the measurement method undecided and treat demand validation as post-release research.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q12",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 12,
+      "title": "How should the selected A, B, and C calculation behaviors coexist?",
+      "options": [
+        "A. Use Q4 A only: strict real-number results with distinct typed errors; no IEEE special values or complex results.",
+        "B. Use Q4 B only: real-number results with IEEE `NaN` and signed infinity where applicable; explicit syntax and resource errors.",
+        "C. Use complex-number support for applicable domain results, with strict typed errors in real mode and no IEEE `NaN`.",
+        "D. Support three explicit numeric modes: Strict Real is the default and follows A; IEEE Real is opt-in and follows B; Complex is opt-in and follows C. Incomplete input remains neutral, while syntax and resource-limit failures remain typed errors in every mode.",
+        "E. Keep Strict Real for the committed release and defer IEEE Real and Complex modes as separately approved future capabilities.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "requirements-analysis#Q13",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 13,
+      "title": "Should Q6 A-D become requirements now, or should Q6 E defer them?",
+      "options": [
+        "A. Make all four behaviors in Q6 A-D requirements now; Q6 E does not apply.",
+        "B. Defer all four behaviors to Refined Mockups; Q6 A-D do not become requirements yet.",
+        "C. Make Q6 A and C requirements now; defer unfinished-expression restoration and reset behavior.",
+        "D. Make Q6 A, B, and C requirements now; defer reset behavior.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q14",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 14,
+      "title": "Should Q8 A-D apply, or should Q8 E remove those measurable targets?",
+      "options": [
+        "A. Apply all measurable targets in Q8 A-D; Q8 E does not apply.",
+        "B. Apply no additional measurable targets; use Q8 E only.",
+        "C. Apply the accessibility target in Q8 D but defer the three performance targets in A-C.",
+        "D. Apply the performance targets in Q8 A-C but rely on normative WCAG 2.1 AA without the numeric interpretation in D.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q1",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 1,
+      "title": "Which overall Unit decomposition should carry the four logical components into Construction?",
+      "options": [
+        "A. Use a deployment-target decomposition: shared `calculator-core` and `user-data` library Units, one shared `experience-contract` specification Unit, separate `web-app`, `ios-app`, and `android-app` UI Units, and one `release-conformance` Unit. This starts with seven Units and preserves one interaction contract across three independently released applications.",
+        "B. Use four component-aligned Units: one Unit each for `CalculatorCore`, `UserData`, `PlatformExperience`, and `ReleaseConformance`; keep all three platform adapters inside one `PlatformExperience` Unit.",
+        "C. Promote all seven internal modules to separate Units, add three platform UI Units, and add one conformance Unit. This creates eleven fine-grained Units while retaining the four components as logical owners.",
+        "D. Use one coarse product-application Unit containing all runtime components and platform adapters, plus one separate conformance Unit.",
+        "E. Keep multiple decompositions open until technology selection.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q2",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 2,
+      "title": "How much implementation should web, iOS, and Android share across their domain and data Units?",
+      "options": [
+        "A. Share the `CalculatorCore` and `UserData` behavior as reusable library Units across all three applications; keep browser, iOS, and Android storage, file, lifecycle, and view adapters inside their platform application Units.",
+        "B. Share only `CalculatorCore`; each platform application implements its own `UserData` behavior and platform storage adapters against one shared data contract.",
+        "C. Share specifications and the conformance corpus only; web, iOS, and Android each implement their own calculation, data, and presentation code.",
+        "D. Use one shared cross-platform implementation for domain, data, and presentation, with only a minimal native launcher per platform.",
+        "E. Defer the shared-code decision until the technology stack is selected and model only specification Units for now.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q3",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 3,
+      "title": "Should release packaging be part of each platform application Unit or separate Units?",
+      "options": [
+        "A. Let each `web-app`, `ios-app`, and `android-app` UI Unit own its build, install, and package metadata as part of its standalone deliverable; create no separate packaging Units.",
+        "B. Create one `packaging` Unit per platform, each depending on its corresponding UI Unit. This adds `web-package`, `ios-package`, and `android-package` Units.",
+        "C. Create one shared cross-platform `packaging` Unit that depends on all three platform UI Units.",
+        "D. Separate web packaging, but keep iOS and Android packaging inside their platform UI Units.",
+        "E. Defer packaging boundaries until the frameworks and distribution destinations are selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q4",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 4,
+      "title": "How should `ReleaseConformance` be packaged so test-first numerical work and final cross-platform evidence both have clear owners?",
+      "options": [
+        "A. Split the logical component into `conformance-contract` (`spec`) and `release-evidence` (`library`) Units. Runtime Units consume the versioned corpus and expected outcomes; `release-evidence` consumes the implemented Units and aggregates numerical, accessibility, offline, privacy, security, and performance results.",
+        "B. Keep one `release-conformance` (`library`) Unit containing the corpus, runners, and evidence aggregation; it depends on every implemented runtime and platform Unit.",
+        "C. Put the numerical corpus and engine tests in `calculator-core`, then use one separate `release-evidence` Unit for cross-platform aggregation.",
+        "D. Distribute all conformance tests and evidence into the Units they test, with no dedicated conformance Unit.",
+        "E. Defer conformance packaging until test tools and frameworks are selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q5",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 5,
+      "title": "What integration boundary should Contract Design formalize between these local Units?",
+      "options": [
+        "A. Use typed in-process ports and interfaces between application, domain, and data Units; use in-process content-free events for passive effects; use versioned schemas only for persisted envelopes, import/export, conformance cases, and evidence records. Define no network API or local RPC boundary.",
+        "B. Use language-neutral serialized command, event, and data schemas at every Unit boundary, even when Units run in one process, so each platform can bind them independently.",
+        "C. Run `CalculatorCore` behind a local worker or process boundary and use request/response messages; keep `UserData` and presentation in the platform process.",
+        "D. Use one shared mutable application-state boundary between local Units, with conformance tests policing behavior.",
+        "E. Record only logical integration points now and defer every mechanism to Contract Design.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q6",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 6,
+      "title": "What repository boundary should contain the Units?",
+      "options": [
+        "A. Use one repository with a distinct package or application directory for every Unit, explicit dependency declarations, and Unit-scoped tests and build targets.",
+        "B. Use one repository for shared contracts and libraries plus one repository for each of the web, iOS, and Android applications.",
+        "C. Use one repository per Unit.",
+        "D. Use one undivided application source tree and treat Units only as planning labels.",
+        "E. Defer repository topology until the technology stack is selected.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "units-generation#Q7",
+      "stage": "units-generation",
+      "channel": "file",
+      "number": 7,
+      "title": "How should stories that span runtime behavior and release evidence be assigned to Units?",
+      "options": [
+        "A. Assign every story one primary delivery Unit and list all secondary participating Units separately. Capability stories belong to the Unit owning the user-visible behavior; web, iOS, and Android closure stories belong to their platform application Unit; the conformance/evidence Unit is a secondary evidence owner where applicable.",
+        "B. Assign every cross-cutting closure story only to the conformance/evidence Unit, while runtime Units receive only capability-specific stories.",
+        "C. Assign each cross-cutting story equally to every participating Unit, with no single primary target.",
+        "D. Create a separate cross-cutting quality Unit that owns all offline, accessibility, privacy, browser, and parity stories.",
+        "E. Defer primary story ownership to Delivery Planning.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "user-stories#Q1",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 1,
+      "title": "How should the equal target audiences be represented as working personas?",
+      "options": [
+        "A. Use four personas: a learner or student, an educator, a technical professional, and a general consumer.",
+        "B. Use three personas: one learning-context user combining students and educators, one technical professional, and one general consumer.",
+        "C. Use three behavior-based personas: an occasional calculator user, a frequent technical user, and a classroom facilitator.",
+        "D. Use one universal calculator user with audience context variants inside individual stories.",
+        "E. Keep the persona count undecided and create provisional persona placeholders.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "user-stories#Q2",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 2,
+      "title": "How should disability and assistive-technology needs appear in the persona model?",
+      "options": [
+        "A. Treat access needs as cross-cutting attributes that may apply to every persona; do not create a separate “disabled user” persona.",
+        "B. Add one dedicated assistive-technology persona while retaining accessibility acceptance criteria for every other persona and story.",
+        "C. Add separate keyboard-only and screen-reader personas in addition to the audience personas.",
+        "D. Keep accessibility entirely in acceptance criteria and omit it from persona definitions.",
+        "E. Keep the representation undecided until Refined Mockups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "user-stories#Q3",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 3,
+      "title": "What primary breakdown should organize the story map?",
+      "options": [
+        "A. Organize by end-to-end capability workflow: calculate, review and reuse History, use memory, personalize, manage local data, work offline, and inspect or export local evidence.",
+        "B. Organize first by persona, then repeat each relevant capability within that persona's section.",
+        "C. Organize by one chronological user journey from first launch through repeated use, recovery, and export.",
+        "D. Organize first by platform: web, iOS, and Android, with capabilities repeated within each platform.",
+        "E. Organize by requirements domain or epic, closely mirroring FR1 through FR11 and the NFR groups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "user-stories#Q4",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 4,
+      "title": "How small should the generated stories be before Delivery Planning performs final sequencing?",
+      "options": [
+        "A. Use small vertical stories intended for roughly one to three implementation days, with capability groups acting as epics.",
+        "B. Use medium vertical stories intended for roughly three to five implementation days, grouping closely related functions and states.",
+        "C. Keep large capability stories now and defer all splitting to Delivery Planning.",
+        "D. Use risk-based mixed sizing: split numerical contracts, failure behavior, and local-data safety finely while keeping lower-risk interface workflows medium-sized.",
+        "E. Do not use an implementation-duration target; split only when a story fails INVEST.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "user-stories#Q5",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 5,
+      "title": "How should web-first delivery and committed mobile parity be represented in stories?",
+      "options": [
+        "A. Create web-first user-value stories, then separate iOS and Android parity stories that reference the same shared behavioral and conformance criteria.",
+        "B. Create platform-neutral stories whose acceptance criteria require web, iOS, and Android together before each story is complete.",
+        "C. Create a separate complete copy of every capability story for web, iOS, and Android.",
+        "D. Create web stories only and leave mobile parity represented solely by requirements until Delivery Planning.",
+        "E. Keep the platform story structure undecided until Refined Mockups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "user-stories#Q6",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 6,
+      "title": "What should happen when a user explicitly commits an invalid calculation with Equals?",
+      "options": [
+        "A. Do not create a History entry; preserve the editable expression and show the typed error inline.",
+        "B. Add a History entry containing the expression, typed error category, numeric mode, angle mode, precision, and creation time; allow the expression to be reused.",
+        "C. Let users choose whether failed committed evaluations are retained, with retention off by default.",
+        "D. Keep failed attempts in a separate recent-errors list rather than searchable calculation History.",
+        "E. Keep this undecided and carry OQ5 into Refined Mockups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "user-stories#Q7",
+      "stage": "user-stories",
+      "channel": "file",
+      "number": 7,
+      "title": "Which minimal local-only counters should users be able to inspect, reset, and explicitly export for voluntary research?",
+      "options": [
+        "A. Use a focused set: launches; successful committed evaluations; failed committed evaluations by coarse typed-error category; History searches and reuses; import and export outcomes; and offline launches. Retain aggregate counts locally until the user resets them.",
+        "B. Use the smallest task set: successful and failed committed evaluations, History reuses, and explicit exports. Retain aggregate counts locally until reset.",
+        "C. Use broad feature-level aggregates that also count memory actions, settings changes, theme changes, and control customization, without recording values or content.",
+        "D. Keep all counters disabled until the user explicitly opts into a voluntary study; once enabled, use the focused set from A and allow inspection, reset, disable, and export.",
+        "E. Defer the exact counter set and lifecycle entirely to Contract Design.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#D1",
+      "stage": "feasibility",
+      "channel": "audit",
+      "title": "What role, if any, should AWS have in the first release?",
+      "options": [
+        "Use no AWS backend initially",
+        "Use AWS only for delivery",
+        "Use minimal AWS coordination backend",
+        "Use AWS for first-party sync",
+        "Keep AWS role undecided",
+        "Describe another AWS role"
+      ],
+      "answer": "Use no AWS backend initially",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#D2",
+      "stage": "delivery-planning",
+      "channel": "audit",
+      "title": "How do you want to staff Construction?",
+      "options": [
+        "Build every Unit in this session one at a time",
+        "Use separate team-owned Unit sessions for dependency-ready parallel work"
+      ],
+      "answer": "Build every Unit in this session one at a time",
+      "value": "default"
+    },
+    {
+      "id": "delivery-planning#D3",
+      "stage": "delivery-planning",
+      "channel": "audit",
+      "title": "With solo one-Unit-at-a-time Construction, which mobile Bolt should follow the web Bolt?",
+      "options": [
+        "Build iOS before Android",
+        "Build Android before iOS",
+        "Decide after the web Bolt"
+      ],
+      "answer": "Build Android before iOS",
+      "value": "divergent"
+    }
+  ],
+  "ceremony": {
+    "answerMode": 16,
+    "summaryConfirmation": 17,
+    "learnings": 30,
+    "gate": 15,
+    "other": 0
+  },
+  "totals": {
+    "content": 134,
+    "ceremony": 78,
+    "all": 212,
+    "byValue": {
+      "informative": 2,
+      "divergent": 42,
+      "default": 90,
+      "unanswered": 3
+    }
+  }
+}

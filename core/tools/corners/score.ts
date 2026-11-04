@@ -34,7 +34,7 @@ export function ambiguityOf(componentNorm: string, cond: Condition, cfg: Corners
   const resolved = termsIn(componentNorm, cond.resolvedBy);
   const hedges = termsIn(componentNorm, HEDGE_TERMS);
   const a = cfg.factors.ambiguity;
-  if (resolved.length > 0) return { value: a.addressed, resolved, hedges };
+  if (resolved.length > 0) return { value: cfg.mentionIsNotResolution ? a.hedged : a.addressed, resolved, hedges };
   if (hedges.length > 0) return { value: a.hedged, resolved, hedges };
   return { value: a.silent, resolved, hedges };
 }
@@ -50,9 +50,15 @@ export function blastRadiusOf(severity: number, exposureHits: number, cfg: Corne
   return round((severity / 3) * (0.5 + 0.5 * exposure));
 }
 
-export function regulatoryOf(cond: Condition, intentRegulated: boolean): number {
+export function regulatoryOf(cond: Condition, intentRegulated: boolean, cfg?: CornersConfig): number {
   if (!cond.regulatory) return 0;
-  return intentRegulated ? 1 : 0.5;
+  if (intentRegulated) return 1;
+  return cfg?.regulatoryNeedsRegulatedIntent ? 0 : 0.5;
+}
+
+/** v2 only: is this cell on a surface the team does not own? 1 or 0. */
+export function externalOf(surfaces: string[], cfg: CornersConfig): number {
+  return surfaces.some((s) => cfg.externalSurfaces?.includes(s)) ? 1 : 0;
 }
 
 export function priorFindingsOf(cond: Condition, surfaces: string[], library: CornerLibraryEntry[], cfg: CornersConfig): { value: number; hits: string[] } {
@@ -60,8 +66,15 @@ export function priorFindingsOf(cond: Condition, surfaces: string[], library: Co
   return { value: Math.min(1, hits.length / cfg.factors.priorFindingsSaturation), hits };
 }
 
-export function combine(f: Factors, cfg: CornersConfig): number {
+export function combine(f: Factors, cfg: CornersConfig, external = 0): number {
   const w = cfg.weights;
+  if (cfg.formula === "risk") {
+    // likelihood: how likely the obvious build is WRONG here; impact: what it costs
+    const lw = w.ambiguity + w.novelty + w.priorFindings + (w.external ?? 0);
+    const likelihood = (w.ambiguity * f.ambiguity + w.novelty * f.novelty + w.priorFindings * f.priorFindings + (w.external ?? 0) * external) / lw;
+    const impact = Math.min(1, f.blastRadius + w.regulatory * f.regulatory);
+    return round(likelihood * impact);
+  }
   return round(
     w.ambiguity * f.ambiguity + w.novelty * f.novelty + w.blastRadius * f.blastRadius + w.regulatory * f.regulatory + w.priorFindings * f.priorFindings,
   );

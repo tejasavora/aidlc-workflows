@@ -1,0 +1,589 @@
+{
+  "version": "corners-plan/1",
+  "lane": "feature",
+  "input": "calc-test",
+  "thresholds": {
+    "high": 0.6667,
+    "propose": 0.5917,
+    "highCount": 19,
+    "proposeCount": 57
+  },
+  "routes": {
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-UPGRADE": "ASK",
+    "a-cross-platform-scientific-calculator-app-web-i::C-OBS-HEALTH": "ASK",
+    "unit-tested-calculation-engine::C-MONEY-REPRESENTATION": "ASK",
+    "decimal-safe-precision::C-UI-CONSISTENCY": "ASK",
+    "unit-tested-calculation-engine::C-UI-CONSISTENCY": "ASK",
+    "intent::C-INTENT-DATA": "ASK",
+    "a-settings-screen::C-CFG-SECRET": "ASK",
+    "a-settings-screen::C-SENS-EXPOSURE": "ASK",
+    "a-settings-screen::C-SENS-ROTATION": "ASK",
+    "persistent-searchable-history::C-SRCH-SCOPE": "ASK",
+    "a-settings-screen::C-CFG-INVALID": "ASK",
+    "a-settings-screen::C-CFG-MISSING": "ASK",
+    "a-settings-screen::C-UI-CONSISTENCY": "ASK",
+    "a-settings-screen::C-UI-ERROR": "ASK",
+    "full-expression-input-with-operator-precedence-a::C-FORM-VALIDATION": "ASK",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DB-MIGRATION": "ASK",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-ROLLBACK": "ASK",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-SUPPLY-CHAIN": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-FIRST-RUN": "PROPOSE",
+    "intent::C-INTENT-RISKS": "PROPOSE",
+    "intent::C-INTENT-SCOPE": "PROPOSE",
+    "intent::C-INTENT-CONSISTENCY": "PROPOSE",
+    "a-settings-screen::C-UI-DESTRUCTIVE": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-UI-DESTRUCTIVE": "PROPOSE",
+    "decimal-safe-precision::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "unit-tested-calculation-engine::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-ALT": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-CONTRAST": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-ERRORS": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-KEYBOARD": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-MOTION": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-REFLOW": "PROPOSE",
+    "wcag-2-1-aa-accessible::C-A11Y-SR": "PROPOSE",
+    "a-settings-screen::C-A11Y-ALT": "PROPOSE",
+    "a-settings-screen::C-A11Y-CONTRAST": "PROPOSE",
+    "a-settings-screen::C-A11Y-KEYBOARD": "PROPOSE",
+    "a-settings-screen::C-A11Y-MOTION": "PROPOSE",
+    "a-settings-screen::C-A11Y-REFLOW": "PROPOSE",
+    "a-settings-screen::C-A11Y-SR": "PROPOSE",
+    "a-settings-screen::C-SENS-CLIENT-RESIDUE": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-A11Y-ERRORS": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-A11Y-KEYBOARD": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-FORM-PASTE": "PROPOSE",
+    "decimal-safe-precision::C-NUM-BOUNDARY": "PROPOSE",
+    "decimal-safe-precision::C-NUM-UNKNOWN-VS-ZERO": "PROPOSE",
+    "unit-tested-calculation-engine::C-NUM-BOUNDARY": "PROPOSE",
+    "unit-tested-calculation-engine::C-NUM-UNKNOWN-VS-ZERO": "PROPOSE",
+    "a-settings-screen::C-CFG-PRECEDENCE": "PROPOSE",
+    "a-settings-screen::C-DEP-FIRST-RUN": "PROPOSE",
+    "a-settings-screen::C-UI-STALE": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-AI-MODEL-CHANGE": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-CFG-PARITY": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-MIXED-VERSIONS": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-PARITY": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RESOURCES": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RUNTIME": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-PLATFORM": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-ROLLOUT": "ASSUME",
+    "intent::C-INTENT-BUDGET": "ASSUME",
+    "intent::C-INTENT-INTEGRATIONS": "ASSUME",
+    "intent::C-INTENT-OPERATE": "ASSUME",
+    "intent::C-INTENT-PLATFORM": "ASSUME",
+    "intent::C-INTENT-PROBLEM": "ASSUME",
+    "intent::C-INTENT-QUALITY": "ASSUME",
+    "intent::C-INTENT-ROLLOUT": "ASSUME",
+    "intent::C-INTENT-SUCCESS": "ASSUME",
+    "intent::C-INTENT-USERS": "ASSUME",
+    "a-settings-screen::C-TXT-INJECTION": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-DOUBLE-SUBMIT": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-SERVER-TRUST": "ASSUME",
+    "a-settings-screen::C-TXT-TRUNCATE": "ASSUME",
+    "decimal-safe-precision::C-COLL-GROUP-SUM": "ASSUME",
+    "decimal-safe-precision::C-L10N-FORMAT": "ASSUME",
+    "decimal-safe-precision::C-NUM-NONNUMERIC": "ASSUME",
+    "decimal-safe-precision::C-NUM-UNITS": "ASSUME",
+    "decimal-safe-precision::C-NUM-ZERO": "ASSUME",
+    "unit-tested-calculation-engine::C-COLL-GROUP-SUM": "ASSUME",
+    "unit-tested-calculation-engine::C-L10N-FORMAT": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-NONNUMERIC": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-PRECISION": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-UNITS": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-ZERO": "ASSUME",
+    "a-settings-screen::C-CFG-OLD-VERSION": "ASSUME",
+    "a-settings-screen::C-CFG-PARITY": "ASSUME",
+    "a-settings-screen::C-CONC-MULTI-SESSION": "ASSUME",
+    "a-settings-screen::C-CONC-STALE-RESPONSE": "ASSUME",
+    "a-settings-screen::C-L10N-RTL": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-REAL-VALUES": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-UNSAVED": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-TXT-NAMES": "ASSUME",
+    "persistent-searchable-history::C-L10N-CASE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-BROAD": "ASSUME",
+    "persistent-searchable-history::C-SRCH-SPECIAL": "ASSUME",
+    "persistent-searchable-history::C-SRCH-STALE-INDEX": "ASSUME",
+    "intent::C-INTENT-ALTERNATIVES": "ASSUME",
+    "intent::C-INTENT-DECISION": "ASSUME",
+    "intent::C-INTENT-TEAM": "ASSUME",
+    "intent::C-INTENT-TIMELINE": "ASSUME",
+    "decimal-safe-precision::C-NUM-DISPLAY": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-DISPLAY": "ASSUME",
+    "wcag-2-1-aa-accessible::C-UI-THEME": "ASSUME",
+    "intent::C-INTENT-COMPLIANCE": "ASSUME",
+    "a-settings-screen::C-CFG-LIVE-CHANGE": "ASSUME",
+    "a-settings-screen::C-CFG-SCOPE": "ASSUME",
+    "a-settings-screen::C-COLL-EMPTY": "ASSUME",
+    "a-settings-screen::C-L10N-EXPANSION": "ASSUME",
+    "a-settings-screen::C-SRCH-FILTER-STATE": "ASSUME",
+    "a-settings-screen::C-TIME-RELATIVE": "ASSUME",
+    "a-settings-screen::C-TXT-LONG": "ASSUME",
+    "a-settings-screen::C-UI-EMPTY": "ASSUME",
+    "a-settings-screen::C-UI-FEEDBACK": "ASSUME",
+    "a-settings-screen::C-UI-LOADING": "ASSUME",
+    "a-settings-screen::C-UI-NAV-STATE": "ASSUME",
+    "a-settings-screen::C-UI-OVERFLOW": "ASSUME",
+    "a-settings-screen::C-UI-THEME": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-DEFAULTS": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-TXT-EMPTY": "ASSUME",
+    "persistent-searchable-history::C-COLL-ORDER": "ASSUME",
+    "persistent-searchable-history::C-SRCH-FILTER-STATE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-NONE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-SORT": "ASSUME",
+    "decimal-safe-precision::C-MONEY-REPRESENTATION": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-OS-DIFF": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-FS-PLATFORM": "ASSUME",
+    "decimal-safe-precision::C-NUM-PRECISION": "ASSUME"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "condition": "C-DEP-UPGRADE",
+      "conditionName": "Upgrade over existing install and data",
+      "text": "What happens to existing data and settings when A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is upgraded, and if the upgrade fails?",
+      "score": 0.75,
+      "cells": [
+        "a-cross-platform-scientific-calculator-app-web-i::C-DEP-UPGRADE"
+      ],
+      "components": [
+        "a-cross-platform-scientific-calculator-app-web-i"
+      ]
+    },
+    {
+      "id": "Q2",
+      "condition": "C-OBS-HEALTH",
+      "conditionName": "Health checks that lie",
+      "text": "What does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's health check verify, and could it report healthy while users see failures?",
+      "score": 0.7417,
+      "cells": [
+        "a-cross-platform-scientific-calculator-app-web-i::C-OBS-HEALTH"
+      ],
+      "components": [
+        "a-cross-platform-scientific-calculator-app-web-i"
+      ]
+    },
+    {
+      "id": "Q3",
+      "condition": "C-MONEY-REPRESENTATION",
+      "conditionName": "Money in floating point",
+      "text": "How does unit-tested calculation engine store and round money amounts?",
+      "score": 0.7125,
+      "cells": [
+        "unit-tested-calculation-engine::C-MONEY-REPRESENTATION"
+      ],
+      "components": [
+        "unit-tested-calculation-engine"
+      ]
+    },
+    {
+      "id": "Q4",
+      "condition": "C-UI-CONSISTENCY",
+      "conditionName": "Same fact shown differently in two places",
+      "text": "Does decimal-safe precision, unit-tested calculation engine, a settings screen show any number or status in more than one place, and can they ever disagree?",
+      "score": 0.7,
+      "cells": [
+        "decimal-safe-precision::C-UI-CONSISTENCY",
+        "unit-tested-calculation-engine::C-UI-CONSISTENCY",
+        "a-settings-screen::C-UI-CONSISTENCY"
+      ],
+      "components": [
+        "decimal-safe-precision",
+        "unit-tested-calculation-engine",
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q5",
+      "condition": "C-INTENT-DATA",
+      "conditionName": "Data ownership, retention and sync",
+      "text": "Whose data does the intent handle, where is it stored, how long is it kept, and can users take it with them?",
+      "score": 0.6917,
+      "cells": [
+        "intent::C-INTENT-DATA"
+      ],
+      "components": [
+        "intent"
+      ]
+    },
+    {
+      "id": "Q6",
+      "condition": "C-CFG-SECRET",
+      "conditionName": "Secrets in configuration",
+      "text": "Where do a settings screen's secrets live, and could they end up in source control, logs or screenshots?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-CFG-SECRET"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q7",
+      "condition": "C-SENS-EXPOSURE",
+      "conditionName": "Sensitive data shown, exported or put in URLs",
+      "text": "Where could a settings screen accidentally show or leak sensitive values (screens, exports, URLs, referrers)?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-SENS-EXPOSURE"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q8",
+      "condition": "C-SENS-ROTATION",
+      "conditionName": "Leaked secret must be rotated",
+      "text": "If one of a settings screen's keys or tokens leaked today, how fast could it be replaced?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-SENS-ROTATION"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q9",
+      "condition": "C-SRCH-SCOPE",
+      "conditionName": "Results include items the caller may not see",
+      "text": "Could persistent searchable history's search, autocomplete or result counts reveal items the user has no access to?",
+      "score": 0.6813,
+      "cells": [
+        "persistent-searchable-history::C-SRCH-SCOPE"
+      ],
+      "components": [
+        "persistent-searchable-history"
+      ]
+    },
+    {
+      "id": "Q10",
+      "condition": "C-CFG-INVALID",
+      "conditionName": "Configuration value invalid",
+      "text": "What does a settings screen do with a setting that has a wrong type, out-of-range value or typo in its name?",
+      "score": 0.6792,
+      "cells": [
+        "a-settings-screen::C-CFG-INVALID"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q11",
+      "condition": "C-CFG-MISSING",
+      "conditionName": "Configuration absent",
+      "text": "What does a settings screen do when a setting is not provided?",
+      "score": 0.6792,
+      "cells": [
+        "a-settings-screen::C-CFG-MISSING"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q12",
+      "condition": "C-FORM-VALIDATION",
+      "conditionName": "Invalid input feedback",
+      "text": "What does full expression input with operator precedence and parentheses do when a user submits invalid input?",
+      "score": 0.6792,
+      "cells": [
+        "full-expression-input-with-operator-precedence-a::C-FORM-VALIDATION"
+      ],
+      "components": [
+        "full-expression-input-with-operator-precedence-a"
+      ]
+    },
+    {
+      "id": "Q13",
+      "condition": "C-UI-ERROR",
+      "conditionName": "Error view",
+      "text": "What does a settings screen show when its data fails to load or an action fails?",
+      "score": 0.6792,
+      "cells": [
+        "a-settings-screen::C-UI-ERROR"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q14",
+      "condition": "C-DB-MIGRATION",
+      "conditionName": "Schema migration with existing data and mixed versions",
+      "text": "How does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic change its stored data shape when real data already exists and old code is still running?",
+      "score": 0.675,
+      "cells": [
+        "a-cross-platform-scientific-calculator-app-web-i::C-DB-MIGRATION"
+      ],
+      "components": [
+        "a-cross-platform-scientific-calculator-app-web-i"
+      ]
+    },
+    {
+      "id": "Q15",
+      "condition": "C-DEP-ROLLBACK",
+      "conditionName": "Rolling back a release",
+      "text": "If a release of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is bad, how is it rolled back and what happens to data it already wrote?",
+      "score": 0.675,
+      "cells": [
+        "a-cross-platform-scientific-calculator-app-web-i::C-DEP-ROLLBACK"
+      ],
+      "components": [
+        "a-cross-platform-scientific-calculator-app-web-i"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-SUPPLY-CHAIN",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin with lockfiles, run dependency scanning, mirror or vendor critical packages, and produce an SBOM.",
+      "score": 0.675,
+      "flagged": true
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-FIRST-RUN",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "score": 0.6667,
+      "flagged": true
+    },
+    {
+      "cell": "intent::C-INTENT-RISKS",
+      "text": "In the intent, rank assumptions by risk and plan a cheap early test for the top ones.",
+      "score": 0.6667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-SCOPE",
+      "text": "In the intent, write an explicit non-goals list and revisit it at each release.",
+      "score": 0.6667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-CONSISTENCY",
+      "text": "In the intent, cross-check scope against budget, timeline and platforms, and note deliberate departures from conventions.",
+      "score": 0.6583,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-UI-DESTRUCTIVE",
+      "text": "In a settings screen, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "score": 0.6563,
+      "flagged": false
+    },
+    {
+      "cell": "full-expression-input-with-operator-precedence-a::C-UI-DESTRUCTIVE",
+      "text": "In full expression input with operator precedence and parentheses, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "score": 0.6563,
+      "flagged": false
+    },
+    {
+      "cell": "decimal-safe-precision::C-MONEY-UNKNOWN-RATE",
+      "text": "In decimal-safe precision, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "unit-tested-calculation-engine::C-MONEY-UNKNOWN-RATE",
+      "text": "In unit-tested calculation engine, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-ALT",
+      "text": "In WCAG 2.1 AA accessible, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-CONTRAST",
+      "text": "In WCAG 2.1 AA accessible, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-ERRORS",
+      "text": "In WCAG 2.1 AA accessible, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-KEYBOARD",
+      "text": "In WCAG 2.1 AA accessible, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-MOTION",
+      "text": "In WCAG 2.1 AA accessible, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-REFLOW",
+      "text": "In WCAG 2.1 AA accessible, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "wcag-2-1-aa-accessible::C-A11Y-SR",
+      "text": "In WCAG 2.1 AA accessible, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-ALT",
+      "text": "In a settings screen, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-CONTRAST",
+      "text": "In a settings screen, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-KEYBOARD",
+      "text": "In a settings screen, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-MOTION",
+      "text": "In a settings screen, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-REFLOW",
+      "text": "In a settings screen, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-SR",
+      "text": "In a settings screen, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-SENS-CLIENT-RESIDUE",
+      "text": "In a settings screen, avoid persisting sensitive data client-side, encrypt what must persist, and clear storage and temp files on sign-out.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "full-expression-input-with-operator-precedence-a::C-A11Y-ERRORS",
+      "text": "In full expression input with operator precedence and parentheses, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "full-expression-input-with-operator-precedence-a::C-A11Y-KEYBOARD",
+      "text": "In full expression input with operator precedence and parentheses, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "full-expression-input-with-operator-precedence-a::C-FORM-PASTE",
+      "text": "In full expression input with operator precedence and parentheses, trim and normalize on input for structured fields (ids, emails, numbers); keep free text as typed.",
+      "score": 0.6271,
+      "flagged": false
+    },
+    {
+      "cell": "decimal-safe-precision::C-NUM-BOUNDARY",
+      "text": "In decimal-safe precision, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "score": 0.625,
+      "flagged": false
+    },
+    {
+      "cell": "decimal-safe-precision::C-NUM-UNKNOWN-VS-ZERO",
+      "text": "In decimal-safe precision, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "score": 0.625,
+      "flagged": false
+    },
+    {
+      "cell": "unit-tested-calculation-engine::C-NUM-BOUNDARY",
+      "text": "In unit-tested calculation engine, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "score": 0.625,
+      "flagged": false
+    },
+    {
+      "cell": "unit-tested-calculation-engine::C-NUM-UNKNOWN-VS-ZERO",
+      "text": "In unit-tested calculation engine, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "score": 0.625,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-CFG-PRECEDENCE",
+      "text": "In a settings screen, document precedence, and provide a 'show effective config' view with the source of each value.",
+      "score": 0.6042,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-DEP-FIRST-RUN",
+      "text": "In a settings screen, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "score": 0.6042,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-UI-STALE",
+      "text": "In a settings screen, show 'updated N ago', mark stale data after a threshold, and indicate failed refreshes.",
+      "score": 0.6042,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-AI-MODEL-CHANGE",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin model ids, store prompts in version control, and gate changes on eval results.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-CFG-PARITY",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, keep environment differences in config only, list them, and run CI against production-like settings.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-MIXED-VERSIONS",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-PARITY",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin toolchains and lockfiles, build once and promote the same artifact, and run tests in a clean environment.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RESOURCES",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, measure resource use under load, set limits explicitly, and surface out-of-memory or timeout causes.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RUNTIME",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, publish a support matrix, check versions at startup (engines field, feature detection), and test the matrix in CI.",
+      "score": 0.5917,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-PLATFORM",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, publish a support matrix as part of the intent.",
+      "score": 0.5917,
+      "flagged": false
+    }
+  ],
+  "assumed": 68,
+  "totals": {
+    "cells": 125,
+    "ask": 17,
+    "propose": 40,
+    "assume": 68,
+    "questions": 15
+  }
+}

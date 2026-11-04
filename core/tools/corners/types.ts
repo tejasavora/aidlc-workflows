@@ -122,6 +122,8 @@ export interface Weights {
   blastRadius: number;
   regulatory: number;
   priorFindings: number;
+  /** v2 ("risk" formula) only */
+  external?: number;
 }
 
 export interface LaneConfig {
@@ -141,6 +143,18 @@ export interface CeremonyModel {
 
 export interface CornersConfig {
   version: string;
+  /** "additive" (v1, pre-registered): Σ w·f. "risk" (v2, post-hoc): likelihood × impact,
+   *  likelihood = weighted mean of ambiguity/novelty/external/prior, impact = blast radius
+   *  (+ regulatory when the intent is regulated). Absent = additive. */
+  formula?: "additive" | "risk";
+  /** v2: surfaces the team does not own (formats, integrations, runtimes, networks, models).
+   *  A corner there is a guess about someone else's behaviour, so it is more likely wrong. */
+  externalSurfaces?: string[];
+  /** v2: a resolvedBy word only shows the input NAMES the corner, not that it settled it;
+   *  when true, a mention lowers ambiguity to `hedged`, not `addressed`. */
+  mentionIsNotResolution?: boolean;
+  /** v2: regulatory counts only when the intent names a regulated domain. */
+  regulatoryNeedsRegulatedIntent?: boolean;
   weights: Weights;
   factors: {
     ambiguity: { addressed: number; hedged: number; silent: number };

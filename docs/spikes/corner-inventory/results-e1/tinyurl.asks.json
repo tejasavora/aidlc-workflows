@@ -1,0 +1,1386 @@
+{
+  "intent": "260929-enterprise-tinyurl",
+  "stages": [
+    "workspace-scaffold",
+    "workspace-detection",
+    "state-init",
+    "intent-capture",
+    "market-research",
+    "feasibility",
+    "scope-definition",
+    "team-formation",
+    "rough-mockups",
+    "approval-handoff",
+    "reverse-engineering",
+    "practices-discovery",
+    "requirements-analysis"
+  ],
+  "phases": [
+    "initialization",
+    "ideation",
+    "inception"
+  ],
+  "questions": [
+    {
+      "id": "approval-handoff#Q1",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 1,
+      "title": "What approval authority does your final Approval & Handoff decision represent?",
+      "options": [
+        "A. I am acting as the product owner or business sponsor with final initiative scope and priority authority.",
+        "B. I am a delegated initiative approver; the sponsor retains later funding, scope-change, and Construction-entry authority.",
+        "C. My response records a joint product-owner and engineering/operations decision.",
+        "D. My response records a steering-group decision already reached outside this workflow.",
+        "E. I am reviewing the package but do not hold approval authority; a named approver must act before Inception begins.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q2",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 2,
+      "title": "What additional stakeholder concurrence is required before entering Inception?",
+      "options": [
+        "A. Approval here is sufficient to enter Inception; each specialist owner must still accept the applicable SG-01 through SG-08 evidence before Construction.",
+        "B. Obtain explicit acknowledgement from representatives of every approved stakeholder group before Inception begins.",
+        "C. Obtain product-sponsor and engineering/operations co-signature before Inception; specialist approvals remain pre-Construction gates.",
+        "D. Obtain platform, security, and privacy/legal concurrence before Inception because their unresolved constraints may reshape requirements and design.",
+        "E. The concurrence path is not established; record stakeholder authorization as an Inception-entry blocker.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q3",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 3,
+      "title": "What level of commitment should Approval & Handoff authorize?",
+      "options": [
+        "A. Authorize Inception only: elaborate requirements, architecture, units, estimates, and gate evidence; do not authorize Construction or a full investment commitment yet.",
+        "B. Authorize Inception and conditional readiness to seek Construction entry after every Inception approval and SG-01 through SG-08 close.",
+        "C. Commit to the full initiative outcome and funding intent now, while retaining all Inception approvals and SG-01 through SG-08 as mandatory Construction blockers.",
+        "D. Do not enter Inception until named ownership, delivery range, and budget evidence are approved.",
+        "E. Do not continue the initiative under the current evidence.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "approval-handoff#Q4",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 4,
+      "title": "What financial authority applies to Inception work itself?",
+      "options": [
+        "A. Use the existing internal team's approved capacity within existing operating budgets; authorize no new external spend, and close SG-07 before Construction.",
+        "B. Use a sponsor-approved capped Inception budget; specify the amount or approval reference under Other.",
+        "C. Authorize internal Inception effort now and require a separate sponsor review before any material cloud, tooling, data, or specialist spend.",
+        "D. Require an approved budget envelope before any Inception work begins.",
+        "E. No financial authority is known; record it as an Inception-entry blocker.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q5",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 5,
+      "title": "Who should coordinate closure of SG-01 through SG-08 during Inception?",
+      "options": [
+        "A. The engineering or delivery lead coordinates the integrated gate plan; each named specialist owner remains accountable for their decision.",
+        "B. The product owner or business sponsor coordinates the gate plan and escalates unresolved decisions.",
+        "C. Assign a named program or project manager to coordinate dates, evidence, dependencies, and escalation across all gate owners.",
+        "D. Each gate owner coordinates independently; the sponsor intervenes only when a gate affects scope, funding, or viability.",
+        "E. No coordinator is assigned; naming one is required before Inception begins.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q6",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 6,
+      "title": "How should the three Accepted-risk Rough Mockups findings be carried into Inception?",
+      "options": [
+        "A. Keep all three as Accepted risk and create refinement tasks for Requirements Analysis and Refined Mockups without blocking Inception.",
+        "B. Keep all three as Accepted risk with no planned action unless downstream evidence makes one material.",
+        "C. Keep the transition-scope omission as Accepted risk, but create refinement tasks to remove or justify recent searches and Administration.",
+        "D. Ask the product and design owners to prioritize the three findings during Inception and record their disposition before Refined Mockups approval.",
+        "E. Resolve all three before entering Inception; use Request Changes at the final gate to reopen the affected artifacts.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q7",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 7,
+      "title": "Who should receive and acknowledge the Ideation handoff package?",
+      "options": [
+        "A. Send the package to the product sponsor, core team, and every accountable platform, security, privacy/legal, continuity/reliability, finance, and production-owner role; require each to acknowledge only their assigned actions.",
+        "B. Send the complete package to the sponsor and core team; send targeted gate extracts to specialist owners and require acknowledgement of those extracts.",
+        "C. Send the complete package to all approved stakeholder groups for visibility, with no formal acknowledgement beyond the final initiative approver.",
+        "D. Keep the versioned package in the project record as the sole handoff; use existing team channels without a separate distribution or acknowledgement step.",
+        "E. Recipients and acknowledgement expectations are not known; record them as an Inception-entry action.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "approval-handoff#Q8",
+      "stage": "approval-handoff",
+      "channel": "file",
+      "number": 8,
+      "title": "How should \"I can approve all; we do not need specialists\" relate to the previously approved accountability model?",
+      "options": [
+        "A. My approval alone is sufficient to enter Inception; the accountable domain owners still approve their assigned SG-01 through SG-08 evidence before Construction.",
+        "B. I personally hold every listed domain-approval authority; keep all evidence gates, but consolidate their accountable approval role to me.",
+        "C. My approval replaces additional stakeholder concurrence, while domain specialists remain consulted but no longer approve their gates; revise the RACI and scope-gate ownership accordingly.",
+        "D. Remove the specialist evidence gates and approvals entirely; treat this as a requested scope and governance change requiring revision before Inception.",
+        "E. Do not enter Inception until the authority model is clarified outside this workflow.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q1",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 1,
+      "title": "Which existing interfaces and enterprise systems must the evolved service integrate with or remain compatible with? (select all that apply)",
+      "options": [
+        "A. Preserve the behavior of `POST /api/urls`, `GET /api/urls/:code`, and `GET /:code`, plus the current short-link domain, for existing consumers.",
+        "B. Integrate operator and administrator access with the organization's enterprise identity and user-provisioning systems.",
+        "C. Integrate with central logging, metrics, tracing, alerting, incident-management, and security-monitoring systems.",
+        "D. Export link or usage events to an existing analytics or data platform.",
+        "E. No integration is fixed beyond preserving the current product boundary; identify integration decisions for later confirmation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q2",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 2,
+      "title": "What workload envelope should the feasibility assessment test first?",
+      "options": [
+        "A. Pilot: fewer than 1 million stored links and fewer than 100 peak redirect requests per second, primarily in one AWS Region.",
+        "B. Department scale: 1-10 million stored links and 100-1,000 peak redirect requests per second, primarily in one AWS Region.",
+        "C. Enterprise scale: 10-100 million stored links and 1,000-10,000 peak redirect requests per second, with users in multiple geographies.",
+        "D. Large global scale: more than 100 million stored links, more than 10,000 peak redirect requests per second, or active service from multiple AWS Regions.",
+        "E. No trustworthy estimate exists; include a measurement phase and compare conservative low, expected, and high scenarios.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q3",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 3,
+      "title": "Which availability, redirect-latency, and consistency target should feasibility treat as the initial objective?",
+      "options": [
+        "A. Baseline enterprise: 99.9% monthly availability; p95 redirect latency below 100 ms and p99 below 250 ms; a newly created link is immediately readable in its primary Region.",
+        "B. Higher assurance: 99.95% monthly availability; p95 below 75 ms and p99 below 200 ms; immediate reads in the primary Region and explicitly bounded delay elsewhere.",
+        "C. Critical global: 99.99% monthly availability; p95 below 50 ms and p99 below 150 ms; immediate reads across every serving Region.",
+        "D. Use the 99.9%-99.99% market range as scenarios, but defer exact latency and consistency commitments until representative load and geography are measured.",
+        "E. No objective is approved yet; identify achievable ranges, cost drivers, and the evidence needed for a later decision.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q4",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 4,
+      "title": "What link-retention and disaster-recovery posture should feasibility evaluate?",
+      "options": [
+        "A. Links remain until explicitly deleted; RPO no more than 1 hour and RTO no more than 4 hours.",
+        "B. Links may have configurable expiration; RPO no more than 5 minutes and RTO no more than 1 hour.",
+        "C. Links remain until explicitly deleted; near-zero RPO and RTO below 15 minutes.",
+        "D. Retention and recovery vary by data classification or jurisdiction; legal and business-impact analysis must set the final values.",
+        "E. Targets are not ready; compare practical recovery tiers, their cost, and the decisions needed to select one.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q5",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 5,
+      "title": "Who may create, manage, and resolve links?",
+      "options": [
+        "A. Internal users create and manage links through enterprise sign-on; anyone on the internet may follow a valid short link.",
+        "B. Approved internal systems create links using workload identity; operators use enterprise sign-on; anyone may follow a valid short link.",
+        "C. Both creation and redirect resolution are restricted to authenticated internal users or systems.",
+        "D. External customers or partners may create links through a governed multi-tenant API; redirects remain public.",
+        "E. The access model is not decided; compare these models and flag any model that conflicts with the approved internal-service context.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q6",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 6,
+      "title": "What usage data and regulatory boundaries apply? (select all that apply)",
+      "options": [
+        "A. Store only link mappings, ownership, and operational audit data; do not retain visitor IP address, device, or click-level analytics.",
+        "B. Keep aggregate usage statistics that cannot reasonably identify individual visitors.",
+        "C. Retain click-level IP address, device, location, or user-agent data for analytics, security, or abuse investigation.",
+        "D. EU or UK users, data residency, or international-transfer constraints are in scope.",
+        "E. A named organizational policy or regulated regime applies; specify it and any required retention, residency, or audit evidence in the answer.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q7",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 7,
+      "title": "Which AWS environment constraints are already fixed? (select all that apply)",
+      "options": [
+        "A. Use existing organization-managed AWS accounts or landing-zone controls; specify the intended accounts and allowed Regions in the answer.",
+        "B. Use an existing VPC, private connectivity, DNS, ingress, or egress pattern; specify the required environment in the answer.",
+        "C. Integrate with existing identity, encryption-key, logging, security, tagging, budget, or deployment controls.",
+        "D. A new dedicated account or network boundary is allowed within organization guardrails.",
+        "E. No account, Region, or network constraint is known yet; record these as dependencies requiring platform-owner confirmation.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A -- Use existing non-production and production accounts in `us-west-2`, subject to organization landing-zone controls.",
+      "value": "informative"
+    },
+    {
+      "id": "feasibility#Q8",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 8,
+      "title": "Which delivery and organizational constraints apply? (select all that apply)",
+      "options": [
+        "A. The current Node.js and TypeScript team must deliver it and has limited AWS, infrastructure-as-code, security, or reliability-engineering capacity.",
+        "B. The team already has sufficient AWS, infrastructure-as-code, security, reliability, and frontend skills, or named partner teams can supply them.",
+        "C. A fixed launch date, delivery window, or budget ceiling applies; specify the value and whether it is a hard constraint in the answer.",
+        "D. A named team can own production operations and on-call support after launch.",
+        "E. A change freeze, competing priority, procurement step, security review, legal review, or other organizational dependency may affect delivery; specify it in the answer.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q9",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 9,
+      "title": "How should the external-customer access choice relate to the approved internal-service context?",
+      "options": [
+        "A. Keep the launch internal; change Q5 to approved internal systems creating links, enterprise sign-on for operators, and public redirects.",
+        "B. Allow authenticated business partners to create links, but keep public customer self-service and commercialization out of scope.",
+        "C. Broaden the launch to an external multi-tenant product and reopen the market, privacy, abuse, support, and commercial assumptions.",
+        "D. Keep the launch internal and evaluate external multi-tenant access only as a future scenario.",
+        "E. Treat Q5 as undecided and compare the internal, partner, and external models in the feasibility assessment.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q10",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 10,
+      "title": "How should selecting every workload band in Q2 be interpreted?",
+      "options": [
+        "A. Evaluate A-D as four feasibility scenarios with no single approved launch target.",
+        "B. Treat enterprise scale (Q2 C) as the primary target and use A, B, and D as sensitivity scenarios.",
+        "C. Treat large global scale (Q2 D) as the primary launch target.",
+        "D. Treat A-D as a planned growth roadmap from pilot through large global scale.",
+        "E. Do not select a target yet; measure current and forecast demand before choosing a band.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "feasibility#Q11",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 11,
+      "title": "How should the Q6 data choices and unnamed compliance regime be resolved?",
+      "options": [
+        "A. Use aggregate product analytics plus short-lived identifiable security and abuse-investigation logs; apply GDPR and UK GDPR constraints.",
+        "B. Keep full click analytics including IP address, device, and location data; apply GDPR and UK GDPR constraints.",
+        "C. Keep aggregate analytics only and do not retain identifiable click data; apply GDPR and UK GDPR because EU/UK users remain in scope.",
+        "D. A specific additional regime or organizational policy applies; name it and state its material retention, residency, access, or audit requirements.",
+        "E. No additional named regime is confirmed; keep legal and compliance applicability as a dependency and do not claim compliance yet.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- Collect full click-level events; retain identifiable IP address, device, location, and user-agent fields for no more than 30 days for security and abuse investigation; retain aggregate non-identifiable analytics long term; apply GDPR and UK GDPR; leave any additional regime as a legal/compliance dependency.",
+      "value": "informative"
+    },
+    {
+      "id": "feasibility#Q12",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 12,
+      "title": "Which existing AWS accounts and Regions constrain the work?",
+      "options": [
+        "A. Existing non-production and production accounts with one primary Region; specify the account roles and Region in the answer.",
+        "B. Existing non-production and production accounts with two approved Regions for disaster recovery; specify them in the answer.",
+        "C. Existing landing-zone controls apply, but the accounts and Regions are not selected yet; platform-owner confirmation is a dependency.",
+        "D. One fixed account and Region must host every environment; specify them in the answer.",
+        "E. Nothing beyond organization-managed accounts is known; record account and Region selection as an unresolved dependency.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A -- Use existing non-production and production accounts in one primary AWS Region; the Region is pending Q14.",
+      "value": "default"
+    },
+    {
+      "id": "feasibility#Q13",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 13,
+      "title": "Which single data-retention posture should govern the launch?",
+      "options": [
+        "A. Keep aggregate product analytics long term; retain IP address, device, location, and user-agent data only for security and abuse investigation, for no more than 30 days.",
+        "B. Keep full click-level analytics, including IP address, device, location, and user-agent data, with purpose and retention controlled under GDPR and UK GDPR.",
+        "C. Keep aggregate product analytics only; do not retain identifiable click-level data.",
+        "D. Launch with aggregate analytics and short-lived security logs, then require a privacy impact assessment and separate approval before enabling full click analytics.",
+        "E. Do not choose a data posture yet; make the privacy impact assessment a blocking dependency before detailed design.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- Collect full click-level events, retain aggregate non-identifiable analytics long term, and retain identifiable security and abuse-investigation fields for no more than 30 days.",
+      "value": "informative"
+    },
+    {
+      "id": "feasibility#Q14",
+      "stage": "feasibility",
+      "channel": "file",
+      "number": 14,
+      "title": "Which primary AWS Region should the existing environment accounts use?",
+      "options": [
+        "A. `us-east-1` (US East, Northern Virginia).",
+        "B. `us-west-2` (US West, Oregon).",
+        "C. `eu-west-1` (Europe, Ireland).",
+        "D. `eu-central-1` (Europe, Frankfurt).",
+        "E. The platform owner must select the approved primary Region later; record that decision as a dependency.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q1",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 1,
+      "title": "What is the primary business problem this initiative must solve?",
+      "options": [
+        "A. The current service cannot reliably preserve links through restarts or failures.",
+        "B. The current service cannot support expected enterprise traffic and latency.",
+        "C. The current service lacks the controls, operational visibility, and recovery needed for production ownership.",
+        "D. All of the above form one combined business problem.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q2",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 2,
+      "title": "Who is the primary customer, and what pain are they experiencing?",
+      "options": [
+        "A. Internal application teams need dependable link creation and redirects.",
+        "B. Internal platform or operations teams need a governable, observable, recoverable service.",
+        "C. External customers or API consumers need production-grade reliability and predictable behavior.",
+        "D. Both service consumers and operators are primary customers with different pain points.",
+        "E. Not identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q3",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 3,
+      "title": "Which measurable outcomes must define success? (select all that apply)",
+      "options": [
+        "A. Availability and redirect latency.",
+        "B. Durable URL retention and disaster-recovery targets.",
+        "C. Capacity, including stored URL count, redirect throughput, or concurrency.",
+        "D. Operator outcomes, such as detection time, recovery time, or usefulness of search and reporting.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q4",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 4,
+      "title": "What is the main trigger for acting now?",
+      "options": [
+        "A. A planned production rollout or enterprise adoption milestone.",
+        "B. Reliability, scale, or operational incidents and near misses in the current service.",
+        "C. A security, compliance, governance, or audit need.",
+        "D. A strategic modernization or platform opportunity.",
+        "E. Not yet identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "D",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q5",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 5,
+      "title": "Which stakeholder groups must be represented, and what does each care about? (select all that apply)",
+      "options": [
+        "A. Service consumers or product owners — continuity, usability, and redirect performance.",
+        "B. Service operators or reliability teams — observability, recovery, and manageable operations.",
+        "C. Security, risk, or compliance stakeholders — controls, abuse prevention, and evidence.",
+        "D. Engineering, platform, or business leadership — delivery risk, cost, and strategic fit.",
+        "E. Not identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q6",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 6,
+      "title": "Who has final authority over scope and priority, and who influences that decision?",
+      "options": [
+        "A. A product owner or business sponsor decides; engineering and operations influence.",
+        "B. An engineering or architecture owner decides; product and operations influence.",
+        "C. Product and engineering decide jointly.",
+        "D. A steering group or multiple sponsors decide jointly.",
+        "E. Not identified.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "intent-capture#Q7",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 7,
+      "title": "What communication or reporting cadence is required?",
+      "options": [
+        "A. Weekly written status covering progress, risks, and decisions needed.",
+        "B. A review or demonstration every two weeks plus written risk updates as needed.",
+        "C. Milestone-based reviews only.",
+        "D. Use the team's existing delivery cadence with no additional reporting.",
+        "E. None or not applicable.",
+        "X. Other (please specify)"
+      ],
+      "answer": "E",
+      "value": "divergent"
+    },
+    {
+      "id": "intent-capture#Q8",
+      "stage": "intent-capture",
+      "channel": "file",
+      "number": 8,
+      "title": "Does the workflow-selected `feature` scope match the intended product boundary?",
+      "options": [
+        "A. Yes — keep the existing TinyURL product boundary and evolve it with the requested enterprise capabilities.",
+        "B. No — treat this as a broader product rebuild that may redefine the core product and user experience.",
+        "C. No — narrow it to backend and operational hardening; exclude the operator web interface.",
+        "D. No — broaden it into an enterprise program spanning multiple related products or teams.",
+        "E. Not yet defined.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q1",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 1,
+      "title": "Which market context should this research optimize for?",
+      "options": [
+        "A. Internal shared service only — evaluate alternatives by reliability, governance, operating cost, and adoption; do not assume external revenue.",
+        "B. External enterprise product — evaluate buyer segments, commercial competitors, pricing, and revenue opportunity.",
+        "C. Internal platform first with a credible future external offering — assess both contexts but distinguish near-term from future evidence.",
+        "D. External benchmark for an internal modernization — compare market products without assuming commercialization.",
+        "E. Not yet decided — analyze both internal and external interpretations as explicit scenarios.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q2",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 2,
+      "title": "Which competing solution categories must be included? (select all that apply)",
+      "options": [
+        "A. Commercial managed URL-shortening and link-management platforms.",
+        "B. Open-source or self-hosted URL-shortening products.",
+        "C. Cloud-native reference architectures and managed building blocks that support a custom service.",
+        "D. Enterprise API-management, edge-delivery, or traffic-management products that could satisfy part of the need.",
+        "E. Existing internal services or platforms, plus retaining and incrementally modernizing the current service.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q3",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 3,
+      "title": "How should the requested enterprise capabilities be treated in market positioning?",
+      "options": [
+        "A. Reliability, security, governance, recovery, and observability are table stakes; differentiation should come from integration, operator experience, or total cost.",
+        "B. Reliability and redirect performance are table stakes; governance, recovery, analytics, and operator capabilities may differentiate.",
+        "C. Benchmark every requested capability as a potential differentiator and let evidence determine which matter most.",
+        "D. No differentiation goal — identify the lowest-risk way to achieve the approved outcomes.",
+        "E. Do not pre-classify them — derive table stakes and differentiators only from current market and customer evidence.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- A-C",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q4",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 4,
+      "title": "Which criteria should carry the most weight when comparing strengths and weaknesses? (select up to three)",
+      "options": [
+        "A. Reliability, durable retention, disaster recovery, and independently verifiable service commitments.",
+        "B. Redirect latency, throughput, scale, and consistency behavior.",
+        "C. Security, access control, abuse prevention, privacy, governance, and compliance evidence.",
+        "D. Operator experience, analytics, search/reporting usefulness, integrations, and ecosystem fit.",
+        "E. Three-year total cost, migration effort, time to value, customization limits, maintenance burden, and lock-in.",
+        "X. Other (please specify)"
+      ],
+      "answer": "X -- A-E all",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q5",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 5,
+      "title": "What pricing and cost evidence should the research include? (select all that apply)",
+      "options": [
+        "A. Public list pricing, packaging, usage dimensions, and feature tiers.",
+        "B. A three-year total-cost model covering licenses, engineering, integration, operations, support, and relevant usage costs.",
+        "C. Enterprise or quote-only offerings represented by clearly labeled assumptions or ranges when verified prices are unavailable.",
+        "D. Capability comparison only — pricing and cost are not decision-relevant at this stage.",
+        "E. Not yet decided — collect available pricing evidence and identify missing inputs without forcing a cost conclusion.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q6",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 6,
+      "title": "What decision posture should govern build vs. buy vs. partner?",
+      "options": [
+        "A. Compare build, buy, and partner neutrally and recommend the strongest evidence-backed option.",
+        "B. Prefer building on the current service unless a purchased or partnered option materially outperforms it on the prioritized criteria.",
+        "C. Prefer buying mature commodity capability unless control, differentiation, or unmet requirements justify building.",
+        "D. Prefer a hybrid — build the differentiating service layer and buy or partner for commodity capabilities.",
+        "E. Produce evidence and trade-offs only; defer the recommendation to a later decision.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "market-research#Q7",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 7,
+      "title": "Which geographic, industry, or regulatory lenses are relevant? (select all that apply)",
+      "options": [
+        "A. Global enterprise baseline, including privacy, security, abuse prevention, and data-governance expectations.",
+        "B. North American customers and operating environments.",
+        "C. European Union and United Kingdom customers and operating environments.",
+        "D. Regulated industries; specify the industries or regimes under Other if known.",
+        "E. No special geographic or industry lens beyond generally applicable enterprise expectations.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D",
+      "value": "divergent"
+    },
+    {
+      "id": "market-research#Q8",
+      "stage": "market-research",
+      "channel": "file",
+      "number": 8,
+      "title": "How should the addressable audience or opportunity be sized?",
+      "options": [
+        "A. Internal sizing — current and projected consuming teams, stored links, traffic, operating effort, and avoided cost or risk.",
+        "B. External sizing — TAM, SAM, and SOM by target segment, geography, expected deal size, and realistic capture assumptions.",
+        "C. Both internal and external sizing, kept as separate scenarios.",
+        "D. No monetary market size — define the strategic audience, adoption potential, and decision-relevant usage scale only.",
+        "E. Inputs are insufficient — document a sizing model, confidence level, and the data needed to complete it later.",
+        "X. Other (please specify)"
+      ],
+      "answer": "C",
+      "value": "divergent"
+    },
+    {
+      "id": "rough-mockups#Q1",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 1,
+      "title": "Which landing and navigation concept should anchor the operator experience?",
+      "options": [
+        "A. Role-aware operations dashboard: show link search, active issues, service health, and recent authorized work, with persistent navigation to Links, Analytics, Health & Recovery, Investigations, and Administration.",
+        "B. Search-first workspace: open directly on global link search, with secondary navigation to analytics, health, recovery, investigations, and administration.",
+        "C. Health-first operations center: lead with service health, incidents, and recovery status, with link management and analytics as secondary workspaces.",
+        "D. Separate role workspaces: ordinary operators, service owners, and security investigators each receive a focused landing page and navigation set.",
+        "E. Explore A-D as alternative concepts in the rough wireframes before choosing one.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q2",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 2,
+      "title": "What should the primary link search and lifecycle-management flow look like?",
+      "options": [
+        "A. Search to results table, open a side detail panel, review metadata and history, then perform an authorized action without leaving the results context.",
+        "B. Search to results table, open a dedicated link-detail page, then perform lifecycle actions from a persistent action area.",
+        "C. Start from saved views and operational queues, then open link detail and act; free-text search remains globally available.",
+        "D. Use a split master-detail workspace with filters and results on the left and link details, history, and actions on the right.",
+        "E. Explore A-D and recommend the shortest safe flow after wireframing them.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q3",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 3,
+      "title": "Where should restricted abuse and security investigation appear?",
+      "options": [
+        "A. A separate top-level Investigations workspace available only to authorized security roles; ordinary link detail shows no identifiable evidence.",
+        "B. A role-gated Investigation tab on link detail; identifiable fields remain masked until an authorized investigator explicitly reveals them for a stated purpose.",
+        "C. A privacy-safe investigation summary on link detail plus a separate restricted workspace for identifiable evidence and cross-link analysis.",
+        "D. A temporary elevated-investigation session entered from link detail, with a visible time limit, purpose capture, and automatic return to the ordinary operator view.",
+        "E. Keep placement open and compare A-D against task speed, exposure risk, and audit clarity.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q4",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 4,
+      "title": "How should service health and complete-Region-loss recovery status be presented?",
+      "options": [
+        "A. Dashboard summary cards plus a dedicated Health & Recovery workspace with current status, service indicators, active incidents, recovery state, and history.",
+        "B. A dedicated operations workspace as the primary landing page, with dense service indicators, incident timelines, recovery milestones, and drill-down detail.",
+        "C. A concise in-product status summary with clear links into approved enterprise observability and incident systems for detailed diagnosis.",
+        "D. Role-aware presentation: all operators see plain-language current health, while service owners see detailed indicators, incident evidence, and recovery controls.",
+        "E. Compare A-D in rough wireframes before selecting the final hierarchy.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q5",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 5,
+      "title": "What experience should people receive when a public redirect cannot complete normally?",
+      "options": [
+        "A. Accessible branded outcome pages tailored to expired, disabled, blocked, missing, and temporarily unavailable links, each with safe next steps and a support or abuse-reporting path where appropriate.",
+        "B. One minimal neutral failure page for every unavailable link, with a plain-language reason category and a reference users can provide to support.",
+        "C. A stronger organization-branded safety page only for blocked or suspicious links, with minimal neutral pages for all other failures.",
+        "D. Tailored link-state pages for expired, disabled, blocked, and missing links, but route broad service outages to the organization's central status experience.",
+        "E. Keep the failure experience open and show A-D as concept variants.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q6",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 6,
+      "title": "Which design-system and visual-language constraint should guide the rough concepts?",
+      "options": [
+        "A. Use the organization's existing enterprise design system; name it under Other if known, otherwise keep component names generic until it is supplied.",
+        "B. Use AWS Cloudscape patterns as the conceptual baseline for a dense operator console, subject to later organization approval.",
+        "C. Use a neutral accessible enterprise-console pattern with standard navigation, tables, forms, alerts, and status components; defer the implementation library.",
+        "D. Define a minimal custom visual language and component inventory during this initiative because no reusable design system applies.",
+        "E. Produce structure-only grayscale wireframes and defer every visual-system choice to Refined Mockups.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q7",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 7,
+      "title": "Which form factors must support the complete operator workflow?",
+      "options": [
+        "A. Desktop-first full capability, responsive tablet support, and mobile read-only access to health, incidents, and link status.",
+        "B. Fully responsive desktop, tablet, and mobile support for every operator and investigation function.",
+        "C. Desktop and laptop only for the complete operator experience; no mobile interface is required.",
+        "D. Full desktop capability; mobile supports health, incident acknowledgment, link lookup, and urgent authorized disablement, but not analytics or identifiable investigations.",
+        "E. Usage evidence is insufficient; design desktop concepts now and keep tablet/mobile scope as a named follow-up.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "rough-mockups#Q8",
+      "stage": "rough-mockups",
+      "channel": "file",
+      "number": 8,
+      "title": "Which accessibility and interaction-state baseline should govern every rough screen?",
+      "options": [
+        "A. Use WCAG 2.1 AA, full keyboard and screen-reader support, 200% zoom, reduced motion, non-color status cues, all five screen states, and confirmation plus recovery guidance for destructive actions.",
+        "B. Use WCAG 2.2 AA and include all safeguards in A, adding its newer focus-visibility, target-size, and accessible-authentication criteria where applicable.",
+        "C. Apply the organization's accessibility standard when supplied, with WCAG 2.1 AA and all safeguards in A as the non-negotiable floor.",
+        "D. Target WCAG 2.1 AAA for core operator workflows where practical, while treating AA and all safeguards in A as the release floor.",
+        "E. Keep the stricter target open for accessibility-owner review, while using WCAG 2.1 AA and all safeguards in A in the rough mockups now.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q1",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 1,
+      "title": "How should the approved enterprise capabilities be divided into releasable increments?",
+      "options": [
+        "A. One production release containing every approved capability: durable links, compatibility, identity, abuse controls, availability, latency, recovery, observability, click analytics, and the operator web interface.",
+        "B. A non-production validation increment first, followed by one production release containing every approved capability.",
+        "C. A production core first containing durable compatible links, identity, abuse controls, confirmed availability/latency/recovery targets, and observability; deliver the operator web interface and product analytics in a later increment within this initiative.",
+        "D. Three increments: validate the core service, complete enterprise controls and recovery, then add the operator web interface and analytics; do not treat an earlier increment as the final production-ready outcome.",
+        "E. Let closure of the open dependencies determine the increment boundaries; keep every approved capability in this initiative but do not set the release split yet.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q2",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 2,
+      "title": "Does the Recovery Point Objective of at most 5 minutes and Recovery Time Objective of at most 1 hour cover complete loss of `us-west-2` in the first production release?",
+      "options": [
+        "A. Yes — the first production release must meet both targets after complete loss of `us-west-2`; a secondary recovery location is a hard dependency.",
+        "B. No — the first release must meet both targets for component and Availability Zone failures; complete Region loss is a later increment in this initiative.",
+        "C. No — complete Region-loss recovery is a separate future initiative; the current scope covers component and Availability Zone failures only.",
+        "D. Include complete Region-loss analysis and an executable recovery plan now, but make tested Region failover a later release condition.",
+        "E. Keep the failure boundary unresolved until the business-continuity, platform, privacy, and compliance owners decide.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q3",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 3,
+      "title": "What migration and compatibility work belongs in this initiative?",
+      "options": [
+        "A. Inventory and migrate all existing mappings and consumers, preserve the domain and interface behavior, and include cutover and rollback in the production release.",
+        "B. Inventory all mappings and consumers, then migrate only active mappings and supported consumers under explicit acceptance criteria.",
+        "C. Preserve interface and domain compatibility for new deployments, but handle any historical data and legacy-client migration as a separate initiative.",
+        "D. Make discovery of mappings, consumers, and domain ownership the first scope gate; choose the migration boundary from that evidence before implementation commitment.",
+        "E. No deployed mappings or consumers exist, so no data or client migration is required; compatibility tests are still required.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q4",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 4,
+      "title": "Which operator web-interface capabilities are required in the first production release? (select all that apply)",
+      "options": [
+        "A. View and search links, owners, creation time, expiration, and current status.",
+        "B. View privacy-safe aggregate usage statistics and trends.",
+        "C. View service health, availability, latency, error, and recovery status.",
+        "D. Manage link lifecycle actions such as expiration, disablement, restoration, and deletion, subject to authorization and audit requirements.",
+        "E. Investigate abuse and security events using authorized, time-bounded evidence without exposing identifiable data to ordinary operators.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q5",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 5,
+      "title": "What should happen if privacy or legal review does not approve the proposed identifiable click fields in `us-west-2`?",
+      "options": [
+        "A. Block the production release until the proposed identifiable fields and transfer controls are approved.",
+        "B. Launch with non-identifiable aggregate analytics only; add identifiable security and abuse evidence later after separate approval.",
+        "C. Launch with service telemetry only and no click analytics; add both aggregate and identifiable click processing later after approval.",
+        "D. Remove identifiable click fields from this initiative now and keep only non-identifiable aggregate analytics.",
+        "E. Keep the fallback unresolved and mark the click-data backlog items conditional on the privacy and legal decision.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q6",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 6,
+      "title": "Which open dependencies must close before Construction begins? (select all that apply)",
+      "options": [
+        "A. Recovery failure scope and, if required, an approved secondary recovery location.",
+        "B. Privacy and legal approval for identifiable click data and EU/UK transfers.",
+        "C. Concrete organization landing-zone, network, identity, encryption, security, observability, tagging, quota, and deployment constraints.",
+        "D. A named production service owner, on-call model, and escalation path.",
+        "E. A representative workload, consumer and mapping inventory, delivery range, and budget envelope.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "scope-definition#Q7",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 7,
+      "title": "Which sequencing rule should prioritize the intent backlog?",
+      "options": [
+        "A. Risk-first — resolve the highest-exposure privacy, recovery, abuse, platform, and ownership risks before lower-risk capability work.",
+        "B. Value-first — establish durable, compatible link creation and redirect value first, then layer on controls and operator capabilities.",
+        "C. Dependency-first — complete inventories, owner decisions, and external constraints before sequencing feature work.",
+        "D. Weighted Shortest Job First — rank each backlog item by user/business value, time criticality, risk reduction, and relative effort once estimates exist.",
+        "E. Hybrid — close blocking dependencies and highest risks first, then order independently deliverable capabilities by user value and time to evidence.",
+        "X. Other (please specify)"
+      ],
+      "answer": "B",
+      "value": "divergent"
+    },
+    {
+      "id": "scope-definition#Q8",
+      "stage": "scope-definition",
+      "channel": "file",
+      "number": 8,
+      "title": "What scope rule should apply while no fixed deadline or budget ceiling exists?",
+      "options": [
+        "A. Keep the full approved scope; estimate cost and schedule later, and require an explicit scope-change decision if the resulting envelope is unacceptable.",
+        "B. Require a sponsor-approved delivery range and budget envelope before Inception begins.",
+        "C. Approve Must and Should priorities now, but defer production commitment until estimates and an envelope are approved.",
+        "D. Keep cost and schedule as decision gates before Construction; do not cut scope during Ideation without evidence.",
+        "E. Require the sponsor to provide a hard date and budget before this Scope Definition can be approved.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q1",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 1,
+      "title": "Which delivery-team structure is actually available for this initiative?",
+      "options": [
+        "A. One existing stream-aligned product team can own the service end to end, with specialist teams supporting defined gates.",
+        "B. A new dedicated cross-functional stream-aligned team will be formed for this initiative.",
+        "C. A virtual initiative team will draw members from existing product, platform, security, reliability, data, and user-experience teams while those members retain their home-team responsibilities.",
+        "D. An existing platform team will own delivery and production, collaborating with product and specialist teams.",
+        "E. No delivery team is assigned yet; create a role-based plan and keep named staffing as an open commitment gate.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q2",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 2,
+      "title": "What delivery capacity can the core team commit until the full production release is accepted?",
+      "options": [
+        "A. Dedicated capacity: 80-100% of the core team's available delivery time.",
+        "B. Majority capacity: 50-79% of the core team's available delivery time.",
+        "C. Shared capacity: 25-49% of the core team's available delivery time.",
+        "D. Limited or on-demand capacity: less than 25% of the core team's available delivery time.",
+        "E. Capacity is not yet committed; require a role-by-role allocation and utilization review before estimating delivery.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q3",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 3,
+      "title": "Which capabilities require support outside the core delivery team? (select all that apply)",
+      "options": [
+        "A. None — the core team contains every required capability and has sufficient capacity.",
+        "B. AWS platform, landing-zone, networking, domain-name-system, infrastructure-as-code, or recovery engineering.",
+        "C. Security, abuse prevention, enterprise identity, privacy, legal, or compliance review.",
+        "D. Reliability, observability, incident response, performance engineering, or production operations.",
+        "E. Operator user experience, frontend engineering, data analytics, or mapping and consumer migration.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q4",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 4,
+      "title": "How should competing initiatives and shared-specialist demand affect the commitment?",
+      "options": [
+        "A. No material competing initiative is known; reserve the required people now.",
+        "B. The core team is shared, but a protected allocation can be agreed for this initiative.",
+        "C. Specialist teams are shared and may constrain dates; obtain dated service commitments before publishing a delivery range.",
+        "D. Major competing priorities exist; require a sponsor-level portfolio decision before committing people or dates.",
+        "E. Competing demand has not been assessed; complete a capacity and dependency survey first.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q5",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 5,
+      "title": "Which team topology should govern delivery and long-term ownership?",
+      "options": [
+        "A. One 5-9 person stream-aligned team owns the full service lifecycle, with time-boxed enabling support from platform, security, privacy, reliability, and user-experience specialists.",
+        "B. A platform team owns the service as an internal product; consumer teams use it as a service, while specialists collaborate during delivery.",
+        "C. A cross-functional virtual mob delivers the initiative, then hands production ownership to a named platform or operations team.",
+        "D. Multiple stream-aligned teams divide ownership across the link service, operator experience, and analytics or security capabilities under one integration lead.",
+        "E. Do not select a topology until named capacity and production ownership are known; compare these options in the assessment.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q6",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 6,
+      "title": "What location and collaboration-overlap model applies to the people doing the work?",
+      "options": [
+        "A. Primarily co-located or in one time zone, with normal working-hours overlap.",
+        "B. Distributed across the Americas, with at least four shared working hours each day.",
+        "C. Distributed across regions, with at least three shared working hours each day for the core mob and decision owners.",
+        "D. Follow-the-sun delivery, using written handoffs and scheduled rotating mob sessions rather than daily whole-team overlap.",
+        "E. Locations are not yet known; require a roster and overlap map before finalizing the mob plan.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q7",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 7,
+      "title": "What external or internal partner engagement should be planned? (select all that apply)",
+      "options": [
+        "A. Internal teams are sufficient; no contractor, implementation partner, or AWS Professional Services engagement is planned.",
+        "B. Use internal platform or cloud-enablement teams for AWS account, network, identity, infrastructure-as-code, and recovery work.",
+        "C. Engage AWS Professional Services or an implementation partner for architecture, migration, recovery, performance, or delivery acceleration.",
+        "D. Use external specialists for security, privacy, compliance, operator user experience, testing, or analytics.",
+        "E. Decide partner involvement after the named roster, capacity, and skill-gap assessment is complete.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A, B, C, D, E",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q8",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 8,
+      "title": "Which decision-rights model should the RACI use until named individuals are supplied?",
+      "options": [
+        "A. Role-based distributed accountability: the product owner or sponsor owns scope and value; the engineering lead owns technical delivery; platform, security, privacy/legal, and business-continuity owners approve their gates; the production service owner accepts launch and operations.",
+        "B. Product and engineering leads jointly approve every phase, with specialist owners serving only as consulted reviewers.",
+        "C. A cross-functional steering group jointly approves scope, architecture, risk, funding, and launch.",
+        "D. One executive sponsor is accountable for every phase and delegates individual decisions to named leads.",
+        "E. Decision-makers are not assigned; create a provisional role-based RACI and make named acceptance of every accountable role a pre-Construction gate.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q9",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 9,
+      "title": "How should the contradictory skill-sourcing selections in Q3 be resolved?",
+      "options": [
+        "A. The core team contains every required capability; Q3 B-E only describe skills present inside that team and do not request outside support.",
+        "B. The core team owns delivery, but internal enabling or partner teams must supply every specialist area listed in Q3 B-E.",
+        "C. The core team contains application-delivery capability, while a mix of internal and external partners must supply every specialist area listed in Q3 B-E.",
+        "D. Only some Q3 B-E areas need outside support; specify the exact areas and source under Other.",
+        "E. Leave skill sourcing unresolved until the named roster and skill assessment are complete.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "team-formation#Q10",
+      "stage": "team-formation",
+      "channel": "file",
+      "number": 10,
+      "title": "How should the contradictory partner-engagement selections in Q7 be resolved?",
+      "options": [
+        "A. Use internal teams only, including the internal platform or cloud-enablement support in Q7 B; do not plan AWS Professional Services, implementation-partner, contractor, or external-specialist engagement.",
+        "B. Use internal teams plus AWS Professional Services or one implementation partner for architecture, migration, recovery, performance, or delivery acceleration.",
+        "C. Use internal teams plus external delivery and specialist support across the Q7 C-D areas.",
+        "D. Make no partner commitment yet; decide after the named roster, capacity, and skill-gap assessment.",
+        "E. Use a narrower combination; specify the exact internal and external engagements under Other.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q1",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 1,
+      "title": "What short-lived branch and review rule should the team affirm?",
+      "options": [
+        "A. Use branches lasting at most 1–2 days, require at least one peer approval and all required CI checks, then squash-merge to `main`.",
+        "B. Use the same branch and CI model, but require two approvals and a designated owner for security-, privacy-, data-, or infrastructure-sensitive changes.",
+        "C. Use the same branch and CI model, allowing documented pair or mob review to satisfy the peer-approval requirement.",
+        "D. Affirm the organization branch model now but defer the approval count until the named roster and ownership model are complete.",
+        "E. Use another review policy that still keeps branches short-lived and merges through `main`.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q2",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 2,
+      "title": "Build a thin end-to-end slice first? A walking skeleton is a minimal version that runs the whole way through, built first to prove the pieces connect before the real features go in.",
+      "options": [
+        "A. Yes — first deliver and verify create → durable persistence → redirect through infrastructure-as-code in a non-production environment, then gate the remaining work.",
+        "B. Yes — use the same end-to-end path but include basic logs, metrics, and a health check in the first slice.",
+        "C. Yes — include workload identity and authorization in addition to the durable create-and-redirect path.",
+        "D. No — request a scope or practice change before Construction; do not silently bypass the current skeleton requirement.",
+        "E. Yes — use another minimal end-to-end slice; specify its boundaries.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q3",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 3,
+      "title": "Which testing methodology and ordering should guide implementation?",
+      "options": [
+        "A. TDD — write a failing test for each applicable behavior or layer, implement the minimum code to pass, then refactor.",
+        "B. BDD — write executable behavior scenarios before implementation, then add unit and integration tests while implementing each layer.",
+        "C. ATDD — agree executable acceptance tests before implementation, then implement and add lower-level tests for each layer.",
+        "D. Test-after — implement each applicable testable layer, then write and run that layer’s tests; this is the organization default when no stricter posture is affirmed.",
+        "E. Custom — mix cadences; specify exactly which tests come before implementation and which follow it.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q4",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 4,
+      "title": "Which coverage, test-layer, and execution package should the team affirm?",
+      "options": [
+        "A. Add a Vitest coverage provider, enforce at least 80% line coverage in CI, add real durable-store integration tests, operator-UI end-to-end tests, targeted security tests, and conditional contract tests if service boundaries are introduced; keep execution serial initially.",
+        "B. Use package A and invest in per-test data isolation so independent tests can run in parallel as the suite grows.",
+        "C. Enforce the 80% line floor and CI, add durable-store integration and security tests, and add operator-UI end-to-end tests when that UI is implemented; keep execution serial until measured feedback time justifies parallelism.",
+        "D. Use only the required 80% line floor and existing test types; add no enterprise-specific test layers yet.",
+        "E. Use another package; specify coverage, test layers, and serial-versus-parallel ordering.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q5",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 5,
+      "title": "What staging and production deployment cadence should the team affirm?",
+      "options": [
+        "A. Deploy every merge that passes CI to staging; require both the technical lead and product owner to approve production.",
+        "B. Deploy every passing merge to staging; require technical lead and product owner approval, plus the accountable platform or security owner for changes in their domain.",
+        "C. Deploy every passing merge to staging; require the production owner alone to approve production after all evidence gates pass.",
+        "D. Start with option A and allow continuous production deployment only after the team separately approves quantified coverage, observability, recovery, and rollback readiness criteria.",
+        "E. Use another cadence compatible with one trunk and a separately approved production release.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q6",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 6,
+      "title": "Which code-style and static-analysis controls should the team affirm?",
+      "options": [
+        "A. Add ESLint with TypeScript and security rules; block merge on lint, Prettier check, typecheck, and tests; keep the observed architecture patterns as guidance rather than hard rules.",
+        "B. Use option A and also affirm interface-first storage boundaries, manual dependency injection, centralized typed errors with internal-error redaction, and immutable stored mappings as team practices.",
+        "C. Keep Prettier and strict TypeScript without a dedicated linter; block merge on formatting, typecheck, and tests; keep architecture patterns as guidance.",
+        "D. Add ESLint plus import and architectural-boundary rules; block all option-A checks and enforce the observed layer boundaries automatically where tooling supports it.",
+        "E. Use another tooling and convention package; specify which checks block merge and which code patterns are binding.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "practices-discovery#Q7",
+      "stage": "practices-discovery",
+      "channel": "file",
+      "number": 7,
+      "title": "Which security and software-supply-chain checks should the team affirm?",
+      "options": [
+        "A. Adopt the full package: SAST on every change, DAST against staging, pre-commit and CI secret scanning before the first credential, `npm ci`, dependency vulnerability scanning, an SBOM and license policy, and blocking security tests; block Critical and High findings unless formally accepted.",
+        "B. Adopt SAST, secret scanning, `npm ci`, dependency scanning, and blocking security tests immediately; require DAST, SBOM, and license checks before production readiness.",
+        "C. Adopt only secret and dependency scanning now; defer SAST, DAST, SBOM, license checks, and security-test gates.",
+        "D. Use package B as the interim baseline, then replace or strengthen it when the accountable security owner supplies the organization standard.",
+        "E. Use another package; specify each adopted check, when it runs, and which findings block progress.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q1",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 1,
+      "title": "Which measurement boundary should make the approved availability, latency, and workload targets testable?",
+      "options": [
+        "A. Measure end-to-end from representative North American and EU/UK client locations, including name resolution, connection establishment, and the redirect response; also record service-side latency as diagnostic evidence.",
+        "B. Measure the binding latency objective from the public service edge to the redirect response, excluding client-network and name-resolution time; use external synthetic journeys as separate availability evidence.",
+        "C. Use two binding objectives: an end-to-end user-observed objective for an approved geography set and a stricter service-side objective; both must pass at the approved workload envelope.",
+        "D. Apply the binding latency objective only to representative clients near `us-west-2`; measure other geographies for visibility without making them part of the first-release objective.",
+        "E. Keep the approved numeric targets, but require the platform and performance owners to define the geography, load duration, and timing boundary as SG-05 closure evidence before Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q2",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 2,
+      "title": "Which lifecycle semantics should govern expiration, disablement, restoration, and deletion?",
+      "options": [
+        "A. Links do not expire by default; an owner may set or change expiration; disablement and expiration are reversible; deletion enters a 30-day restore window before irreversible purge.",
+        "B. Every link must receive an expiration at creation under an owner-approved maximum; disablement and expiration are reversible; deletion enters a 30-day restore window before irreversible purge.",
+        "C. Links do not expire by default; disablement is reversible; deletion is immediately irreversible after explicit authorization, impact display, and confirmation.",
+        "D. Lifecycle defaults and restore windows vary by link owner or data classification under centrally approved policies; every effective policy and change is visible and auditable.",
+        "E. Define the state transitions and authorization rules now, but leave default expiration and deletion-retention periods open until privacy, legal, and production owners approve them.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q3",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 3,
+      "title": "Which operator-role and Administration boundary should become a requirement?",
+      "options": [
+        "A. Use four product roles: read-only operator, lifecycle operator, service owner, and security investigator. Keep identity, group membership, and workload-client provisioning in enterprise systems; remove the Administration workspace.",
+        "B. Use the four roles in A plus an access administrator. Include an Administration workspace for authorized role mappings, workload-client registrations, and policy assignments, while enterprise systems remain authoritative.",
+        "C. Use the four roles in A; place service configuration and policy views inside the relevant Links or Health & Recovery workspaces rather than a top-level Administration workspace.",
+        "D. Use three product roles: read-only operator, lifecycle operator/service owner, and security investigator. Keep every administrative function in approved enterprise systems and remove the Administration workspace.",
+        "E. Remove the Administration placeholder now and require the identity and production owners to approve the final role and privilege matrix before Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q4",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 4,
+      "title": "How should link search work, and should the unsourced \"recent searches\" concept become a requirement?",
+      "options": [
+        "A. Require exact short-code lookup plus URL, owner, status, and created/expiration date filters with pagination and stable sorting; remove recent searches.",
+        "B. Use the search contract in A and keep recent searches only in the user's browser, with no server-side storage, synchronization, or audit significance.",
+        "C. Use the search contract in A and retain a server-side recent-search history for each operator under an approved retention and deletion policy.",
+        "D. Use the search contract in A and replace recent searches with explicitly saved, named views that operators create and delete themselves.",
+        "E. Require exact code lookup and the approved metadata filters, but defer pagination limits, sorting, and any recent/saved-search behavior until SG-05 supplies representative inventory and usage evidence.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q5",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 5,
+      "title": "Where should migration, cutover, reconciliation, and rollback appear in the operator experience?",
+      "options": [
+        "A. Keep execution entirely in approved deployment and operations tooling; the product UI shows only normal service health after cutover and explicitly excludes transition workflows.",
+        "B. Keep execution in approved tooling, but add read-only migration progress, reconciliation results, cutover state, and rollback readiness to Health & Recovery for service owners.",
+        "C. Add a dedicated, service-owner-only Transition workspace for read-only progress, inventory reconciliation, cutover evidence, and rollback readiness; execute changes in approved tooling.",
+        "D. Add a restricted Transition workspace that both displays evidence and permits authorized cutover or rollback actions with dual confirmation and a complete audit trail.",
+        "E. Keep the UI placement open until SG-05 inventories mappings, consumers, domain ownership, and transition tooling; require an explicit decision before Refined Mockups approval.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q6",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 6,
+      "title": "What freshness and access package should govern aggregate analytics and identifiable investigation evidence?",
+      "options": [
+        "A. Update non-identifiable aggregates within 5 minutes by time, link, owner, coarse geography, device class, and referrer category; mask identifiable fields by default; require stated-purpose, time-bounded investigator access; prohibit identifiable-data export.",
+        "B. Use the controls and dimensions in A, but update aggregate analytics within 1 hour.",
+        "C. Produce daily non-identifiable aggregates; keep identifiable evidence available only through purpose-bound investigation queries; prohibit identifiable-data export.",
+        "D. Update aggregates within 5 minutes and allow an authorized, purpose-bound export of identifiable evidence to the approved security-monitoring system, with expiry and audit controls.",
+        "E. Preserve the 30-day maximum and purpose limitation, but require privacy/legal and analytics owners to approve aggregate dimensions, freshness, masking, reveal, export, and long-term retention before Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q7",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 7,
+      "title": "Which rate-limiting and abuse-control behavior should the requirements specify?",
+      "options": [
+        "A. Require configurable per-workload creation quotas and adaptive public-redirect controls by source and link; return stable `429` responses with `Retry-After` where safe; support immediate audited link disablement; set numeric thresholds from load and abuse evidence before Construction.",
+        "B. Require fixed numeric creation and redirect limits; specify the values under Other; return stable `429` responses and support immediate audited link disablement.",
+        "C. Require per-workload creation quotas in the service, while approved edge or security controls enforce public-redirect limits; both layers expose stable outcomes, telemetry, and emergency disablement.",
+        "D. Require risk-tiered policies by workload identity, link ownership, and observed abuse signals; all thresholds are configuration, changes are audited, and public failures reveal no restricted evidence.",
+        "E. Require configurable controls, safe rejection semantics, telemetry, and emergency disablement now, but make numeric thresholds and escalation rules security-owner closure evidence before Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    },
+    {
+      "id": "requirements-analysis#Q8",
+      "stage": "requirements-analysis",
+      "channel": "file",
+      "number": 8,
+      "title": "What service behavior should apply during complete loss of `us-west-2` and recovery?",
+      "options": [
+        "A. Prioritize redirects from the latest safely replicated mappings; pause creation and lifecycle writes until the recovery location is authoritative; never acknowledge a write that could be lost or applied twice.",
+        "B. Resume redirects, creation, and lifecycle writes in the recovery location once it is declared authoritative; preserve idempotency and uniqueness, and reconcile no more than the approved 5-minute recovery-point window.",
+        "C. Continue redirects from the latest safely replicated mappings and accept creation requests into a durable queue, but do not return a usable short link until the recovery location becomes authoritative.",
+        "D. Fail all link operations safely until the recovery location is authoritative, then restore the complete service within the approved one-hour recovery-time objective.",
+        "E. Preserve the approved recovery targets and data-integrity guarantees, but require SG-01 to decide the degraded-mode write posture together with the secondary recovery location before Construction.",
+        "X. Other (please specify)"
+      ],
+      "answer": "A",
+      "value": "default"
+    }
+  ],
+  "ceremony": {
+    "answerMode": 9,
+    "summaryConfirmation": 9,
+    "learnings": 20,
+    "gate": 9,
+    "other": 1
+  },
+  "totals": {
+    "content": 79,
+    "ceremony": 48,
+    "all": 127,
+    "byValue": {
+      "informative": 3,
+      "divergent": 20,
+      "default": 56,
+      "unanswered": 0
+    }
+  }
+}

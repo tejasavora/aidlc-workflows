@@ -1,0 +1,29 @@
+component_id	name	source
+intent	the intent	cockpit-intent.md
+project-discovery	Project discovery	cockpit-intent.md:14
+run-state-and-stage-display	Run state and stage display	cockpit-intent.md:24
+activity-panel	Activity panel	cockpit-intent.md:34
+live-refresh	Live refresh	cockpit-intent.md:44
+active-intent-scoping	Active-intent scoping	cockpit-intent.md:54
+drive-sessions-and-the-stale-session-guard	Drive sessions and the stale-session guard	cockpit-intent.md:64
+drive-observability	Drive observability	cockpit-intent.md:78
+gates	Gates	cockpit-intent.md:87
+questions-decisions-and-learnings	Questions, decisions and learnings	cockpit-intent.md:97
+conversation-offers-continue-and-stalled-session	Conversation offers, Continue and stalled sessions	cockpit-intent.md:111
+tool-approvals	Tool approvals	cockpit-intent.md:119
+start-a-new-run	Start a new run	cockpit-intent.md:129
+actions-menu	Actions menu	cockpit-intent.md:141
+start-new-work-and-the-new-intent-flow	Start new work and the new-intent flow	cockpit-intent.md:152
+autonomy-and-model-governance	Autonomy and model governance	cockpit-intent.md:165
+headless-runs-and-the-one-runner-guard	Headless runs and the one-runner guard	cockpit-intent.md:173
+tokenomics	Tokenomics	cockpit-intent.md:184
+notifications	Notifications	cockpit-intent.md:195
+file-browser-and-artifacts	File browser and artifacts	cockpit-intent.md:200
+safe-install-and-harness-management	Safe install and harness management	cockpit-intent.md:205
+ai-dlc-sources	AI-DLC sources	cockpit-intent.md:217
+role-lens-and-capabilities-panel	Role lens and capabilities panel	cockpit-intent.md:227
+configuration-and-settings	Configuration and settings	cockpit-intent.md:232
+installation-and-distribution	Installation and distribution	cockpit-intent.md:238
+restart-safety	Restart safety	cockpit-intent.md:245
+quality-gate	Quality gate	cockpit-intent.md:253
+environment-and-constraints	Environment and constraints	cockpit-intent.md:259

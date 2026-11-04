@@ -1,0 +1,263 @@
+{
+  "judge": "blind coverage judge",
+  "verdicts": {
+    "D1": {
+      "covering": [
+        {
+          "cell": "questions-decisions-and-learnings::C-FMT-ESCAPING",
+          "strength": "direct",
+          "why": "Logged decision options come from the comma-joined audit field; a label containing the delimiter (comma) must survive parsing unchanged, which is exactly the failure."
+        },
+        {
+          "cell": "conversation-offers-continue-and-stalled-session::C-FMT-ESCAPING",
+          "strength": "indirect",
+          "why": "Offered options are matched/rejoined against logged options; checking delimiter-containing labels here would likely hit the split label."
+        },
+        {
+          "cell": "questions-decisions-and-learnings::C-INTG-OUTPUT",
+          "strength": "indirect",
+          "why": "Parsing AI-DLC's human-oriented audit text for options is fragile tool-output parsing; a diligent test of real audit lines would hit comma labels."
+        },
+        {
+          "cell": "questions-decisions-and-learnings::C-SYNC-ROUNDTRIP",
+          "strength": "indirect",
+          "why": "Option label read from audit and sent back as the exact label must be unchanged; a comma label would come back split."
+        }
+      ],
+      "registry_conditions": [
+        "C-FMT-ESCAPING",
+        "C-INTG-OUTPUT",
+        "C-SYNC-ROUNDTRIP"
+      ],
+      "reason": "C-FMT-ESCAPING on the questions/decisions component names delimiter-in-value survival, the precise failure."
+    },
+    "D2": {
+      "covering": [
+        {
+          "cell": "tool-approvals::C-A11Y-MOTION",
+          "strength": "indirect",
+          "why": "Checking that a card with a pending tool approval never flashes more than 3x/s would reveal the remount flicker, though only if the Grouped layout is used."
+        },
+        {
+          "cell": "tool-approvals::C-UI-CONSISTENCY",
+          "strength": "indirect",
+          "why": "Approval status shown in Needs you vs In progress must agree; the card bouncing between sections is an inconsistency, but the statement does not name oscillation."
+        }
+      ],
+      "registry_conditions": [
+        "C-A11Y-MOTION",
+        "C-UI-CONSISTENCY"
+      ],
+      "reason": "No condition names render/classification feedback loops; only motion/flashing and status-consistency checks on the tool-approvals card would plausibly surface it."
+    },
+    "D3": {
+      "covering": [],
+      "registry_conditions": [
+        "C-NUM-BOUNDARY"
+      ],
+      "reason": "No project-discovery cell addresses a depth cap hiding deeply nested V2 runs; C-NUM-BOUNDARY (limit at/just past maxDepth) would fit but has no project-discovery or configuration cell."
+    },
+    "D4": {
+      "covering": [
+        {
+          "cell": "project-discovery::C-FS-CASE",
+          "strength": "direct",
+          "why": "Names case variants on case-insensitive volumes and symlinked parents as one item never double-counted: exactly ~/Code vs ~/code vs ~/Documents/AWS/Code."
+        },
+        {
+          "cell": "project-discovery::C-ID-ALIAS",
+          "strength": "direct",
+          "why": "Same run known under several paths (different case) must be merged, not double-counted."
+        },
+        {
+          "cell": "drive-sessions-and-the-stale-session-guard::C-FS-CASE",
+          "strength": "direct",
+          "why": "Run folder reached via symlink/case-variant must be treated as the same folder; the 0.4.2 failure was the card unable to drive the session."
+        },
+        {
+          "cell": "tokenomics::C-FS-CASE",
+          "strength": "direct",
+          "why": "Usage for a run started via a variant path must attribute to the same folder; credits went to Overhead."
+        },
+        {
+          "cell": "start-a-new-run::C-FS-CASE",
+          "strength": "direct",
+          "why": "A run started through a symlinked or case-variant path must map to the same board folder."
+        },
+        {
+          "cell": "project-discovery::C-FS-SYMLINK",
+          "strength": "indirect",
+          "why": "Symlink handling in scan roots; testing symlinked roots would very likely show the tree walked repeatedly."
+        },
+        {
+          "cell": "start-a-new-run::C-ID-ALIAS",
+          "strength": "indirect",
+          "why": "Same folder under several path identifiers must be linked."
+        },
+        {
+          "cell": "active-intent-scoping::C-FS-CASE",
+          "strength": "indirect",
+          "why": "Matching the active intent/folder by path string would split on variant paths."
+        }
+      ],
+      "registry_conditions": [
+        "C-FS-CASE",
+        "C-ID-ALIAS",
+        "C-FS-SYMLINK"
+      ],
+      "reason": "C-FS-CASE explicitly names case variants and symlinked parents and is present on discovery, drive, tokenomics and start-run components."
+    },
+    "D5": {
+      "covering": [
+        {
+          "cell": "quality-gate::C-DEP-PARITY",
+          "strength": "direct",
+          "why": "Requires CI with pinned toolchain versions; CI's unpinned Debian Python 3.11.2 vs dev 3.14 is the failure."
+        },
+        {
+          "cell": "ai-dlc-sources::C-DEP-RUNTIME",
+          "strength": "direct",
+          "why": "Prepare must declare and check its supported runtime version; tarfile data filter needs Python 3.11.4+, undeclared and unchecked."
+        },
+        {
+          "cell": "ai-dlc-sources::C-DEP-PARITY",
+          "strength": "indirect",
+          "why": "Sources prepare must pass its tests in CI with pinned toolchain; running it in CI exposes the version gap."
+        },
+        {
+          "cell": "quality-gate::C-CFG-PARITY",
+          "strength": "indirect",
+          "why": "Behaviour proven in dev must hold in CI; differs by Python version."
+        },
+        {
+          "cell": "environment-and-constraints::C-DEP-RUNTIME",
+          "strength": "indirect",
+          "why": "Stdlib-only Python backend should declare its minimum Python; doing so surfaces 3.11.4+."
+        },
+        {
+          "cell": "quality-gate::C-DEP-RUNTIME",
+          "strength": "indirect",
+          "why": "CI runtime version must be declared and checked."
+        }
+      ],
+      "registry_conditions": [
+        "C-DEP-PARITY",
+        "C-DEP-RUNTIME",
+        "C-CFG-PARITY"
+      ],
+      "reason": "Dev/CI runtime parity and declared runtime versions are the exact failure mode, with cells on quality-gate and ai-dlc-sources."
+    },
+    "D6": {
+      "covering": [
+        {
+          "cell": "conversation-offers-continue-and-stalled-session::C-SYNC-SOURCE-OF-TRUTH",
+          "strength": "direct",
+          "why": "Option labels exist in the chat chips and in the audit log; one must be the source of truth and disagreement detected, which is the defect."
+        },
+        {
+          "cell": "questions-decisions-and-learnings::C-SYNC-SOURCE-OF-TRUTH",
+          "strength": "direct",
+          "why": "Logged decision options vs offered chips are two copies of the same fact that disagreed."
+        },
+        {
+          "cell": "conversation-offers-continue-and-stalled-session::C-UI-CONSISTENCY",
+          "strength": "indirect",
+          "why": "Same options shown in chips and decision panel must agree in wording."
+        },
+        {
+          "cell": "questions-decisions-and-learnings::C-ID-ALIAS",
+          "strength": "indirect",
+          "why": "One option known by two wordings must be linked so the answer matches."
+        },
+        {
+          "cell": "questions-decisions-and-learnings::C-UI-CONSISTENCY",
+          "strength": "indirect",
+          "why": "Same option shown differently in two places."
+        }
+      ],
+      "registry_conditions": [
+        "C-SYNC-SOURCE-OF-TRUTH",
+        "C-UI-CONSISTENCY",
+        "C-ID-ALIAS"
+      ],
+      "reason": "Two copies of the option set (chat vs audit) disagreeing is exactly the source-of-truth condition."
+    },
+    "D7": {
+      "covering": [
+        {
+          "cell": "project-discovery::C-FS-PERM",
+          "strength": "direct",
+          "why": "When discovery cannot read run folders it must report which path and why and keep working instead of crashing."
+        },
+        {
+          "cell": "run-state-and-stage-display::C-FS-PERM",
+          "strength": "direct",
+          "why": "Unreadable run state must be reported per card with the reason."
+        },
+        {
+          "cell": "project-discovery::C-COLL-PARTIAL",
+          "strength": "indirect",
+          "why": "When only some runs load, show what did not and why ('Couldn't read N runs')."
+        },
+        {
+          "cell": "project-discovery::C-UI-ERROR",
+          "strength": "indirect",
+          "why": "Board must show what failed and keep the rest usable instead of crashing."
+        },
+        {
+          "cell": "environment-and-constraints::C-FS-PERM",
+          "strength": "indirect",
+          "why": "Gateway backend reading ~/Documents under macOS access revocation must report and continue."
+        },
+        {
+          "cell": "live-refresh::C-FS-PERM",
+          "strength": "indirect",
+          "why": "Polling /changes over unreadable run folders must not crash the board."
+        }
+      ],
+      "registry_conditions": [
+        "C-FS-PERM",
+        "C-COLL-PARTIAL",
+        "C-UI-ERROR"
+      ],
+      "reason": "C-FS-PERM on discovery/run-state names the permission-denied-report-and-continue behaviour exactly."
+    },
+    "D8": {
+      "covering": [
+        {
+          "cell": "tokenomics::C-ID-UNOWNED",
+          "strength": "direct",
+          "why": "Every usage row must be assigned to exactly one owner or a visible unattributed bucket; rows went to no intent."
+        },
+        {
+          "cell": "tokenomics::C-FS-CASE",
+          "strength": "indirect",
+          "why": "Sessions matched to folders by path string; path variants split attribution."
+        },
+        {
+          "cell": "tokenomics::C-SYNC-SOURCE-OF-TRUTH",
+          "strength": "indirect",
+          "why": "Attribution should derive from the declared source (AI-DLC's session binding), not a parallel path-string rule."
+        },
+        {
+          "cell": "tokenomics::C-MONEY-RECONCILE",
+          "strength": "indirect",
+          "why": "Per-intent totals must reconcile with Crew usage rows; missing attribution leaves a gap."
+        },
+        {
+          "cell": "tokenomics::C-COLL-GROUP-SUM",
+          "strength": "indirect",
+          "why": "Per-intent subtotals must sum to folder total with items in no group handled visibly."
+        }
+      ],
+      "registry_conditions": [
+        "C-ID-UNOWNED",
+        "C-MONEY-RECONCILE",
+        "C-COLL-GROUP-SUM",
+        "C-SYNC-SOURCE-OF-TRUTH",
+        "C-FS-CASE"
+      ],
+      "reason": "C-ID-UNOWNED on tokenomics names records belonging to no owner/bucket, the exact defect."
+    }
+  }
+}

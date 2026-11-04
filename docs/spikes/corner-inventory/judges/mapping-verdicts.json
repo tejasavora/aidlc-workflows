@@ -1,0 +1,1427 @@
+{
+ "judge": "blind mapping judge",
+ "map": {
+  "calc-test:functional-design#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "internal Unit ownership of a convention"
+  },
+  "calc-test:functional-design#Q2": {
+   "primary": "C-SYNC-ROUNDTRIP",
+   "fit": "partial",
+   "secondary": [],
+   "why": "byte-stable value grammar informs lossless durable exchange"
+  },
+  "calc-test:functional-design#Q3": {
+   "primary": "C-NUM-NONNUMERIC",
+   "fit": "partial",
+   "secondary": [
+    "C-NUM-UNKNOWN-VS-ZERO"
+   ],
+   "why": "distinct representation of NaN/inf/complex vs finite"
+  },
+  "calc-test:functional-design#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "conformance test comparator design"
+  },
+  "calc-test:functional-design#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "test case format for stateful cases"
+  },
+  "calc-test:functional-design#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "traceability/coverage methodology"
+  },
+  "calc-test:approval-handoff#Q1": {
+   "primary": "C-INTENT-RISKS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "whether market/user evidence risk must be tested before proceeding"
+  },
+  "calc-test:approval-handoff#Q2": {
+   "primary": "C-INTENT-BUDGET",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-TEAM"
+   ],
+   "why": "budget ceiling and resource commitment"
+  },
+  "calc-test:approval-handoff#Q3": {
+   "primary": "C-INTENT-RISKS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "open risk areas as gate exit conditions"
+  },
+  "calc-test:approval-handoff#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "process for carrying mockup assumptions"
+  },
+  "calc-test:approval-handoff#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "delivery methodology choice"
+  },
+  "calc-test:feasibility#Q1": {
+   "primary": "C-INTENT-DATA",
+   "fit": "exact",
+   "secondary": [],
+   "why": "where data lives and whether it syncs"
+  },
+  "calc-test:feasibility#Q2": {
+   "primary": "C-INTENT-DATA",
+   "fit": "exact",
+   "secondary": [
+    "C-OBS-CONSENT",
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "what data may leave the device"
+  },
+  "calc-test:feasibility#Q3": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "partial",
+   "secondary": [
+    "C-NUM-PRECISION"
+   ],
+   "why": "numeric correctness target"
+  },
+  "calc-test:feasibility#Q4": {
+   "primary": "C-INTENT-ROLLOUT",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-PLATFORM"
+   ],
+   "why": "platform release sequencing"
+  },
+  "calc-test:feasibility#Q5": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "team size and capability"
+  },
+  "calc-test:feasibility#Q6": {
+   "primary": "C-INTENT-TIMELINE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "schedule constraint"
+  },
+  "calc-test:feasibility#Q7": {
+   "primary": "C-INTENT-BUDGET",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-PLATFORM",
+    "C-INTENT-INTEGRATIONS"
+   ],
+   "why": "operating cost ceiling and cloud posture"
+  },
+  "calc-test:feasibility#Q8": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "compliance regimes in scope"
+  },
+  "calc-test:feasibility#Q9": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-INTEGRATIONS"
+   ],
+   "why": "role of AWS cloud in first release"
+  },
+  "calc-test:intent-capture#Q1": {
+   "primary": "C-INTENT-PROBLEM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "primary problem"
+  },
+  "calc-test:intent-capture#Q2": {
+   "primary": "C-INTENT-USERS",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-PROBLEM"
+   ],
+   "why": "target users and pain"
+  },
+  "calc-test:intent-capture#Q3": {
+   "primary": "C-INTENT-SUCCESS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "picks outcome categories, not metric/baseline/target"
+  },
+  "calc-test:intent-capture#Q4": {
+   "primary": "C-INTENT-PROBLEM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "why-now trigger"
+  },
+  "calc-test:intent-capture#Q5": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-USERS"
+   ],
+   "why": "stakeholders and their concerns"
+  },
+  "calc-test:intent-capture#Q6": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "exact",
+   "secondary": [],
+   "why": "final scope/priority authority"
+  },
+  "calc-test:intent-capture#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "reporting cadence"
+  },
+  "calc-test:intent-capture#Q8": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-ROLLOUT"
+   ],
+   "why": "workflow scope vs product boundary"
+  },
+  "calc-test:market-research#Q1": {
+   "primary": "C-INTENT-ALTERNATIVES",
+   "fit": "partial",
+   "secondary": [],
+   "why": "which competitor categories to study"
+  },
+  "calc-test:market-research#Q2": {
+   "primary": "C-INTENT-ALTERNATIVES",
+   "fit": "exact",
+   "secondary": [],
+   "why": "differentiation vs existing alternatives"
+  },
+  "calc-test:market-research#Q3": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-ALTERNATIVES"
+   ],
+   "why": "table-stakes capabilities"
+  },
+  "calc-test:market-research#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "monetization model"
+  },
+  "calc-test:market-research#Q5": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "target market/geography"
+  },
+  "calc-test:market-research#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "build vs buy posture"
+  },
+  "calc-test:market-research#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "market sizing"
+  },
+  "calc-test:market-research#Q8": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "partial",
+   "secondary": [],
+   "why": "regulatory trends to watch"
+  },
+  "calc-test:market-research#Q9": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-ROLLOUT"
+   ],
+   "why": "which users first"
+  },
+  "calc-test:rough-mockups#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "mockup navigation layout"
+  },
+  "calc-test:rough-mockups#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "expression entry interaction design"
+  },
+  "calc-test:rough-mockups#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "keypad layout"
+  },
+  "calc-test:rough-mockups#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "history placement layout"
+  },
+  "calc-test:rough-mockups#Q5": {
+   "primary": "C-UI-FEEDBACK",
+   "fit": "partial",
+   "secondary": [
+    "C-UI-ERROR"
+   ],
+   "why": "evaluation/success/error state behaviour"
+  },
+  "calc-test:rough-mockups#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "control placement layout"
+  },
+  "calc-test:rough-mockups#Q7": {
+   "primary": "C-UI-THEME",
+   "fit": "partial",
+   "secondary": [],
+   "why": "visual direction incl. planned light/dark/high-contrast"
+  },
+  "calc-test:rough-mockups#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "mockup platform emphasis"
+  },
+  "calc-test:scope-definition#Q1": {
+   "primary": "C-INTENT-ROLLOUT",
+   "fit": "exact",
+   "secondary": [],
+   "why": "when sync enters release sequence"
+  },
+  "calc-test:scope-definition#Q2": {
+   "primary": "C-INTENT-INTEGRATIONS",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-ROLLOUT"
+   ],
+   "why": "which storage providers to integrate"
+  },
+  "calc-test:scope-definition#Q3": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "Must Have capabilities"
+  },
+  "calc-test:scope-definition#Q4": {
+   "primary": "C-INTENT-DATA",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-SCOPE"
+   ],
+   "why": "what data syncs"
+  },
+  "calc-test:scope-definition#Q5": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "exact",
+   "secondary": [
+    "C-DEP-RUNTIME"
+   ],
+   "why": "supported OS/browser versions"
+  },
+  "calc-test:scope-definition#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "backlog prioritisation method"
+  },
+  "calc-test:scope-definition#Q7": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "explicit non-goals"
+  },
+  "calc-test:team-formation#Q1": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-TIMELINE"
+   ],
+   "why": "developer capacity"
+  },
+  "calc-test:team-formation#Q2": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "team skills"
+  },
+  "calc-test:team-formation#Q3": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "specialist review areas"
+  },
+  "calc-test:team-formation#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "human/AI mob roles"
+  },
+  "calc-test:team-formation#Q5": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "external human help"
+  },
+  "calc-test:team-formation#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "WIP limit"
+  },
+  "calc-test:team-formation#Q7": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "partial",
+   "secondary": [],
+   "why": "escalation conditions"
+  },
+  "calc-test:contract-design#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "interface file ownership"
+  },
+  "calc-test:contract-design#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "common result/error shape design"
+  },
+  "calc-test:contract-design#Q3": {
+   "primary": "C-NET-RETRY",
+   "fit": "partial",
+   "secondary": [],
+   "why": "idempotent commands vs events"
+  },
+  "calc-test:contract-design#Q4": {
+   "primary": "C-SYNC-REIMPORT",
+   "fit": "partial",
+   "secondary": [
+    "C-SYNC-CONFLICT"
+   ],
+   "why": "import merge/replace rule"
+  },
+  "calc-test:contract-design#Q5": {
+   "primary": "C-SYNC-VERSION-SKEW",
+   "fit": "exact",
+   "secondary": [
+    "C-DB-MIGRATION",
+    "C-FMT-SCHEMA-DRIFT"
+   ],
+   "why": "schema versions and compatibility window"
+  },
+  "calc-test:contract-design#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "specification ownership split"
+  },
+  "calc-test:contract-design#Q7": {
+   "primary": "C-NET-RETRY",
+   "fit": "partial",
+   "secondary": [
+    "C-NET-TIMEOUT",
+    "C-DB-PARTIAL-WRITE"
+   ],
+   "why": "retry/timeout/rollback at local adapters"
+  },
+  "calc-test:contract-design#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "release-evidence record contents"
+  },
+  "calc-test:delivery-planning#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "Bolt sequencing heuristic"
+  },
+  "calc-test:delivery-planning#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "Bolt scoring"
+  },
+  "calc-test:delivery-planning#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "Bolt granularity"
+  },
+  "calc-test:delivery-planning#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "mobile Bolt ordering"
+  },
+  "calc-test:delivery-planning#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "concurrency rule for review"
+  },
+  "calc-test:delivery-planning#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "delivery dependency tracking"
+  },
+  "calc-test:delivery-planning#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "finding closure placement"
+  },
+  "calc-test:delivery-planning#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "Definition of Done"
+  },
+  "calc-test:domain-design#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "component decomposition"
+  },
+  "calc-test:domain-design#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "parser/evaluator boundaries"
+  },
+  "calc-test:domain-design#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "state ownership"
+  },
+  "calc-test:domain-design#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "history ownership"
+  },
+  "calc-test:domain-design#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "memory/preferences bounding"
+  },
+  "calc-test:domain-design#Q6": {
+   "primary": "C-DB-PARTIAL-WRITE",
+   "fit": "partial",
+   "secondary": [],
+   "why": "owner of atomic multi-category changes"
+  },
+  "calc-test:domain-design#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "counter ownership"
+  },
+  "calc-test:domain-design#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "component interaction style"
+  },
+  "calc-test:domain-design#Q9": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "presentation component structure"
+  },
+  "calc-test:domain-design#Q10": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "complex branch-cut convention"
+  },
+  "calc-test:domain-design#Q11": {
+   "primary": "C-DEP-RESOURCES",
+   "fit": "partial",
+   "secondary": [],
+   "why": "evaluation resource limits"
+  },
+  "calc-test:domain-design#Q12": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "reconciling component model answers"
+  },
+  "calc-test:practices-discovery#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "branch rules"
+  },
+  "calc-test:practices-discovery#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "walking skeleton"
+  },
+  "calc-test:practices-discovery#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "testing methodology"
+  },
+  "calc-test:practices-discovery#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "merge quality gates"
+  },
+  "calc-test:practices-discovery#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "merge/release process"
+  },
+  "calc-test:practices-discovery#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "code conventions"
+  },
+  "calc-test:practices-discovery#Q7": {
+   "primary": "C-DEP-SUPPLY-CHAIN",
+   "fit": "exact",
+   "secondary": [
+    "C-CFG-SECRET"
+   ],
+   "why": "lockfiles, pinning, vuln blocking"
+  },
+  "calc-test:practices-discovery#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "which practices become constraints"
+  },
+  "calc-test:refined-mockups#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "function catalogue layout"
+  },
+  "calc-test:refined-mockups#Q2": {
+   "primary": "C-UI-OVERFLOW",
+   "fit": "exact",
+   "secondary": [
+    "C-TXT-LONG"
+   ],
+   "why": "long expressions must not obscure controls"
+  },
+  "calc-test:refined-mockups#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "responsive breakpoint choice"
+  },
+  "calc-test:refined-mockups#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "history record layout"
+  },
+  "calc-test:refined-mockups#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "settings placement"
+  },
+  "calc-test:refined-mockups#Q6": {
+   "primary": "C-UI-DESTRUCTIVE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "confirmation for delete/reset/import"
+  },
+  "calc-test:refined-mockups#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "visual consistency vs native"
+  },
+  "calc-test:refined-mockups#Q8": {
+   "primary": "C-A11Y-SR",
+   "fit": "exact",
+   "secondary": [],
+   "why": "screen-reader announcements of dynamic results"
+  },
+  "calc-test:requirements-analysis#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "expression grammar"
+  },
+  "calc-test:requirements-analysis#Q2": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "partial",
+   "secondary": [],
+   "why": "function set in scope"
+  },
+  "calc-test:requirements-analysis#Q3": {
+   "primary": "C-NUM-PRECISION",
+   "fit": "partial",
+   "secondary": [
+    "C-NUM-BOUNDARY",
+    "C-DEP-RESOURCES"
+   ],
+   "why": "precision range and rounding contract"
+  },
+  "calc-test:requirements-analysis#Q4": {
+   "primary": "C-NUM-BOUNDARY",
+   "fit": "partial",
+   "secondary": [
+    "C-NUM-ZERO",
+    "C-UI-ERROR"
+   ],
+   "why": "invalid/extreme/non-real calculation behaviour"
+  },
+  "calc-test:requirements-analysis#Q5": {
+   "primary": "C-DB-GROWTH",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-DATA"
+   ],
+   "why": "history cap and retention"
+  },
+  "calc-test:requirements-analysis#Q6": {
+   "primary": "C-FORM-UNSAVED",
+   "fit": "partial",
+   "secondary": [
+    "C-UI-NAV-STATE"
+   ],
+   "why": "persist unfinished expression / restore last view"
+  },
+  "calc-test:requirements-analysis#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "coverage floor"
+  },
+  "calc-test:requirements-analysis#Q8": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "exact",
+   "secondary": [],
+   "why": "measurable performance/a11y targets"
+  },
+  "calc-test:requirements-analysis#Q9": {
+   "primary": "C-SYNC-CONFLICT",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-DATA",
+    "C-SYNC-REIMPORT"
+   ],
+   "why": "sync data and merge rules"
+  },
+  "calc-test:requirements-analysis#Q10": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-USERS"
+   ],
+   "why": "audience/jurisdiction posture"
+  },
+  "calc-test:requirements-analysis#Q11": {
+   "primary": "C-INTENT-SUCCESS",
+   "fit": "partial",
+   "secondary": [
+    "C-OBS-CONSENT"
+   ],
+   "why": "measuring engagement without analytics"
+  },
+  "calc-test:requirements-analysis#Q12": {
+   "primary": "C-NUM-BOUNDARY",
+   "fit": "partial",
+   "secondary": [],
+   "why": "special-value behaviour reconciliation"
+  },
+  "calc-test:requirements-analysis#Q13": {
+   "primary": "C-FORM-UNSAVED",
+   "fit": "partial",
+   "secondary": [
+    "C-UI-NAV-STATE"
+   ],
+   "why": "whether Q6 persistence behaviours are required now"
+  },
+  "calc-test:requirements-analysis#Q14": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "exact",
+   "secondary": [],
+   "why": "whether measurable targets apply"
+  },
+  "calc-test:units-generation#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "unit decomposition"
+  },
+  "calc-test:units-generation#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "code sharing"
+  },
+  "calc-test:units-generation#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "packaging units"
+  },
+  "calc-test:units-generation#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "conformance unit packaging"
+  },
+  "calc-test:units-generation#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "unit integration boundary"
+  },
+  "calc-test:units-generation#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "repository layout"
+  },
+  "calc-test:units-generation#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "story-to-unit assignment"
+  },
+  "calc-test:user-stories#Q1": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "persona model"
+  },
+  "calc-test:user-stories#Q2": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "access needs in personas"
+  },
+  "calc-test:user-stories#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "story map structure"
+  },
+  "calc-test:user-stories#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "story size"
+  },
+  "calc-test:user-stories#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "story structure for parity"
+  },
+  "calc-test:user-stories#Q6": {
+   "primary": "C-FORM-VALIDATION",
+   "fit": "partial",
+   "secondary": [
+    "C-UI-ERROR"
+   ],
+   "why": "invalid commit keeps input and shows typed error"
+  },
+  "calc-test:user-stories#Q7": {
+   "primary": "C-SENS-MINIMIZE",
+   "fit": "partial",
+   "secondary": [
+    "C-OBS-CONSENT"
+   ],
+   "why": "minimal local counters"
+  },
+  "calc-test:feasibility#D1": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-INTEGRATIONS"
+   ],
+   "why": "role of AWS cloud"
+  },
+  "calc-test:delivery-planning#D2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "construction staffing mode"
+  },
+  "calc-test:delivery-planning#D3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "Bolt order"
+  },
+  "tinyurl:approval-handoff#Q1": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "exact",
+   "secondary": [],
+   "why": "approver authority"
+  },
+  "tinyurl:approval-handoff#Q2": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "partial",
+   "secondary": [],
+   "why": "stakeholder concurrence"
+  },
+  "tinyurl:approval-handoff#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "commitment level of gate"
+  },
+  "tinyurl:approval-handoff#Q4": {
+   "primary": "C-INTENT-BUDGET",
+   "fit": "partial",
+   "secondary": [],
+   "why": "funding for Inception work"
+  },
+  "tinyurl:approval-handoff#Q5": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "partial",
+   "secondary": [],
+   "why": "gate coordination and escalation owner"
+  },
+  "tinyurl:approval-handoff#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "process for carrying accepted risks"
+  },
+  "tinyurl:approval-handoff#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "handoff distribution"
+  },
+  "tinyurl:approval-handoff#Q8": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "exact",
+   "secondary": [],
+   "why": "sole approval vs domain accountability"
+  },
+  "tinyurl:feasibility#Q1": {
+   "primary": "C-INTENT-INTEGRATIONS",
+   "fit": "exact",
+   "secondary": [
+    "C-NET-CONTRACT"
+   ],
+   "why": "systems/interfaces to integrate and stay compatible with"
+  },
+  "tinyurl:feasibility#Q2": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "partial",
+   "secondary": [
+    "C-DB-GROWTH"
+   ],
+   "why": "workload envelope"
+  },
+  "tinyurl:feasibility#Q3": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "exact",
+   "secondary": [],
+   "why": "availability/latency targets"
+  },
+  "tinyurl:feasibility#Q4": {
+   "primary": "C-DB-RESTORE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-DATA",
+    "C-INTENT-QUALITY"
+   ],
+   "why": "retention and RPO/RTO targets"
+  },
+  "tinyurl:feasibility#Q5": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [
+    "C-AUTH-OBJECT"
+   ],
+   "why": "who may create/manage/resolve"
+  },
+  "tinyurl:feasibility#Q6": {
+   "primary": "C-INTENT-DATA",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-COMPLIANCE",
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "what usage data is kept"
+  },
+  "tinyurl:feasibility#Q7": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-INTEGRATIONS"
+   ],
+   "why": "fixed AWS environment constraints"
+  },
+  "tinyurl:feasibility#Q8": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-TIMELINE",
+    "C-INTENT-BUDGET"
+   ],
+   "why": "delivery/org constraints"
+  },
+  "tinyurl:feasibility#Q9": {
+   "primary": "C-INTENT-USERS",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-CONSISTENCY"
+   ],
+   "why": "internal vs external users"
+  },
+  "tinyurl:feasibility#Q10": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-CONSISTENCY"
+   ],
+   "why": "which workload target"
+  },
+  "tinyurl:feasibility#Q11": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-DATA",
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "compliance regime and data choice"
+  },
+  "tinyurl:feasibility#Q12": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "accounts and regions"
+  },
+  "tinyurl:feasibility#Q13": {
+   "primary": "C-INTENT-DATA",
+   "fit": "exact",
+   "secondary": [
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "retention posture"
+  },
+  "tinyurl:feasibility#Q14": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "exact",
+   "secondary": [
+    "C-SENS-RESIDENCY"
+   ],
+   "why": "primary region"
+  },
+  "tinyurl:intent-capture#Q1": {
+   "primary": "C-INTENT-PROBLEM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "primary problem"
+  },
+  "tinyurl:intent-capture#Q2": {
+   "primary": "C-INTENT-USERS",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-PROBLEM"
+   ],
+   "why": "primary customer and pain"
+  },
+  "tinyurl:intent-capture#Q3": {
+   "primary": "C-INTENT-SUCCESS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "outcome categories, not metrics"
+  },
+  "tinyurl:intent-capture#Q4": {
+   "primary": "C-INTENT-PROBLEM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "why-now trigger"
+  },
+  "tinyurl:intent-capture#Q5": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-USERS"
+   ],
+   "why": "stakeholders"
+  },
+  "tinyurl:intent-capture#Q6": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "exact",
+   "secondary": [],
+   "why": "final authority"
+  },
+  "tinyurl:intent-capture#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "reporting cadence"
+  },
+  "tinyurl:intent-capture#Q8": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "partial",
+   "secondary": [],
+   "why": "product boundary"
+  },
+  "tinyurl:market-research#Q1": {
+   "primary": "C-INTENT-USERS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "internal vs external market"
+  },
+  "tinyurl:market-research#Q2": {
+   "primary": "C-INTENT-ALTERNATIVES",
+   "fit": "partial",
+   "secondary": [],
+   "why": "competitor categories"
+  },
+  "tinyurl:market-research#Q3": {
+   "primary": "C-INTENT-ALTERNATIVES",
+   "fit": "partial",
+   "secondary": [],
+   "why": "positioning of capabilities"
+  },
+  "tinyurl:market-research#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "research comparison weights"
+  },
+  "tinyurl:market-research#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "pricing evidence in research"
+  },
+  "tinyurl:market-research#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "build/buy/partner posture"
+  },
+  "tinyurl:market-research#Q7": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "partial",
+   "secondary": [],
+   "why": "regulatory lenses"
+  },
+  "tinyurl:market-research#Q8": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "market sizing"
+  },
+  "tinyurl:rough-mockups#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "landing/navigation layout"
+  },
+  "tinyurl:rough-mockups#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "search flow layout"
+  },
+  "tinyurl:rough-mockups#Q3": {
+   "primary": "C-SENS-EXPOSURE",
+   "fit": "partial",
+   "secondary": [
+    "C-AUTH-FORBIDDEN"
+   ],
+   "why": "role-gated, masked investigation data"
+  },
+  "tinyurl:rough-mockups#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "health presentation layout"
+  },
+  "tinyurl:rough-mockups#Q5": {
+   "primary": "C-UI-ERROR",
+   "fit": "partial",
+   "secondary": [
+    "C-ID-DANGLING",
+    "C-TIME-DEADLINE"
+   ],
+   "why": "failed redirect experience"
+  },
+  "tinyurl:rough-mockups#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "design system choice"
+  },
+  "tinyurl:rough-mockups#Q7": {
+   "primary": "C-INTENT-PLATFORM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "supported form factors"
+  },
+  "tinyurl:rough-mockups#Q8": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "partial",
+   "secondary": [
+    "C-A11Y-KEYBOARD",
+    "C-A11Y-REFLOW"
+   ],
+   "why": "WCAG baseline"
+  },
+  "tinyurl:scope-definition#Q1": {
+   "primary": "C-INTENT-ROLLOUT",
+   "fit": "exact",
+   "secondary": [],
+   "why": "release increments"
+  },
+  "tinyurl:scope-definition#Q2": {
+   "primary": "C-DB-RESTORE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-QUALITY",
+    "C-INTENT-SCOPE"
+   ],
+   "why": "RPO/RTO scope for region loss"
+  },
+  "tinyurl:scope-definition#Q3": {
+   "primary": "C-DB-MIGRATION",
+   "fit": "partial",
+   "secondary": [
+    "C-NET-CONTRACT",
+    "C-INTENT-SCOPE"
+   ],
+   "why": "migration and compatibility work"
+  },
+  "tinyurl:scope-definition#Q4": {
+   "primary": "C-INTENT-SCOPE",
+   "fit": "exact",
+   "secondary": [],
+   "why": "first-release operator capabilities"
+  },
+  "tinyurl:scope-definition#Q5": {
+   "primary": "C-INTENT-COMPLIANCE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-ROLLOUT",
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "fallback if privacy review fails"
+  },
+  "tinyurl:scope-definition#Q6": {
+   "primary": "C-INTENT-RISKS",
+   "fit": "partial",
+   "secondary": [],
+   "why": "open dependencies gating construction"
+  },
+  "tinyurl:scope-definition#Q7": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "backlog sequencing rule"
+  },
+  "tinyurl:scope-definition#Q8": {
+   "primary": "C-INTENT-BUDGET",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-TIMELINE",
+    "C-INTENT-SCOPE"
+   ],
+   "why": "scope rule without budget/deadline"
+  },
+  "tinyurl:team-formation#Q1": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "team structure"
+  },
+  "tinyurl:team-formation#Q2": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "capacity"
+  },
+  "tinyurl:team-formation#Q3": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "exact",
+   "secondary": [],
+   "why": "skills needing outside support"
+  },
+  "tinyurl:team-formation#Q4": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "competing demand"
+  },
+  "tinyurl:team-formation#Q5": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "exact",
+   "secondary": [
+    "C-INTENT-OPERATE"
+   ],
+   "why": "topology and long-term ownership"
+  },
+  "tinyurl:team-formation#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "team location/overlap"
+  },
+  "tinyurl:team-formation#Q7": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [],
+   "why": "partner engagement"
+  },
+  "tinyurl:team-formation#Q8": {
+   "primary": "C-INTENT-DECISION",
+   "fit": "exact",
+   "secondary": [],
+   "why": "decision rights"
+  },
+  "tinyurl:team-formation#Q9": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-CONSISTENCY"
+   ],
+   "why": "skill sourcing contradiction"
+  },
+  "tinyurl:team-formation#Q10": {
+   "primary": "C-INTENT-TEAM",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-CONSISTENCY"
+   ],
+   "why": "partner contradiction"
+  },
+  "tinyurl:practices-discovery#Q1": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "branch rules"
+  },
+  "tinyurl:practices-discovery#Q2": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "walking skeleton"
+  },
+  "tinyurl:practices-discovery#Q3": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "testing methodology"
+  },
+  "tinyurl:practices-discovery#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "coverage/test package"
+  },
+  "tinyurl:practices-discovery#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "deployment cadence"
+  },
+  "tinyurl:practices-discovery#Q6": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "code style tooling"
+  },
+  "tinyurl:practices-discovery#Q7": {
+   "primary": "C-DEP-SUPPLY-CHAIN",
+   "fit": "partial",
+   "secondary": [
+    "C-CFG-SECRET"
+   ],
+   "why": "security/supply-chain checks"
+  },
+  "tinyurl:requirements-analysis#Q1": {
+   "primary": "C-INTENT-QUALITY",
+   "fit": "partial",
+   "secondary": [],
+   "why": "measurement boundary for targets"
+  },
+  "tinyurl:requirements-analysis#Q2": {
+   "primary": "C-TIME-DEADLINE",
+   "fit": "partial",
+   "secondary": [
+    "C-ID-REUSE",
+    "C-ID-DANGLING"
+   ],
+   "why": "expiration/disable/delete semantics"
+  },
+  "tinyurl:requirements-analysis#Q3": {
+   "primary": "C-AUTH-OBJECT",
+   "fit": "partial",
+   "secondary": [
+    "C-AUTH-ROLE-CHANGE"
+   ],
+   "why": "operator role model"
+  },
+  "tinyurl:requirements-analysis#Q4": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "search contract and recent-search feature"
+  },
+  "tinyurl:requirements-analysis#Q5": {
+   "primary": "none",
+   "fit": null,
+   "secondary": [],
+   "why": "UI placement of migration tooling"
+  },
+  "tinyurl:requirements-analysis#Q6": {
+   "primary": "C-SENS-PROTECT",
+   "fit": "partial",
+   "secondary": [
+    "C-UI-STALE",
+    "C-SENS-MINIMIZE"
+   ],
+   "why": "analytics freshness and identifiable-evidence access"
+  },
+  "tinyurl:requirements-analysis#Q7": {
+   "primary": "C-NET-RATE-LIMIT",
+   "fit": "partial",
+   "secondary": [],
+   "why": "own endpoint rate limits"
+  },
+  "tinyurl:requirements-analysis#Q8": {
+   "primary": "C-DB-UNAVAILABLE",
+   "fit": "partial",
+   "secondary": [
+    "C-INTENT-QUALITY",
+    "C-DB-RESTORE"
+   ],
+   "why": "behaviour during region loss"
+  }
+ }
+}

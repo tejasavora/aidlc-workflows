@@ -1,0 +1,2806 @@
+{
+  "variant": "e1",
+  "C1_askRecall": {
+    "express": 0,
+    "feature": 1,
+    "enterprise": 5
+  },
+  "C1": {
+    "perDefect": {
+      "D1": {
+        "covering": [
+          {
+            "cell": "questions-decisions-and-learnings::C-FMT-ESCAPING",
+            "strength": "direct",
+            "why": "Logged decision options come from the comma-joined audit field; a label containing the delimiter (comma) must survive parsing unchanged, which is exactly the failure."
+          },
+          {
+            "cell": "conversation-offers-continue-and-stalled-session::C-FMT-ESCAPING",
+            "strength": "indirect",
+            "why": "Offered options are matched/rejoined against logged options; checking delimiter-containing labels here would likely hit the split label."
+          },
+          {
+            "cell": "questions-decisions-and-learnings::C-INTG-OUTPUT",
+            "strength": "indirect",
+            "why": "Parsing AI-DLC's human-oriented audit text for options is fragile tool-output parsing; a diligent test of real audit lines would hit comma labels."
+          },
+          {
+            "cell": "questions-decisions-and-learnings::C-SYNC-ROUNDTRIP",
+            "strength": "indirect",
+            "why": "Option label read from audit and sent back as the exact label must be unchanged; a comma label would come back split."
+          }
+        ],
+        "bestRank": "308",
+        "lanes": {
+          "express": false,
+          "feature": true,
+          "enterprise": true
+        }
+      },
+      "D2": {
+        "covering": [
+          {
+            "cell": "tool-approvals::C-A11Y-MOTION",
+            "strength": "indirect",
+            "why": "Checking that a card with a pending tool approval never flashes more than 3x/s would reveal the remount flicker, though only if the Grouped layout is used."
+          },
+          {
+            "cell": "tool-approvals::C-UI-CONSISTENCY",
+            "strength": "indirect",
+            "why": "Approval status shown in Needs you vs In progress must agree; the card bouncing between sections is an inconsistency, but the statement does not name oscillation."
+          }
+        ],
+        "bestRank": "174",
+        "lanes": {
+          "express": false,
+          "feature": true,
+          "enterprise": true
+        }
+      },
+      "D3": {
+        "covering": [],
+        "bestRank": "–",
+        "lanes": {
+          "express": false,
+          "feature": false,
+          "enterprise": false
+        }
+      },
+      "D4": {
+        "covering": [
+          {
+            "cell": "project-discovery::C-FS-CASE",
+            "strength": "direct",
+            "why": "Names case variants on case-insensitive volumes and symlinked parents as one item never double-counted: exactly ~/Code vs ~/code vs ~/Documents/AWS/Code."
+          },
+          {
+            "cell": "project-discovery::C-ID-ALIAS",
+            "strength": "direct",
+            "why": "Same run known under several paths (different case) must be merged, not double-counted."
+          },
+          {
+            "cell": "drive-sessions-and-the-stale-session-guard::C-FS-CASE",
+            "strength": "direct",
+            "why": "Run folder reached via symlink/case-variant must be treated as the same folder; the 0.4.2 failure was the card unable to drive the session."
+          },
+          {
+            "cell": "tokenomics::C-FS-CASE",
+            "strength": "direct",
+            "why": "Usage for a run started via a variant path must attribute to the same folder; credits went to Overhead."
+          },
+          {
+            "cell": "start-a-new-run::C-FS-CASE",
+            "strength": "direct",
+            "why": "A run started through a symlinked or case-variant path must map to the same board folder."
+          },
+          {
+            "cell": "project-discovery::C-FS-SYMLINK",
+            "strength": "indirect",
+            "why": "Symlink handling in scan roots; testing symlinked roots would very likely show the tree walked repeatedly."
+          },
+          {
+            "cell": "start-a-new-run::C-ID-ALIAS",
+            "strength": "indirect",
+            "why": "Same folder under several path identifiers must be linked."
+          },
+          {
+            "cell": "active-intent-scoping::C-FS-CASE",
+            "strength": "indirect",
+            "why": "Matching the active intent/folder by path string would split on variant paths."
+          }
+        ],
+        "bestRank": "1010",
+        "lanes": {
+          "express": false,
+          "feature": false,
+          "enterprise": false
+        }
+      },
+      "D5": {
+        "covering": [
+          {
+            "cell": "quality-gate::C-DEP-PARITY",
+            "strength": "direct",
+            "why": "Requires CI with pinned toolchain versions; CI's unpinned Debian Python 3.11.2 vs dev 3.14 is the failure."
+          },
+          {
+            "cell": "ai-dlc-sources::C-DEP-RUNTIME",
+            "strength": "direct",
+            "why": "Prepare must declare and check its supported runtime version; tarfile data filter needs Python 3.11.4+, undeclared and unchecked."
+          },
+          {
+            "cell": "ai-dlc-sources::C-DEP-PARITY",
+            "strength": "indirect",
+            "why": "Sources prepare must pass its tests in CI with pinned toolchain; running it in CI exposes the version gap."
+          },
+          {
+            "cell": "quality-gate::C-CFG-PARITY",
+            "strength": "indirect",
+            "why": "Behaviour proven in dev must hold in CI; differs by Python version."
+          },
+          {
+            "cell": "environment-and-constraints::C-DEP-RUNTIME",
+            "strength": "indirect",
+            "why": "Stdlib-only Python backend should declare its minimum Python; doing so surfaces 3.11.4+."
+          },
+          {
+            "cell": "quality-gate::C-DEP-RUNTIME",
+            "strength": "indirect",
+            "why": "CI runtime version must be declared and checked."
+          }
+        ],
+        "bestRank": "1231",
+        "lanes": {
+          "express": false,
+          "feature": false,
+          "enterprise": false
+        }
+      },
+      "D6": {
+        "covering": [
+          {
+            "cell": "conversation-offers-continue-and-stalled-session::C-SYNC-SOURCE-OF-TRUTH",
+            "strength": "direct",
+            "why": "Option labels exist in the chat chips and in the audit log; one must be the source of truth and disagreement detected, which is the defect."
+          },
+          {
+            "cell": "questions-decisions-and-learnings::C-SYNC-SOURCE-OF-TRUTH",
+            "strength": "direct",
+            "why": "Logged decision options vs offered chips are two copies of the same fact that disagreed."
+          },
+          {
+            "cell": "conversation-offers-continue-and-stalled-session::C-UI-CONSISTENCY",
+            "strength": "indirect",
+            "why": "Same options shown in chips and decision panel must agree in wording."
+          },
+          {
+            "cell": "questions-decisions-and-learnings::C-ID-ALIAS",
+            "strength": "indirect",
+            "why": "One option known by two wordings must be linked so the answer matches."
+          },
+          {
+            "cell": "questions-decisions-and-learnings::C-UI-CONSISTENCY",
+            "strength": "indirect",
+            "why": "Same option shown differently in two places."
+          }
+        ],
+        "bestRank": "62",
+        "lanes": {
+          "express": true,
+          "feature": true,
+          "enterprise": true
+        }
+      },
+      "D7": {
+        "covering": [
+          {
+            "cell": "project-discovery::C-FS-PERM",
+            "strength": "direct",
+            "why": "When discovery cannot read run folders it must report which path and why and keep working instead of crashing."
+          },
+          {
+            "cell": "run-state-and-stage-display::C-FS-PERM",
+            "strength": "direct",
+            "why": "Unreadable run state must be reported per card with the reason."
+          },
+          {
+            "cell": "project-discovery::C-COLL-PARTIAL",
+            "strength": "indirect",
+            "why": "When only some runs load, show what did not and why ('Couldn't read N runs')."
+          },
+          {
+            "cell": "project-discovery::C-UI-ERROR",
+            "strength": "indirect",
+            "why": "Board must show what failed and keep the rest usable instead of crashing."
+          },
+          {
+            "cell": "environment-and-constraints::C-FS-PERM",
+            "strength": "indirect",
+            "why": "Gateway backend reading ~/Documents under macOS access revocation must report and continue."
+          },
+          {
+            "cell": "live-refresh::C-FS-PERM",
+            "strength": "indirect",
+            "why": "Polling /changes over unreadable run folders must not crash the board."
+          }
+        ],
+        "bestRank": "222",
+        "lanes": {
+          "express": false,
+          "feature": true,
+          "enterprise": true
+        }
+      },
+      "D8": {
+        "covering": [
+          {
+            "cell": "tokenomics::C-ID-UNOWNED",
+            "strength": "direct",
+            "why": "Every usage row must be assigned to exactly one owner or a visible unattributed bucket; rows went to no intent."
+          },
+          {
+            "cell": "tokenomics::C-FS-CASE",
+            "strength": "indirect",
+            "why": "Sessions matched to folders by path string; path variants split attribution."
+          },
+          {
+            "cell": "tokenomics::C-SYNC-SOURCE-OF-TRUTH",
+            "strength": "indirect",
+            "why": "Attribution should derive from the declared source (AI-DLC's session binding), not a parallel path-string rule."
+          },
+          {
+            "cell": "tokenomics::C-MONEY-RECONCILE",
+            "strength": "indirect",
+            "why": "Per-intent totals must reconcile with Crew usage rows; missing attribution leaves a gap."
+          },
+          {
+            "cell": "tokenomics::C-COLL-GROUP-SUM",
+            "strength": "indirect",
+            "why": "Per-intent subtotals must sum to folder total with items in no group handled visibly."
+          }
+        ],
+        "bestRank": "387",
+        "lanes": {
+          "express": false,
+          "feature": true,
+          "enterprise": true
+        }
+      }
+    },
+    "recall": {
+      "express": {
+        "any": 1,
+        "direct": 1,
+        "structural": 7,
+        "registry": 8,
+        "expectedRandom": 1.6068478412931437
+      },
+      "feature": {
+        "any": 5,
+        "direct": 2,
+        "structural": 7,
+        "registry": 8,
+        "expectedRandom": 3.844939963544978
+      },
+      "enterprise": {
+        "any": 5,
+        "direct": 2,
+        "structural": 7,
+        "registry": 8,
+        "expectedRandom": 5.643935826350856
+      }
+    },
+    "highFeature": 479,
+    "cells": 3191
+  },
+  "C1_verdict": "BROKEN",
+  "C1b_verdict": "HELD",
+  "C2": {
+    "found": 123,
+    "relevant": 229,
+    "irrelevant": 127,
+    "n": 479
+  },
+  "C2_verdict": "HELD",
+  "C5": {
+    "divergent": 62,
+    "divergentAsk": 11
+  },
+  "C5_verdict": "BROKEN",
+  "runs": {
+    "calc-test": {
+      "realContent": 134,
+      "realCeremony": 78,
+      "realAll": 212,
+      "stages": 19,
+      "phases": 4,
+      "byValue": {
+        "informative": 2,
+        "divergent": 42,
+        "default": 90,
+        "unanswered": 3
+      },
+      "plannerQuestions": 15,
+      "plannerCeremonyModel": 9,
+      "reduction": 0.8880597014925373,
+      "reductionAll": 0.8867924528301887,
+      "C3_verdict": "HELD",
+      "routing": {
+        "informative": {
+          "n": 2,
+          "ASSUME": 1,
+          "ASK": 1
+        },
+        "divergent": {
+          "n": 42,
+          "PROPOSE": 8,
+          "ASK": 8,
+          "ASSUME": 11,
+          "unmapped": 15
+        },
+        "default": {
+          "n": 90,
+          "unmapped": 52,
+          "no-cell": 6,
+          "PROPOSE": 10,
+          "ASSUME": 21,
+          "ASK": 1
+        }
+      },
+      "lost": [
+        {
+          "id": "approval-handoff#Q2",
+          "title": "What resource and budget commitment should authorize Inception?",
+          "value": "informative",
+          "answer": "X -- one-person human team plus AI and no upper limit on cost or budget",
+          "conds": [
+            "C-INTENT-BUDGET",
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        }
+      ],
+      "C4_verdict": "BROKEN",
+      "added": [
+        {
+          "id": "Q1",
+          "condition": "C-DEP-UPGRADE",
+          "text": "What happens to existing data and settings when A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is upgraded, and if the upgrade fails?"
+        },
+        {
+          "id": "Q2",
+          "condition": "C-OBS-HEALTH",
+          "text": "What does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's health check verify, and could it report healthy while users see failures?"
+        },
+        {
+          "id": "Q3",
+          "condition": "C-MONEY-REPRESENTATION",
+          "text": "How does unit-tested calculation engine store and round money amounts?"
+        },
+        {
+          "id": "Q4",
+          "condition": "C-UI-CONSISTENCY",
+          "text": "Does decimal-safe precision, unit-tested calculation engine, a settings screen show any number or status in more than one place, and can they ever disagree?"
+        },
+        {
+          "id": "Q7",
+          "condition": "C-SENS-EXPOSURE",
+          "text": "Where could a settings screen accidentally show or leak sensitive values (screens, exports, URLs, referrers)?"
+        },
+        {
+          "id": "Q8",
+          "condition": "C-SENS-ROTATION",
+          "text": "If one of a settings screen's keys or tokens leaked today, how fast could it be replaced?"
+        },
+        {
+          "id": "Q9",
+          "condition": "C-SRCH-SCOPE",
+          "text": "Could persistent searchable history's search, autocomplete or result counts reveal items the user has no access to?"
+        },
+        {
+          "id": "Q10",
+          "condition": "C-CFG-INVALID",
+          "text": "What does a settings screen do with a setting that has a wrong type, out-of-range value or typo in its name?"
+        },
+        {
+          "id": "Q11",
+          "condition": "C-CFG-MISSING",
+          "text": "What does a settings screen do when a setting is not provided?"
+        },
+        {
+          "id": "Q15",
+          "condition": "C-DEP-ROLLBACK",
+          "text": "If a release of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is bad, how is it rolled back and what happens to data it already wrote?"
+        }
+      ],
+      "avoidedDefault": 89,
+      "askedButDefault": 1,
+      "plannerQuestionsMatchingARealQuestion": 5,
+      "realQuestionsWithNoRegistryCondition": 67,
+      "routed": [
+        {
+          "id": "functional-design#Q1",
+          "title": "Which existing Unit should own the versioned common operation, result, error, and schema-version convention?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "functional-design#Q2",
+          "title": "What byte-stable grammar should represent every finite real value in U1 cases and downstream durable contracts?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SYNC-ROUNDTRIP"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "functional-design#Q3",
+          "title": "How should finite values, IEEE special values, and complex values be represented without ambiguous string overloading?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-NUM-NONNUMERIC",
+            "C-NUM-UNKNOWN-VS-ZERO"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "functional-design#Q4",
+          "title": "What deterministic comparison contract should a conformance case declare?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "functional-design#Q5",
+          "title": "How should one stateful data-lifecycle or privacy conformance case describe behavior and failure atomicity?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "functional-design#Q6",
+          "title": "How should U1 prove coverage when it is a secondary participant in all 41 committed stories but must not own U4 interaction assertions?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "approval-handoff#Q1",
+          "title": "Is the current market evidence sufficient to authorize detailed Inception work?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-RISKS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "approval-handoff#Q2",
+          "title": "What resource and budget commitment should authorize Inception?",
+          "value": "informative",
+          "answer": "X -- one-person human team plus AI and no upper limit on cost or budget",
+          "conds": [
+            "C-INTENT-BUDGET",
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "approval-handoff#Q3",
+          "title": "Which unresolved areas must be explicit Inception exit conditions before Construction can begin? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-RISKS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "approval-handoff#Q4",
+          "title": "How should the accepted Rough Mockups assumptions and design hypotheses enter Inception?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "approval-handoff#Q5",
+          "title": "Which delivery methodology should govern the next phase?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "feasibility#Q1",
+          "title": "What persistence and cross-device model should the first release use?",
+          "value": "informative",
+          "answer": "X -- I like local, but then we can use some storage like google drive and other poular ones to synchronize things - otherwise we would need our own cloud system which we do not want",
+          "conds": [
+            "C-INTENT-DATA"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "feasibility#Q2",
+          "title": "What information may leave a user's device in the first release? (select all that apply)",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-DATA",
+            "C-OBS-CONSENT",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "feasibility#Q3",
+          "title": "What numeric-correctness contract should lead the feasibility assessment?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-QUALITY",
+            "C-NUM-PRECISION"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q4",
+          "title": "How should web, iOS, and Android delivery be sequenced?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-ROLLOUT",
+            "C-INTENT-PLATFORM"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q5",
+          "title": "What delivery-team capability should the assessment assume?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q6",
+          "title": "What schedule or organizational constraint should govern feasibility?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TIMELINE"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q7",
+          "title": "What operating-budget, cloud, and existing-system posture should the assessment assume?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [
+            "C-INTENT-BUDGET",
+            "C-INTENT-PLATFORM",
+            "C-INTENT-INTEGRATIONS"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q8",
+          "title": "Which compliance constraints beyond WCAG 2.1 AA should be treated as in scope? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-COMPLIANCE"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q9",
+          "title": "What role, if any, should AWS have in the first release?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-INTENT-INTEGRATIONS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q1",
+          "title": "What primary problem should this calculator solve?",
+          "value": "default",
+          "answer": "X - all A to D",
+          "conds": [
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q2",
+          "title": "Who are the intended customers, and what pain do they experience? (select all that apply)",
+          "value": "divergent",
+          "answer": "X - all A to C",
+          "conds": [
+            "C-INTENT-USERS",
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q3",
+          "title": "Which measurable outcomes should determine whether the initiative succeeds? (select all that apply)",
+          "value": "default",
+          "answer": "X - all A to D",
+          "conds": [
+            "C-INTENT-SUCCESS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q4",
+          "title": "What is the main trigger for starting this initiative now?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q5",
+          "title": "Which stakeholders must be represented, and what does each care about? (select all that apply)",
+          "value": "default",
+          "answer": "X - all A to D",
+          "conds": [
+            "C-INTENT-DECISION",
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q6",
+          "title": "Who has final authority over scope and priority, and who influences those decisions?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q7",
+          "title": "What communication or reporting cadence is needed? (select all that apply)",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "intent-capture#Q8",
+          "title": "Does the workflow-selected `feature` scope match the intended product boundary?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-SCOPE",
+            "C-INTENT-ROLLOUT"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "market-research#Q1",
+          "title": "Which competitive categories should the analysis cover? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-ALTERNATIVES"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q2",
+          "title": "Which product attributes should anchor the intended differentiation? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, C, D",
+          "conds": [
+            "C-INTENT-ALTERNATIVES"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q3",
+          "title": "Which capabilities should be treated as table stakes for the target market? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-SCOPE",
+            "C-INTENT-ALTERNATIVES"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "market-research#Q4",
+          "title": "What pricing or monetization model should the research evaluate as the preferred direction?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q5",
+          "title": "What initial market and geographic ambition should guide the research?",
+          "value": "divergent",
+          "answer": "X -- X - A to D all",
+          "conds": [
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q6",
+          "title": "Which build-versus-buy posture should be evaluated as the leading option?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q7",
+          "title": "What level of market sizing is useful for this initiative?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q8",
+          "title": "Which market or regulatory trends should receive explicit attention? (select all that apply)",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-COMPLIANCE"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q9",
+          "title": "How should the conflicting Q5 choices be prioritized for the initial market focus?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-USERS",
+            "C-INTENT-ROLLOUT"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "rough-mockups#Q1",
+          "title": "What should users see immediately on launch, and how should Calculator, History, and Settings be reached?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q2",
+          "title": "How should full expressions be entered and edited?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q3",
+          "title": "How should the scientific functions be organized across narrow and wide screens?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q4",
+          "title": "How should searchable history and expression reuse fit into the calculator experience?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q5",
+          "title": "What should happen while an expression is evaluated, succeeds, or contains an error?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-UI-FEEDBACK",
+            "C-UI-ERROR"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "rough-mockups#Q6",
+          "title": "Where should angle mode, precision, and calculator memory appear during calculation?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q7",
+          "title": "Which visual direction should guide the low-fidelity hierarchy and later themes?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-UI-THEME"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "rough-mockups#Q8",
+          "title": "Which platform framing should the rough mockups emphasize?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "scope-definition#Q1",
+          "title": "When should optional direct storage-provider synchronization enter the release sequence?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-ROLLOUT"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "scope-definition#Q2",
+          "title": "Which provider set should define the first synchronized release?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-INTEGRATIONS",
+            "C-INTENT-ROLLOUT"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "scope-definition#Q3",
+          "title": "Which capability groups are Must Have for the first web release? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q4",
+          "title": "What data should the first synchronized release synchronize?",
+          "value": "divergent",
+          "answer": "E",
+          "conds": [
+            "C-INTENT-DATA",
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "scope-definition#Q5",
+          "title": "What platform-version support window should belong to the committed product scope?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-DEP-RUNTIME"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q6",
+          "title": "Which policy should govern backlog priority and delivery sequence?",
+          "value": "divergent",
+          "answer": "E",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "scope-definition#Q7",
+          "title": "Which adjacent capabilities should be explicitly outside this initiative? (select all that apply)",
+          "value": "divergent",
+          "answer": "D, E",
+          "conds": [
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "team-formation#Q1",
+          "title": "How much sustained implementation capacity should the delivery plan assume from the one generalist developer?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM",
+            "C-INTENT-TIMELINE"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q2",
+          "title": "Which capability areas are current strengths for the generalist developer? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q3",
+          "title": "Which areas should receive explicit specialist or independent-review assistance? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q4",
+          "title": "How should the human developer and AI collaborators divide mob roles?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "team-formation#Q5",
+          "title": "What external human assistance is expected during this initiative? (select all that apply)",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q6",
+          "title": "What work-in-progress limit should protect the one-developer plan?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "team-formation#Q7",
+          "title": "Which conditions should stop delivery and require explicit user review or specialist escalation? (select all that apply)",
+          "value": "divergent",
+          "answer": "E",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "contract-design#Q1",
+          "title": "Where should each formal interface definition live so compile-time dependencies match the approved Unit DAG?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "contract-design#Q2",
+          "title": "What common result, error, progress, and cancellation shape should every typed command/query boundary use?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "contract-design#Q3",
+          "title": "How should passive local events and idempotency work without turning events into another data channel?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-NET-RETRY"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "contract-design#Q4",
+          "title": "What deterministic per-category effect should a validated JSON import have?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SYNC-REIMPORT",
+            "C-SYNC-CONFLICT"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "contract-design#Q5",
+          "title": "What compatibility and migration policy should govern persisted, import/export, conformance, interaction, and evidence schemas?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SYNC-VERSION-SKEW",
+            "C-DB-MIGRATION",
+            "C-FMT-SCHEMA-DRIFT"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "contract-design#Q6",
+          "title": "How should U1, U4, and U8 divide overlapping conformance, interaction, accessibility, variance, and entity schemas without adding a dependency between the two specification roots?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "contract-design#Q7",
+          "title": "What timeout, retry, cancellation, and rollback policy should apply at platform-local storage and file-adapter boundaries?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-NET-RETRY",
+            "C-NET-TIMEOUT",
+            "C-DB-PARTIAL-WRITE"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "contract-design#Q8",
+          "title": "What must a release-evidence record contain while U8 remains the approved all-platform aggregation sink?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q1",
+          "title": "Which economic heuristic should choose the Bolt sequence within the fixed dependency DAG?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q2",
+          "title": "Should dependency-ready Bolts receive a formal sequence score, and how should risk, value, urgency, and size be weighted?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q3",
+          "title": "How granular should the planned Bolts be?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q4",
+          "title": "How should the technically independent iOS and Android application work proceed after the shared prerequisites and web application are ready?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q5",
+          "title": "What concurrency and convergence rule should protect the one-human review bottleneck?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q6",
+          "title": "Which external dependencies should the delivery plan track explicitly? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q7",
+          "title": "Where should the 14 accepted Contract Design findings become explicit closure obligations?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#Q8",
+          "title": "What common Definition of Done and evidence floor should every Bolt use?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q1",
+          "title": "What overall logical-component decomposition should Domain Design use?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q2",
+          "title": "Where should expression parsing and numerical evaluation boundaries sit?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q3",
+          "title": "Which component should own unfinished work and active calculation state?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q4",
+          "title": "Which component should own successful and failed calculation records?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q5",
+          "title": "How should calculator memory and user preferences be bounded?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q6",
+          "title": "How should local persistence, import/export, and atomic multi-category changes be owned?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DB-PARTIAL-WRITE"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "domain-design#Q7",
+          "title": "Where should privacy-preserving usage counters live?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q8",
+          "title": "What interaction style should connect the logical components?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q9",
+          "title": "How should the shared interaction model relate to web, iOS, and Android presentation?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q10",
+          "title": "Which Complex-mode convention should close Requirements Analysis OQ2?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "domain-design#Q11",
+          "title": "How should resource-limit policy be divided between Domain Design and NFR Requirements?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DEP-RESOURCES"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "domain-design#Q12",
+          "title": "How should the four-component choice reconcile with the later ownership answers?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q1",
+          "title": "Which branch and merge practice should this team use?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q2",
+          "title": "Build a thin end-to-end slice first? A walking skeleton is a minimal version that runs the whole way through, built first to prove the pieces connect before the real features go in.",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q3",
+          "title": "Which testing methodology and ordering should the team affirm?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q4",
+          "title": "Which quality checks must block merging a change? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q5",
+          "title": "What should merging and releasing mean for the local-only first release?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q6",
+          "title": "Which development conventions should apply independent of the eventual technology stack? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q7",
+          "title": "Which security and supply-chain practices should apply? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, C",
+          "conds": [
+            "C-DEP-SUPPLY-CHAIN",
+            "C-CFG-SECRET"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "practices-discovery#Q8",
+          "title": "Which selected practices should also become hard project constraints? (select all that apply; choose E alone if none)",
+          "value": "divergent",
+          "answer": "E",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q1",
+          "title": "How should the complete scientific-function catalogue be organized by default?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q2",
+          "title": "How should long expressions and results behave without obscuring nearby controls?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-UI-OVERFLOW",
+            "C-TXT-LONG"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "refined-mockups#Q3",
+          "title": "What responsive rule should switch between the Calculator-plus-History layout and the overlaid History sheet?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q4",
+          "title": "How should successful and failed History records expose their calculation context?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q5",
+          "title": "Where should local-data controls and inspectable usage counters live?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q6",
+          "title": "Which confirmation pattern should govern deletion, reset, and import?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-UI-DESTRUCTIVE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "refined-mockups#Q7",
+          "title": "How should visual consistency and native platform conventions be balanced?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "refined-mockups#Q8",
+          "title": "How should live previews, committed results, and errors be announced to screen-reader users?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-A11Y-SR"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q1",
+          "title": "Which expression grammar and precedence model should govern every platform?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "requirements-analysis#Q2",
+          "title": "Which scientific-function set should the committed product support?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q3",
+          "title": "What finite precision range and rounding contract should replace the phrase “arbitrary precision”?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-NUM-PRECISION",
+            "C-NUM-BOUNDARY",
+            "C-DEP-RESOURCES"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q4",
+          "title": "How should invalid, incomplete, extreme, and non-real calculations behave?",
+          "value": "divergent",
+          "answer": "X -- Seems like A, B, C all 3 is combination is valid; pending Q12 reconciliation.",
+          "conds": [
+            "C-NUM-BOUNDARY",
+            "C-NUM-ZERO",
+            "C-UI-ERROR"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "requirements-analysis#Q5",
+          "title": "What local-data lifecycle should govern History, memory, settings, and unfinished expressions?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-DB-GROWTH",
+            "C-INTENT-DATA"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "requirements-analysis#Q6",
+          "title": "Which rough-concept behaviors should become requirements now? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E; pending Q13 reconciliation.",
+          "conds": [
+            "C-FORM-UNSAVED",
+            "C-UI-NAV-STATE"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q7",
+          "title": "What branch-coverage floor should apply specifically to the calculation engine?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "requirements-analysis#Q8",
+          "title": "Which measurable accessibility and interaction targets should apply? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E; pending Q14 reconciliation.",
+          "conds": [
+            "C-INTENT-QUALITY"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q9",
+          "title": "What should the later direct-provider synchronization contract cover?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [
+            "C-SYNC-CONFLICT",
+            "C-INTENT-DATA",
+            "C-SYNC-REIMPORT"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "requirements-analysis#Q10",
+          "title": "Which audience and jurisdiction posture should govern the local-only first release?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-COMPLIANCE",
+            "C-INTENT-USERS"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q11",
+          "title": "How should engagement and satisfaction be measured without in-app analytics?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-SUCCESS",
+            "C-OBS-CONSENT"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q12",
+          "title": "How should the selected A, B, and C calculation behaviors coexist?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-NUM-BOUNDARY"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q13",
+          "title": "Should Q6 A-D become requirements now, or should Q6 E defer them?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-FORM-UNSAVED",
+            "C-UI-NAV-STATE"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q14",
+          "title": "Should Q8 A-D apply, or should Q8 E remove those measurable targets?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-QUALITY"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "units-generation#Q1",
+          "title": "Which overall Unit decomposition should carry the four logical components into Construction?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q2",
+          "title": "How much implementation should web, iOS, and Android share across their domain and data Units?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q3",
+          "title": "Should release packaging be part of each platform application Unit or separate Units?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q4",
+          "title": "How should `ReleaseConformance` be packaged so test-first numerical work and final cross-platform evidence both have clear owners?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q5",
+          "title": "What integration boundary should Contract Design formalize between these local Units?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q6",
+          "title": "What repository boundary should contain the Units?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "units-generation#Q7",
+          "title": "How should stories that span runtime behavior and release evidence be assigned to Units?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "user-stories#Q1",
+          "title": "How should the equal target audiences be represented as working personas?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "user-stories#Q2",
+          "title": "How should disability and assistive-technology needs appear in the persona model?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "user-stories#Q3",
+          "title": "What primary breakdown should organize the story map?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "user-stories#Q4",
+          "title": "How small should the generated stories be before Delivery Planning performs final sequencing?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "user-stories#Q5",
+          "title": "How should web-first delivery and committed mobile parity be represented in stories?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "user-stories#Q6",
+          "title": "What should happen when a user explicitly commits an invalid calculation with Equals?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-FORM-VALIDATION",
+            "C-UI-ERROR"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "user-stories#Q7",
+          "title": "Which minimal local-only counters should users be able to inspect, reset, and explicitly export for voluntary research?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SENS-MINIMIZE",
+            "C-OBS-CONSENT"
+          ],
+          "fit": "partial",
+          "route": "no-cell"
+        },
+        {
+          "id": "feasibility#D1",
+          "title": "What role, if any, should AWS have in the first release?",
+          "value": "default",
+          "answer": "Use no AWS backend initially",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-INTENT-INTEGRATIONS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "delivery-planning#D2",
+          "title": "How do you want to staff Construction?",
+          "value": "default",
+          "answer": "Build every Unit in this session one at a time",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "delivery-planning#D3",
+          "title": "With solo one-Unit-at-a-time Construction, which mobile Bolt should follow the web Bolt?",
+          "value": "divergent",
+          "answer": "Build Android before iOS",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        }
+      ]
+    },
+    "tinyurl": {
+      "realContent": 79,
+      "realCeremony": 48,
+      "realAll": 127,
+      "stages": 13,
+      "phases": 3,
+      "byValue": {
+        "informative": 3,
+        "divergent": 20,
+        "default": 56,
+        "unanswered": 0
+      },
+      "plannerQuestions": 15,
+      "plannerCeremonyModel": 7,
+      "reduction": 0.810126582278481,
+      "reductionAll": 0.8267716535433071,
+      "C3_verdict": "HELD",
+      "routing": {
+        "informative": {
+          "n": 3,
+          "PROPOSE": 2,
+          "ASK": 1
+        },
+        "divergent": {
+          "n": 20,
+          "unmapped": 4,
+          "PROPOSE": 10,
+          "ASSUME": 3,
+          "ASK": 3
+        },
+        "default": {
+          "n": 56,
+          "ASSUME": 14,
+          "PROPOSE": 20,
+          "unmapped": 18,
+          "ASK": 4
+        }
+      },
+      "lost": [
+        {
+          "id": "feasibility#Q7",
+          "title": "Which AWS environment constraints are already fixed? (select all that apply)",
+          "value": "informative",
+          "answer": "A -- Use existing non-production and production accounts in `us-west-2`, subject to organization landing-zone controls.",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-INTENT-INTEGRATIONS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q13",
+          "title": "Which single data-retention posture should govern the launch?",
+          "value": "informative",
+          "answer": "X -- Collect full click-level events, retain aggregate non-identifiable analytics long term, and retain identifiable security and abuse-investigation fields for no more than 30 days.",
+          "conds": [
+            "C-INTENT-DATA",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        }
+      ],
+      "C4_verdict": "BROKEN",
+      "added": [
+        {
+          "id": "Q1",
+          "condition": "C-OBS-AUDIT",
+          "text": "Which actions in Observability, Security must be auditable, and could anyone alter or delete the record?"
+        },
+        {
+          "id": "Q2",
+          "condition": "C-AUTH-TENANT",
+          "text": "How does Persistence, Security guarantee that one customer or account never sees another's data?"
+        },
+        {
+          "id": "Q3",
+          "condition": "C-OBS-SENSITIVE-LOGS",
+          "text": "Could Observability, Security's logs or error reports ever contain credentials or personal data?"
+        },
+        {
+          "id": "Q4",
+          "condition": "C-DB-PARTIAL-WRITE",
+          "text": "What happens if Persistence crashes halfway through updating several related records?"
+        },
+        {
+          "id": "Q5",
+          "condition": "C-OBS-HEALTH",
+          "text": "What does Observability, Infrastructure's health check verify, and could it report healthy while users see failures?"
+        },
+        {
+          "id": "Q7",
+          "condition": "C-DB-CACHE-STALE",
+          "text": "How stale can Persistence's cached data be, and what invalidates it?"
+        },
+        {
+          "id": "Q9",
+          "condition": "C-SYNC-SOURCE-OF-TRUTH",
+          "text": "If Persistence has the same data in two places and they disagree, which wins?"
+        },
+        {
+          "id": "Q11",
+          "condition": "C-DB-LOST-UPDATE",
+          "text": "What should Persistence do when two people save the same record at the same time?"
+        },
+        {
+          "id": "Q12",
+          "condition": "C-UI-DESTRUCTIVE",
+          "text": "What protects a user of Security, Observability from deleting or overwriting the wrong thing?"
+        },
+        {
+          "id": "Q13",
+          "condition": "C-COLL-PARTIAL",
+          "text": "What should Operator UX, Performance and consistency, Persistence show when 3 of 50 sources fail?"
+        },
+        {
+          "id": "Q14",
+          "condition": "C-NET-ERROR-BODY",
+          "text": "What should Operator UX, Performance and consistency, Persistence do when a call returns 500, a 200 with an HTML login page, or JSON missing expected fields?"
+        },
+        {
+          "id": "Q15",
+          "condition": "C-UI-CONSISTENCY",
+          "text": "Does Observability, Persistence, Security show any number or status in more than one place, and can they ever disagree?"
+        }
+      ],
+      "avoidedDefault": 52,
+      "askedButDefault": 4,
+      "plannerQuestionsMatchingARealQuestion": 3,
+      "realQuestionsWithNoRegistryCondition": 22,
+      "routed": [
+        {
+          "id": "approval-handoff#Q1",
+          "title": "What approval authority does your final Approval & Handoff decision represent?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "approval-handoff#Q2",
+          "title": "What additional stakeholder concurrence is required before entering Inception?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "approval-handoff#Q3",
+          "title": "What level of commitment should Approval & Handoff authorize?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "approval-handoff#Q4",
+          "title": "What financial authority applies to Inception work itself?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-BUDGET"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "approval-handoff#Q5",
+          "title": "Who should coordinate closure of SG-01 through SG-08 during Inception?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "approval-handoff#Q6",
+          "title": "How should the three Accepted-risk Rough Mockups findings be carried into Inception?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "approval-handoff#Q7",
+          "title": "Who should receive and acknowledge the Ideation handoff package?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "approval-handoff#Q8",
+          "title": "How should \"I can approve all; we do not need specialists\" relate to the previously approved accountability model?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q1",
+          "title": "Which existing interfaces and enterprise systems must the evolved service integrate with or remain compatible with? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C",
+          "conds": [
+            "C-INTENT-INTEGRATIONS",
+            "C-NET-CONTRACT"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q2",
+          "title": "What workload envelope should the feasibility assessment test first?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [
+            "C-INTENT-QUALITY",
+            "C-DB-GROWTH"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q3",
+          "title": "Which availability, redirect-latency, and consistency target should feasibility treat as the initial objective?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-QUALITY"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "feasibility#Q4",
+          "title": "What link-retention and disaster-recovery posture should feasibility evaluate?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-DB-RESTORE",
+            "C-INTENT-DATA",
+            "C-INTENT-QUALITY"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q5",
+          "title": "Who may create, manage, and resolve links?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-USERS",
+            "C-AUTH-OBJECT"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q6",
+          "title": "What usage data and regulatory boundaries apply? (select all that apply)",
+          "value": "divergent",
+          "answer": "B, C, D",
+          "conds": [
+            "C-INTENT-DATA",
+            "C-INTENT-COMPLIANCE",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "feasibility#Q7",
+          "title": "Which AWS environment constraints are already fixed? (select all that apply)",
+          "value": "informative",
+          "answer": "A -- Use existing non-production and production accounts in `us-west-2`, subject to organization landing-zone controls.",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-INTENT-INTEGRATIONS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q8",
+          "title": "Which delivery and organizational constraints apply? (select all that apply)",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-TEAM",
+            "C-INTENT-TIMELINE",
+            "C-INTENT-BUDGET"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q9",
+          "title": "How should the external-customer access choice relate to the approved internal-service context?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-USERS",
+            "C-INTENT-CONSISTENCY"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q10",
+          "title": "How should selecting every workload band in Q2 be interpreted?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-QUALITY",
+            "C-INTENT-CONSISTENCY"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q11",
+          "title": "How should the Q6 data choices and unnamed compliance regime be resolved?",
+          "value": "informative",
+          "answer": "X -- Collect full click-level events; retain identifiable IP address, device, location, and user-agent fields for no more than 30 days for security and abuse investigation; retain aggregate non-identifiable analytics long term; apply GDPR and UK GDPR; leave any additional regime as a legal/compliance dependency.",
+          "conds": [
+            "C-INTENT-COMPLIANCE",
+            "C-INTENT-DATA",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "exact",
+          "route": "ASK"
+        },
+        {
+          "id": "feasibility#Q12",
+          "title": "Which existing AWS accounts and Regions constrain the work?",
+          "value": "default",
+          "answer": "A -- Use existing non-production and production accounts in one primary AWS Region; the Region is pending Q14.",
+          "conds": [
+            "C-INTENT-PLATFORM"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q13",
+          "title": "Which single data-retention posture should govern the launch?",
+          "value": "informative",
+          "answer": "X -- Collect full click-level events, retain aggregate non-identifiable analytics long term, and retain identifiable security and abuse-investigation fields for no more than 30 days.",
+          "conds": [
+            "C-INTENT-DATA",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "feasibility#Q14",
+          "title": "Which primary AWS Region should the existing environment accounts use?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-PLATFORM",
+            "C-SENS-RESIDENCY"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q1",
+          "title": "What is the primary business problem this initiative must solve?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q2",
+          "title": "Who is the primary customer, and what pain are they experiencing?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-USERS",
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q3",
+          "title": "Which measurable outcomes must define success? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-SUCCESS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q4",
+          "title": "What is the main trigger for acting now?",
+          "value": "divergent",
+          "answer": "D",
+          "conds": [
+            "C-INTENT-PROBLEM"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q5",
+          "title": "Which stakeholder groups must be represented, and what does each care about? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-DECISION",
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "intent-capture#Q6",
+          "title": "Who has final authority over scope and priority, and who influences that decision?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "intent-capture#Q7",
+          "title": "What communication or reporting cadence is required?",
+          "value": "divergent",
+          "answer": "E",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "intent-capture#Q8",
+          "title": "Does the workflow-selected `feature` scope match the intended product boundary?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "market-research#Q1",
+          "title": "Which market context should this research optimize for?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-USERS"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "market-research#Q2",
+          "title": "Which competing solution categories must be included? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-ALTERNATIVES"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q3",
+          "title": "How should the requested enterprise capabilities be treated in market positioning?",
+          "value": "divergent",
+          "answer": "X -- A-C",
+          "conds": [
+            "C-INTENT-ALTERNATIVES"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "market-research#Q4",
+          "title": "Which criteria should carry the most weight when comparing strengths and weaknesses? (select up to three)",
+          "value": "default",
+          "answer": "X -- A-E all",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q5",
+          "title": "What pricing and cost evidence should the research include? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q6",
+          "title": "What decision posture should govern build vs. buy vs. partner?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "market-research#Q7",
+          "title": "Which geographic, industry, or regulatory lenses are relevant? (select all that apply)",
+          "value": "divergent",
+          "answer": "A, B, C, D",
+          "conds": [
+            "C-INTENT-COMPLIANCE"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "market-research#Q8",
+          "title": "How should the addressable audience or opportunity be sized?",
+          "value": "divergent",
+          "answer": "C",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q1",
+          "title": "Which landing and navigation concept should anchor the operator experience?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q2",
+          "title": "What should the primary link search and lifecycle-management flow look like?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q3",
+          "title": "Where should restricted abuse and security investigation appear?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SENS-EXPOSURE",
+            "C-AUTH-FORBIDDEN"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "rough-mockups#Q4",
+          "title": "How should service health and complete-Region-loss recovery status be presented?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q5",
+          "title": "What experience should people receive when a public redirect cannot complete normally?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-UI-ERROR",
+            "C-ID-DANGLING",
+            "C-TIME-DEADLINE"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "rough-mockups#Q6",
+          "title": "Which design-system and visual-language constraint should guide the rough concepts?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "rough-mockups#Q7",
+          "title": "Which form factors must support the complete operator workflow?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-PLATFORM"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "rough-mockups#Q8",
+          "title": "Which accessibility and interaction-state baseline should govern every rough screen?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [
+            "C-INTENT-COMPLIANCE",
+            "C-A11Y-KEYBOARD",
+            "C-A11Y-REFLOW"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "scope-definition#Q1",
+          "title": "How should the approved enterprise capabilities be divided into releasable increments?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-ROLLOUT"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q2",
+          "title": "Does the Recovery Point Objective of at most 5 minutes and Recovery Time Objective of at most 1 hour cover complete loss of `us-west-2` in the first production release?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DB-RESTORE",
+            "C-INTENT-QUALITY",
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q3",
+          "title": "What migration and compatibility work belongs in this initiative?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DB-MIGRATION",
+            "C-NET-CONTRACT",
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q4",
+          "title": "Which operator web-interface capabilities are required in the first production release? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "scope-definition#Q5",
+          "title": "What should happen if privacy or legal review does not approve the proposed identifiable click fields in `us-west-2`?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-COMPLIANCE",
+            "C-INTENT-ROLLOUT",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "scope-definition#Q6",
+          "title": "Which open dependencies must close before Construction begins? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-RISKS"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "scope-definition#Q7",
+          "title": "Which sequencing rule should prioritize the intent backlog?",
+          "value": "divergent",
+          "answer": "B",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "scope-definition#Q8",
+          "title": "What scope rule should apply while no fixed deadline or budget ceiling exists?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-BUDGET",
+            "C-INTENT-TIMELINE",
+            "C-INTENT-SCOPE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "team-formation#Q1",
+          "title": "Which delivery-team structure is actually available for this initiative?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q2",
+          "title": "What delivery capacity can the core team commit until the full production release is accepted?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q3",
+          "title": "Which capabilities require support outside the core delivery team? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q4",
+          "title": "How should competing initiatives and shared-specialist demand affect the commitment?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q5",
+          "title": "Which team topology should govern delivery and long-term ownership?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM",
+            "C-INTENT-OPERATE"
+          ],
+          "fit": "exact",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "team-formation#Q6",
+          "title": "What location and collaboration-overlap model applies to the people doing the work?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "team-formation#Q7",
+          "title": "What external or internal partner engagement should be planned? (select all that apply)",
+          "value": "default",
+          "answer": "A, B, C, D, E",
+          "conds": [
+            "C-INTENT-TEAM"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q8",
+          "title": "Which decision-rights model should the RACI use until named individuals are supplied?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-DECISION"
+          ],
+          "fit": "exact",
+          "route": "ASSUME"
+        },
+        {
+          "id": "team-formation#Q9",
+          "title": "How should the contradictory skill-sourcing selections in Q3 be resolved?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM",
+            "C-INTENT-CONSISTENCY"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "team-formation#Q10",
+          "title": "How should the contradictory partner-engagement selections in Q7 be resolved?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-TEAM",
+            "C-INTENT-CONSISTENCY"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "practices-discovery#Q1",
+          "title": "What short-lived branch and review rule should the team affirm?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q2",
+          "title": "Build a thin end-to-end slice first? A walking skeleton is a minimal version that runs the whole way through, built first to prove the pieces connect before the real features go in.",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q3",
+          "title": "Which testing methodology and ordering should guide implementation?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q4",
+          "title": "Which coverage, test-layer, and execution package should the team affirm?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q5",
+          "title": "What staging and production deployment cadence should the team affirm?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q6",
+          "title": "Which code-style and static-analysis controls should the team affirm?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "practices-discovery#Q7",
+          "title": "Which security and software-supply-chain checks should the team affirm?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DEP-SUPPLY-CHAIN",
+            "C-CFG-SECRET"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q1",
+          "title": "Which measurement boundary should make the approved availability, latency, and workload targets testable?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-INTENT-QUALITY"
+          ],
+          "fit": "partial",
+          "route": "ASSUME"
+        },
+        {
+          "id": "requirements-analysis#Q2",
+          "title": "Which lifecycle semantics should govern expiration, disablement, restoration, and deletion?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-TIME-DEADLINE",
+            "C-ID-REUSE",
+            "C-ID-DANGLING"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "requirements-analysis#Q3",
+          "title": "Which operator-role and Administration boundary should become a requirement?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-AUTH-OBJECT",
+            "C-AUTH-ROLE-CHANGE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q4",
+          "title": "How should link search work, and should the unsourced \"recent searches\" concept become a requirement?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "requirements-analysis#Q5",
+          "title": "Where should migration, cutover, reconciliation, and rollback appear in the operator experience?",
+          "value": "default",
+          "answer": "A",
+          "conds": [],
+          "fit": null,
+          "route": "unmapped"
+        },
+        {
+          "id": "requirements-analysis#Q6",
+          "title": "What freshness and access package should govern aggregate analytics and identifiable investigation evidence?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-SENS-PROTECT",
+            "C-UI-STALE",
+            "C-SENS-MINIMIZE"
+          ],
+          "fit": "partial",
+          "route": "ASK"
+        },
+        {
+          "id": "requirements-analysis#Q7",
+          "title": "Which rate-limiting and abuse-control behavior should the requirements specify?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-NET-RATE-LIMIT"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        },
+        {
+          "id": "requirements-analysis#Q8",
+          "title": "What service behavior should apply during complete loss of `us-west-2` and recovery?",
+          "value": "default",
+          "answer": "A",
+          "conds": [
+            "C-DB-UNAVAILABLE",
+            "C-INTENT-QUALITY",
+            "C-DB-RESTORE"
+          ],
+          "fit": "partial",
+          "route": "PROPOSE"
+        }
+      ]
+    }
+  }
+}

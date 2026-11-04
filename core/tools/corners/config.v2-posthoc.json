@@ -1,0 +1,74 @@
+{
+  "version": "corners-config/2-posthoc",
+  "_note": "POST-HOC variant, designed AFTER seeing v1 outputs (not the judges). Does not count toward any pre-registered criterion. See docs/spikes/corner-inventory/README.md and spike-1-results.md.",
+  "weights": {
+    "ambiguity": 0.3,
+    "novelty": 0.2,
+    "blastRadius": 1.0,
+    "regulatory": 0.3,
+    "priorFindings": 0.3,
+    "external": 0.2
+  },
+  "factors": {
+    "ambiguity": {
+      "addressed": 0.15,
+      "hedged": 0.6,
+      "silent": 1.0
+    },
+    "novelty": {
+      "default": 0.5,
+      "known": 0.2,
+      "unknown": 0.8
+    },
+    "exposureSaturation": 4,
+    "priorFindingsSaturation": 2
+  },
+  "lanes": {
+    "express": {
+      "highQuantile": 0.05,
+      "proposeQuantile": 0.2,
+      "minHighScore": 0.55,
+      "maxQuestions": 5
+    },
+    "feature": {
+      "highQuantile": 0.15,
+      "proposeQuantile": 0.45,
+      "minHighScore": 0.5,
+      "maxQuestions": 15
+    },
+    "enterprise": {
+      "highQuantile": 0.3,
+      "proposeQuantile": 1.0,
+      "minHighScore": 0.45,
+      "maxQuestions": 40
+    }
+  },
+  "ceremonyModel": {
+    "_note": "Human asks that are not content questions, under the guess-first model this spike assumes. Reported, not a criterion.",
+    "express": {
+      "perRun": 2,
+      "perPhase": 0,
+      "perStage": 0
+    },
+    "feature": {
+      "perRun": 1,
+      "perPhase": 2,
+      "perStage": 0
+    },
+    "enterprise": {
+      "perRun": 1,
+      "perPhase": 1,
+      "perStage": 1
+    }
+  },
+  "formula": "risk",
+  "externalSurfaces": [
+    "S-FORMAT",
+    "S-INTEG",
+    "S-DEPLOY",
+    "S-NET",
+    "S-AI"
+  ],
+  "mentionIsNotResolution": true,
+  "regulatoryNeedsRegulatedIntent": true
+}

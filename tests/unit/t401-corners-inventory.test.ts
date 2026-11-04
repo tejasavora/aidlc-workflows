@@ -121,6 +121,10 @@ describe("t401 extractor", () => {
     const comps = structuralExtractor.extract([{ path: "p.json", text: "Evolve it. - Persistence: durable storage. - Infrastructure: IaC on AWS. - Security: input validation." }]);
     expect(comps.map((c) => c.name)).toEqual(["Persistence", "Infrastructure", "Security"]);
   });
+  test("clauses: a decimal or version number is not a clause end", () => {
+    const comps = structuralExtractor.extract([{ path: "r", text: "Offline-first, WCAG 2.1 AA accessible, unit-tested engine." }]);
+    expect(comps.map((c) => c.name)).toEqual(["WCAG 2.1 AA accessible", "unit-tested engine"]);
+  });
   test("clauses: a parenthesised list stays with its clause", () => {
     const comps = structuralExtractor.extract([{ path: "r", text: "/aidlc A calculator with trigonometry, memory functions (M+, MR, MC), and a settings screen." }]);
     expect(comps.map((c) => c.name)).toEqual(["A calculator with trigonometry", "memory functions (M+, MR, MC)", "a settings screen"]);
@@ -226,6 +230,35 @@ describe("t401 inventory", () => {
     writeFileSync(join(dir, "a.md"), "## A\na");
     const docs = readInput(dir);
     expect(docs.map((d) => d.path)).toEqual(["a.md", "b.md"]);
+  });
+});
+
+describe("t401 post-hoc v2 options (not pre-registered)", () => {
+  const V2: CornersConfig = {
+    ...CONFIG,
+    formula: "risk",
+    externalSurfaces: ["S-UI"],
+    mentionIsNotResolution: true,
+    regulatoryNeedsRegulatedIntent: true,
+    weights: { ambiguity: 0.3, novelty: 0.2, blastRadius: 1, regulatory: 0.3, priorFindings: 0.3, external: 0.2 },
+  };
+  test("risk = likelihood x impact; an external surface raises likelihood", () => {
+    const f = { ambiguity: 1, novelty: 0.5, blastRadius: 0.5, regulatory: 0, priorFindings: 0 };
+    // likelihood = (0.3*1 + 0.2*0.5 + 0 + 0.2*ext) / 1.0
+    expect(combine(f, V2, 0)).toBe(0.2);
+    expect(combine(f, V2, 1)).toBe(0.3);
+  });
+  test("a mention is not a resolution; regulatory needs a regulated intent", () => {
+    const inv2 = buildInventory([DOC], { registry: REG, config: V2 });
+    // Settings has no FS cell; use the Discovery cell with a text that mentions the corner
+    const mentioned = buildInventory([{ path: "m", text: "## Discovery\nWalks every folder; unreadable folders are a known concern." }], { registry: REG, config: V2 });
+    expect(mentioned.cells.find((c) => c.id === "discovery::C-FS-PERM")?.factors.ambiguity).toBe(CONFIG.factors.ambiguity.hedged);
+    expect(inv2.cells.find((c) => c.id === "board::C-UI-FLAP")?.factors.regulatory).toBe(0);
+  });
+  test("v1 defaults are unchanged when the v2 options are absent", () => {
+    expect(CONFIG.formula).toBeUndefined();
+    const inv1 = buildInventory([DOC], { registry: REG, config: CONFIG });
+    expect(inv1.cells.find((c) => c.id === "board::C-UI-FLAP")?.factors.regulatory).toBe(0.5);
   });
 });
 

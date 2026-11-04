@@ -1,0 +1,355 @@
+{
+  "version": "corners-plan/1",
+  "lane": "express",
+  "input": "calc-test",
+  "thresholds": {
+    "high": 0.675,
+    "propose": 0.6292,
+    "highCount": 7,
+    "proposeCount": 27
+  },
+  "routes": {
+    "unit-tested-calculation-engine::C-MONEY-REPRESENTATION": "ASK",
+    "intent::C-INTENT-DATA": "ASK",
+    "a-settings-screen::C-CFG-SECRET": "ASK",
+    "a-settings-screen::C-SENS-EXPOSURE": "ASK",
+    "a-settings-screen::C-SENS-ROTATION": "ASK",
+    "persistent-searchable-history::C-SRCH-SCOPE": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DB-MIGRATION": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-ROLLBACK": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-SUPPLY-CHAIN": "PROPOSE",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-UPGRADE": "PROPOSE",
+    "decimal-safe-precision::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "unit-tested-calculation-engine::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "1-aa-accessible::C-A11Y-ALT": "PROPOSE",
+    "1-aa-accessible::C-A11Y-CONTRAST": "PROPOSE",
+    "1-aa-accessible::C-A11Y-ERRORS": "PROPOSE",
+    "1-aa-accessible::C-A11Y-KEYBOARD": "PROPOSE",
+    "1-aa-accessible::C-A11Y-MOTION": "PROPOSE",
+    "1-aa-accessible::C-A11Y-REFLOW": "PROPOSE",
+    "1-aa-accessible::C-A11Y-SR": "PROPOSE",
+    "a-settings-screen::C-A11Y-ALT": "PROPOSE",
+    "a-settings-screen::C-A11Y-CONTRAST": "PROPOSE",
+    "a-settings-screen::C-A11Y-KEYBOARD": "PROPOSE",
+    "a-settings-screen::C-A11Y-MOTION": "PROPOSE",
+    "a-settings-screen::C-A11Y-REFLOW": "PROPOSE",
+    "a-settings-screen::C-A11Y-SR": "PROPOSE",
+    "a-settings-screen::C-SENS-CLIENT-RESIDUE": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-A11Y-ERRORS": "PROPOSE",
+    "full-expression-input-with-operator-precedence-a::C-A11Y-KEYBOARD": "ASSUME",
+    "wcag-2::C-A11Y-ALT": "ASSUME",
+    "wcag-2::C-A11Y-CONTRAST": "ASSUME",
+    "wcag-2::C-A11Y-ERRORS": "ASSUME",
+    "wcag-2::C-A11Y-KEYBOARD": "ASSUME",
+    "wcag-2::C-A11Y-MOTION": "ASSUME",
+    "wcag-2::C-A11Y-REFLOW": "ASSUME",
+    "wcag-2::C-A11Y-SR": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-AI-MODEL-CHANGE": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-CFG-PARITY": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-FIRST-RUN": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-MIXED-VERSIONS": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-PARITY": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RESOURCES": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RUNTIME": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-PLATFORM": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-ROLLOUT": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-OBS-HEALTH": "ASSUME",
+    "intent::C-INTENT-BUDGET": "ASSUME",
+    "intent::C-INTENT-INTEGRATIONS": "ASSUME",
+    "intent::C-INTENT-OPERATE": "ASSUME",
+    "intent::C-INTENT-PLATFORM": "ASSUME",
+    "intent::C-INTENT-PROBLEM": "ASSUME",
+    "intent::C-INTENT-QUALITY": "ASSUME",
+    "intent::C-INTENT-RISKS": "ASSUME",
+    "intent::C-INTENT-ROLLOUT": "ASSUME",
+    "intent::C-INTENT-SCOPE": "ASSUME",
+    "intent::C-INTENT-SUCCESS": "ASSUME",
+    "intent::C-INTENT-USERS": "ASSUME",
+    "a-settings-screen::C-TXT-INJECTION": "ASSUME",
+    "a-settings-screen::C-UI-DESTRUCTIVE": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-DOUBLE-SUBMIT": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-SERVER-TRUST": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-UI-DESTRUCTIVE": "ASSUME",
+    "decimal-safe-precision::C-COLL-GROUP-SUM": "ASSUME",
+    "decimal-safe-precision::C-L10N-FORMAT": "ASSUME",
+    "decimal-safe-precision::C-NUM-BOUNDARY": "ASSUME",
+    "decimal-safe-precision::C-NUM-NONNUMERIC": "ASSUME",
+    "decimal-safe-precision::C-NUM-UNITS": "ASSUME",
+    "decimal-safe-precision::C-NUM-UNKNOWN-VS-ZERO": "ASSUME",
+    "decimal-safe-precision::C-NUM-ZERO": "ASSUME",
+    "decimal-safe-precision::C-UI-CONSISTENCY": "ASSUME",
+    "unit-tested-calculation-engine::C-COLL-GROUP-SUM": "ASSUME",
+    "unit-tested-calculation-engine::C-L10N-FORMAT": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-BOUNDARY": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-NONNUMERIC": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-PRECISION": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-UNITS": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-UNKNOWN-VS-ZERO": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-ZERO": "ASSUME",
+    "unit-tested-calculation-engine::C-UI-CONSISTENCY": "ASSUME",
+    "a-settings-screen::C-CFG-INVALID": "ASSUME",
+    "a-settings-screen::C-CFG-MISSING": "ASSUME",
+    "a-settings-screen::C-CFG-OLD-VERSION": "ASSUME",
+    "a-settings-screen::C-CFG-PARITY": "ASSUME",
+    "a-settings-screen::C-CFG-PRECEDENCE": "ASSUME",
+    "a-settings-screen::C-CONC-MULTI-SESSION": "ASSUME",
+    "a-settings-screen::C-CONC-STALE-RESPONSE": "ASSUME",
+    "a-settings-screen::C-DEP-FIRST-RUN": "ASSUME",
+    "a-settings-screen::C-L10N-RTL": "ASSUME",
+    "a-settings-screen::C-UI-CONSISTENCY": "ASSUME",
+    "a-settings-screen::C-UI-ERROR": "ASSUME",
+    "a-settings-screen::C-UI-STALE": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-REAL-VALUES": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-UNSAVED": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-VALIDATION": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-TXT-NAMES": "ASSUME",
+    "persistent-searchable-history::C-L10N-CASE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-BROAD": "ASSUME",
+    "persistent-searchable-history::C-SRCH-SPECIAL": "ASSUME",
+    "persistent-searchable-history::C-SRCH-STALE-INDEX": "ASSUME",
+    "intent::C-INTENT-ALTERNATIVES": "ASSUME",
+    "intent::C-INTENT-CONSISTENCY": "ASSUME",
+    "intent::C-INTENT-DECISION": "ASSUME",
+    "intent::C-INTENT-TEAM": "ASSUME",
+    "intent::C-INTENT-TIMELINE": "ASSUME",
+    "decimal-safe-precision::C-NUM-DISPLAY": "ASSUME",
+    "unit-tested-calculation-engine::C-NUM-DISPLAY": "ASSUME",
+    "intent::C-INTENT-COMPLIANCE": "ASSUME",
+    "1-aa-accessible::C-UI-THEME": "ASSUME",
+    "a-settings-screen::C-CFG-LIVE-CHANGE": "ASSUME",
+    "a-settings-screen::C-CFG-SCOPE": "ASSUME",
+    "a-settings-screen::C-COLL-EMPTY": "ASSUME",
+    "a-settings-screen::C-L10N-EXPANSION": "ASSUME",
+    "a-settings-screen::C-SRCH-FILTER-STATE": "ASSUME",
+    "a-settings-screen::C-TIME-RELATIVE": "ASSUME",
+    "a-settings-screen::C-TXT-LONG": "ASSUME",
+    "a-settings-screen::C-TXT-TRUNCATE": "ASSUME",
+    "a-settings-screen::C-UI-EMPTY": "ASSUME",
+    "a-settings-screen::C-UI-FEEDBACK": "ASSUME",
+    "a-settings-screen::C-UI-LOADING": "ASSUME",
+    "a-settings-screen::C-UI-NAV-STATE": "ASSUME",
+    "a-settings-screen::C-UI-OVERFLOW": "ASSUME",
+    "a-settings-screen::C-UI-THEME": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-DEFAULTS": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-FORM-PASTE": "ASSUME",
+    "full-expression-input-with-operator-precedence-a::C-TXT-EMPTY": "ASSUME",
+    "persistent-searchable-history::C-COLL-ORDER": "ASSUME",
+    "persistent-searchable-history::C-SRCH-FILTER-STATE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-NONE": "ASSUME",
+    "persistent-searchable-history::C-SRCH-SORT": "ASSUME",
+    "wcag-2::C-UI-THEME": "ASSUME",
+    "decimal-safe-precision::C-MONEY-REPRESENTATION": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-DEP-OS-DIFF": "ASSUME",
+    "a-cross-platform-scientific-calculator-app-web-i::C-FS-PLATFORM": "ASSUME",
+    "decimal-safe-precision::C-NUM-PRECISION": "ASSUME"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "condition": "C-MONEY-REPRESENTATION",
+      "conditionName": "Money in floating point",
+      "text": "How does unit-tested calculation engine store and round money amounts?",
+      "score": 0.7125,
+      "cells": [
+        "unit-tested-calculation-engine::C-MONEY-REPRESENTATION"
+      ],
+      "components": [
+        "unit-tested-calculation-engine"
+      ]
+    },
+    {
+      "id": "Q2",
+      "condition": "C-INTENT-DATA",
+      "conditionName": "Data ownership, retention and sync",
+      "text": "Whose data does the intent handle, where is it stored, how long is it kept, and can users take it with them?",
+      "score": 0.6917,
+      "cells": [
+        "intent::C-INTENT-DATA"
+      ],
+      "components": [
+        "intent"
+      ]
+    },
+    {
+      "id": "Q3",
+      "condition": "C-CFG-SECRET",
+      "conditionName": "Secrets in configuration",
+      "text": "Where do a settings screen's secrets live, and could they end up in source control, logs or screenshots?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-CFG-SECRET"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q4",
+      "condition": "C-SENS-EXPOSURE",
+      "conditionName": "Sensitive data shown, exported or put in URLs",
+      "text": "Where could a settings screen accidentally show or leak sensitive values (screens, exports, URLs, referrers)?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-SENS-EXPOSURE"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    },
+    {
+      "id": "Q5",
+      "condition": "C-SENS-ROTATION",
+      "conditionName": "Leaked secret must be rotated",
+      "text": "If one of a settings screen's keys or tokens leaked today, how fast could it be replaced?",
+      "score": 0.6813,
+      "cells": [
+        "a-settings-screen::C-SENS-ROTATION"
+      ],
+      "components": [
+        "a-settings-screen"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "cell": "persistent-searchable-history::C-SRCH-SCOPE",
+      "text": "In persistent searchable history, apply authorization filters inside the search query and to counts and suggestions.",
+      "score": 0.6813,
+      "flagged": true
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DB-MIGRATION",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, use expand-then-contract migrations, backfill in batches, and test migrations on a copy of production-shaped data.",
+      "score": 0.675,
+      "flagged": true
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-ROLLBACK",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, keep releases backward compatible for one version, automate rollback, and separate schema changes from code releases.",
+      "score": 0.675,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-SUPPLY-CHAIN",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin with lockfiles, run dependency scanning, mirror or vendor critical packages, and produce an SBOM.",
+      "score": 0.675,
+      "flagged": false
+    },
+    {
+      "cell": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-UPGRADE",
+      "text": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, back up before migrating, migrate idempotently, and test upgrades from the last few versions.",
+      "score": 0.675,
+      "flagged": false
+    },
+    {
+      "cell": "decimal-safe-precision::C-MONEY-UNKNOWN-RATE",
+      "text": "In decimal-safe precision, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "unit-tested-calculation-engine::C-MONEY-UNKNOWN-RATE",
+      "text": "In unit-tested calculation engine, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.65,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-ALT",
+      "text": "In 1 AA accessible, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-CONTRAST",
+      "text": "In 1 AA accessible, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-ERRORS",
+      "text": "In 1 AA accessible, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-KEYBOARD",
+      "text": "In 1 AA accessible, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-MOTION",
+      "text": "In 1 AA accessible, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-REFLOW",
+      "text": "In 1 AA accessible, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "1-aa-accessible::C-A11Y-SR",
+      "text": "In 1 AA accessible, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-ALT",
+      "text": "In a settings screen, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-CONTRAST",
+      "text": "In a settings screen, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-KEYBOARD",
+      "text": "In a settings screen, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-MOTION",
+      "text": "In a settings screen, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-REFLOW",
+      "text": "In a settings screen, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-A11Y-SR",
+      "text": "In a settings screen, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "a-settings-screen::C-SENS-CLIENT-RESIDUE",
+      "text": "In a settings screen, avoid persisting sensitive data client-side, encrypt what must persist, and clear storage and temp files on sign-out.",
+      "score": 0.6292,
+      "flagged": false
+    },
+    {
+      "cell": "full-expression-input-with-operator-precedence-a::C-A11Y-ERRORS",
+      "text": "In full expression input with operator precedence and parentheses, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "score": 0.6292,
+      "flagged": false
+    }
+  ],
+  "assumed": 106,
+  "totals": {
+    "cells": 133,
+    "ask": 5,
+    "propose": 22,
+    "assume": 106,
+    "questions": 5
+  }
+}

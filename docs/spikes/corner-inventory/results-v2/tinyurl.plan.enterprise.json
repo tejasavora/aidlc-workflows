@@ -1,0 +1,1845 @@
+{
+  "version": "corners-plan/1",
+  "lane": "enterprise",
+  "input": "tinyurl",
+  "thresholds": {
+    "high": 0.25,
+    "propose": 0.0833,
+    "highCount": 78,
+    "proposeCount": 258
+  },
+  "routes": {
+    "persistence::C-NET-CASCADE": "ASK",
+    "persistence::C-SENS-PROTECT": "ASK",
+    "intent::C-INTENT-COMPLIANCE": "PROPOSE",
+    "observability::C-OBS-AUDIT": "PROPOSE",
+    "observability::C-OBS-SENSITIVE-LOGS": "PROPOSE",
+    "infrastructure::C-DB-MIGRATION": "PROPOSE",
+    "infrastructure::C-DEP-ROLLBACK": "PROPOSE",
+    "infrastructure::C-DEP-SUPPLY-CHAIN": "PROPOSE",
+    "infrastructure::C-DEP-UPGRADE": "PROPOSE",
+    "operator-ux::C-AUTH-OBJECT": "PROPOSE",
+    "operator-ux::C-FORM-DOUBLE-SUBMIT": "PROPOSE",
+    "operator-ux::C-FORM-SERVER-TRUST": "PROPOSE",
+    "operator-ux::C-NET-CASCADE": "PROPOSE",
+    "operator-ux::C-NET-RETRY": "PROPOSE",
+    "operator-ux::C-NET-TIMEOUT": "PROPOSE",
+    "operator-ux::C-NET-TLS": "PROPOSE",
+    "operator-ux::C-SENS-EXPOSURE": "PROPOSE",
+    "operator-ux::C-SENS-PROTECT": "PROPOSE",
+    "performance-and-consistency::C-AUTH-OBJECT": "PROPOSE",
+    "performance-and-consistency::C-FORM-DOUBLE-SUBMIT": "PROPOSE",
+    "performance-and-consistency::C-FORM-SERVER-TRUST": "PROPOSE",
+    "performance-and-consistency::C-NET-CASCADE": "PROPOSE",
+    "performance-and-consistency::C-NET-RETRY": "PROPOSE",
+    "performance-and-consistency::C-NET-TIMEOUT": "PROPOSE",
+    "performance-and-consistency::C-NET-TLS": "PROPOSE",
+    "performance-and-consistency::C-SENS-EXPOSURE": "PROPOSE",
+    "performance-and-consistency::C-SENS-PROTECT": "PROPOSE",
+    "persistence::C-AUTH-OBJECT": "PROPOSE",
+    "persistence::C-FORM-DOUBLE-SUBMIT": "PROPOSE",
+    "persistence::C-FORM-SERVER-TRUST": "PROPOSE",
+    "persistence::C-NET-RETRY": "PROPOSE",
+    "persistence::C-NET-TIMEOUT": "PROPOSE",
+    "persistence::C-NET-TLS": "PROPOSE",
+    "persistence::C-SENS-EXPOSURE": "PROPOSE",
+    "operator-ux::C-AI-COST-LATENCY": "PROPOSE",
+    "persistence::C-AUTH-TENANT": "PROPOSE",
+    "persistence::C-DB-INJECTION": "PROPOSE",
+    "persistence::C-DB-LOST-UPDATE": "PROPOSE",
+    "persistence::C-DB-MIGRATION": "PROPOSE",
+    "persistence::C-DB-PARTIAL-WRITE": "PROPOSE",
+    "persistence::C-DB-RESTORE": "PROPOSE",
+    "persistence::C-DB-UNAVAILABLE": "PROPOSE",
+    "persistence::C-DEP-ROLLBACK": "PROPOSE",
+    "security::C-CFG-SECRET": "PROPOSE",
+    "security::C-FORM-DOUBLE-SUBMIT": "PROPOSE",
+    "security::C-FORM-SERVER-TRUST": "PROPOSE",
+    "security::C-SENS-ROTATION": "PROPOSE",
+    "security::C-UI-DESTRUCTIVE": "PROPOSE",
+    "intent::C-INTENT-BUDGET": "PROPOSE",
+    "intent::C-INTENT-DATA": "PROPOSE",
+    "intent::C-INTENT-INTEGRATIONS": "PROPOSE",
+    "intent::C-INTENT-OPERATE": "PROPOSE",
+    "intent::C-INTENT-PLATFORM": "PROPOSE",
+    "intent::C-INTENT-PROBLEM": "PROPOSE",
+    "intent::C-INTENT-ROLLOUT": "PROPOSE",
+    "intent::C-INTENT-SCOPE": "PROPOSE",
+    "intent::C-INTENT-SUCCESS": "PROPOSE",
+    "intent::C-INTENT-USERS": "PROPOSE",
+    "observability::C-INTENT-OPERATE": "PROPOSE",
+    "observability::C-OBS-ALERTS": "PROPOSE",
+    "observability::C-OBS-CONSENT": "PROPOSE",
+    "observability::C-OBS-CORRELATION": "PROPOSE",
+    "observability::C-OBS-HEALTH": "PROPOSE",
+    "infrastructure::C-AI-MODEL-CHANGE": "PROPOSE",
+    "infrastructure::C-CFG-PARITY": "PROPOSE",
+    "infrastructure::C-DEP-FIRST-RUN": "PROPOSE",
+    "infrastructure::C-DEP-MIXED-VERSIONS": "PROPOSE",
+    "infrastructure::C-DEP-OS-DIFF": "PROPOSE",
+    "infrastructure::C-DEP-PARITY": "PROPOSE",
+    "infrastructure::C-DEP-RESOURCES": "PROPOSE",
+    "infrastructure::C-DEP-RUNTIME": "PROPOSE",
+    "infrastructure::C-FS-PLATFORM": "PROPOSE",
+    "infrastructure::C-INTENT-PLATFORM": "PROPOSE",
+    "infrastructure::C-INTENT-ROLLOUT": "PROPOSE",
+    "infrastructure::C-OBS-HEALTH": "PROPOSE",
+    "observability::C-NOT-LEAK": "PROPOSE",
+    "observability::C-SENS-EXPOSURE": "PROPOSE",
+    "observability::C-TXT-INJECTION": "PROPOSE",
+    "observability::C-UI-DESTRUCTIVE": "PROPOSE",
+    "operator-ux::C-COLL-PAGE-DRIFT": "PROPOSE",
+    "operator-ux::C-COLL-PARTIAL": "PROPOSE",
+    "operator-ux::C-CONC-BACKPRESSURE": "PROPOSE",
+    "operator-ux::C-CONC-STALE-RESPONSE": "PROPOSE",
+    "operator-ux::C-DEP-MIXED-VERSIONS": "PROPOSE",
+    "operator-ux::C-MONEY-DUPLICATE": "PROPOSE",
+    "operator-ux::C-MONEY-RECONCILE": "PROPOSE",
+    "operator-ux::C-MONEY-REPRESENTATION": "PROPOSE",
+    "operator-ux::C-NET-CONTRACT": "PROPOSE",
+    "operator-ux::C-NET-ERROR-BODY": "PROPOSE",
+    "operator-ux::C-NET-OFFLINE": "PROPOSE",
+    "operator-ux::C-NET-PARTIAL": "PROPOSE",
+    "operator-ux::C-NET-RATE-LIMIT": "PROPOSE",
+    "operator-ux::C-NOT-DELIVERY-FAIL": "PROPOSE",
+    "operator-ux::C-OBS-CORRELATION": "PROPOSE",
+    "operator-ux::C-SRCH-SCOPE": "PROPOSE",
+    "operator-ux::C-SYNC-OFFLINE-QUEUE": "PROPOSE",
+    "performance-and-consistency::C-AI-COST-LATENCY": "PROPOSE",
+    "performance-and-consistency::C-COLL-PAGE-DRIFT": "PROPOSE",
+    "performance-and-consistency::C-COLL-PARTIAL": "PROPOSE",
+    "performance-and-consistency::C-CONC-BACKPRESSURE": "PROPOSE",
+    "performance-and-consistency::C-CONC-STALE-RESPONSE": "PROPOSE",
+    "performance-and-consistency::C-DEP-MIXED-VERSIONS": "PROPOSE",
+    "performance-and-consistency::C-NET-CONTRACT": "PROPOSE",
+    "performance-and-consistency::C-NET-ERROR-BODY": "PROPOSE",
+    "performance-and-consistency::C-NET-OFFLINE": "PROPOSE",
+    "performance-and-consistency::C-NET-PARTIAL": "PROPOSE",
+    "performance-and-consistency::C-NET-RATE-LIMIT": "PROPOSE",
+    "performance-and-consistency::C-NOT-DELIVERY-FAIL": "PROPOSE",
+    "performance-and-consistency::C-OBS-CORRELATION": "PROPOSE",
+    "performance-and-consistency::C-SYNC-OFFLINE-QUEUE": "PROPOSE",
+    "persistence::C-AI-COST-LATENCY": "PROPOSE",
+    "persistence::C-COLL-PAGE-DRIFT": "PROPOSE",
+    "persistence::C-COLL-PARTIAL": "PROPOSE",
+    "persistence::C-CONC-BACKPRESSURE": "PROPOSE",
+    "persistence::C-CONC-STALE-RESPONSE": "PROPOSE",
+    "persistence::C-DEP-MIXED-VERSIONS": "PROPOSE",
+    "persistence::C-MONEY-REPRESENTATION": "PROPOSE",
+    "persistence::C-NET-CONTRACT": "PROPOSE",
+    "persistence::C-NET-ERROR-BODY": "PROPOSE",
+    "persistence::C-NET-OFFLINE": "PROPOSE",
+    "persistence::C-NET-PARTIAL": "PROPOSE",
+    "persistence::C-NET-RATE-LIMIT": "PROPOSE",
+    "persistence::C-NOT-DELIVERY-FAIL": "PROPOSE",
+    "persistence::C-OBS-CORRELATION": "PROPOSE",
+    "persistence::C-SYNC-OFFLINE-QUEUE": "PROPOSE",
+    "security::C-AI-DATA-LEAK": "PROPOSE",
+    "security::C-AI-INJECTION": "PROPOSE",
+    "security::C-AUTH-BRUTE": "PROPOSE",
+    "security::C-AUTH-RECOVERY": "PROPOSE",
+    "security::C-AUTH-ROLE-CHANGE": "PROPOSE",
+    "security::C-AUTH-TENANT": "PROPOSE",
+    "security::C-ID-ENUMERABLE": "PROPOSE",
+    "security::C-INTG-TRUST": "PROPOSE",
+    "security::C-MONEY-REPRESENTATION": "PROPOSE",
+    "security::C-NET-TLS": "PROPOSE",
+    "security::C-NOT-LEAK": "PROPOSE",
+    "security::C-OBS-AUDIT": "PROPOSE",
+    "security::C-OBS-SENSITIVE-LOGS": "PROPOSE",
+    "security::C-SENS-EXPOSURE": "PROPOSE",
+    "security::C-SRCH-SCOPE": "PROPOSE",
+    "security::C-FORM-UNSAVED": "PROPOSE",
+    "persistence::C-DB-CACHE-STALE": "PROPOSE",
+    "persistence::C-DB-CONSTRAINT": "PROPOSE",
+    "persistence::C-DB-GROWTH": "PROPOSE",
+    "persistence::C-ID-DANGLING": "PROPOSE",
+    "persistence::C-SENS-RESIDENCY": "PROPOSE",
+    "persistence::C-SRCH-STALE-INDEX": "PROPOSE",
+    "persistence::C-SYNC-SOURCE-OF-TRUTH": "PROPOSE",
+    "security::C-A11Y-ERRORS": "PROPOSE",
+    "security::C-A11Y-KEYBOARD": "PROPOSE",
+    "security::C-FORM-REAL-VALUES": "PROPOSE",
+    "security::C-TXT-NAMES": "PROPOSE",
+    "intent::C-INTENT-QUALITY": "PROPOSE",
+    "intent::C-INTENT-RISKS": "PROPOSE",
+    "observability::C-OBS-SILENT-FAIL": "PROPOSE",
+    "security::C-AUTH-OBJECT": "PROPOSE",
+    "security::C-SENS-PROTECT": "PROPOSE",
+    "observability::C-A11Y-ALT": "PROPOSE",
+    "observability::C-A11Y-CONTRAST": "PROPOSE",
+    "observability::C-A11Y-KEYBOARD": "PROPOSE",
+    "observability::C-A11Y-MOTION": "PROPOSE",
+    "observability::C-A11Y-REFLOW": "PROPOSE",
+    "observability::C-A11Y-SR": "PROPOSE",
+    "observability::C-CONC-MULTI-SESSION": "PROPOSE",
+    "observability::C-CONC-STALE-RESPONSE": "PROPOSE",
+    "observability::C-DEP-FIRST-RUN": "PROPOSE",
+    "observability::C-L10N-RTL": "PROPOSE",
+    "observability::C-MONEY-OVERRUN": "PROPOSE",
+    "observability::C-NOT-DELIVERY-FAIL": "PROPOSE",
+    "observability::C-NOT-PREFERENCES": "PROPOSE",
+    "observability::C-NOT-STORM": "PROPOSE",
+    "observability::C-SENS-CLIENT-RESIDUE": "PROPOSE",
+    "observability::C-UI-CONSISTENCY": "PROPOSE",
+    "observability::C-UI-ERROR": "PROPOSE",
+    "observability::C-UI-STALE": "PROPOSE",
+    "operator-ux::C-INTENT-BUDGET": "PROPOSE",
+    "operator-ux::C-L10N-CASE": "PROPOSE",
+    "operator-ux::C-MONEY-CURRENCY": "PROPOSE",
+    "operator-ux::C-MONEY-ESTIMATE": "PROPOSE",
+    "operator-ux::C-MONEY-OVERRUN": "PROPOSE",
+    "operator-ux::C-MONEY-PERIOD": "PROPOSE",
+    "operator-ux::C-MONEY-RATE-CHANGE": "PROPOSE",
+    "operator-ux::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "operator-ux::C-NUM-PRECISION": "PROPOSE",
+    "operator-ux::C-NUM-UNKNOWN-VS-ZERO": "PROPOSE",
+    "operator-ux::C-SRCH-BROAD": "PROPOSE",
+    "operator-ux::C-SRCH-SPECIAL": "PROPOSE",
+    "operator-ux::C-SRCH-STALE-INDEX": "PROPOSE",
+    "persistence::C-COLL-GROUP-SUM": "PROPOSE",
+    "persistence::C-L10N-FORMAT": "PROPOSE",
+    "persistence::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "persistence::C-NUM-BOUNDARY": "PROPOSE",
+    "persistence::C-NUM-NONNUMERIC": "PROPOSE",
+    "persistence::C-NUM-PRECISION": "PROPOSE",
+    "persistence::C-NUM-UNITS": "PROPOSE",
+    "persistence::C-NUM-UNKNOWN-VS-ZERO": "PROPOSE",
+    "persistence::C-NUM-ZERO": "PROPOSE",
+    "persistence::C-UI-CONSISTENCY": "PROPOSE",
+    "security::C-AUTH-DEPROVISION": "PROPOSE",
+    "security::C-AUTH-EXPIRED": "PROPOSE",
+    "security::C-AUTH-FORBIDDEN": "PROPOSE",
+    "security::C-CFG-OLD-VERSION": "PROPOSE",
+    "security::C-CFG-PARITY": "PROPOSE",
+    "security::C-CFG-PRECEDENCE": "PROPOSE",
+    "security::C-COLL-GROUP-SUM": "PROPOSE",
+    "security::C-CONC-MULTI-SESSION": "PROPOSE",
+    "security::C-INTENT-DATA": "PROPOSE",
+    "security::C-INTG-CREDS": "PROPOSE",
+    "security::C-L10N-FORMAT": "PROPOSE",
+    "security::C-MONEY-UNKNOWN-RATE": "PROPOSE",
+    "security::C-NUM-BOUNDARY": "PROPOSE",
+    "security::C-NUM-NONNUMERIC": "PROPOSE",
+    "security::C-NUM-PRECISION": "PROPOSE",
+    "security::C-NUM-UNITS": "PROPOSE",
+    "security::C-NUM-UNKNOWN-VS-ZERO": "PROPOSE",
+    "security::C-NUM-ZERO": "PROPOSE",
+    "security::C-OBS-CONSENT": "PROPOSE",
+    "security::C-SENS-CLIENT-RESIDUE": "PROPOSE",
+    "security::C-SENS-MINIMIZE": "PROPOSE",
+    "security::C-SENS-RESIDENCY": "PROPOSE",
+    "security::C-SENS-RIGHTS": "PROPOSE",
+    "security::C-TIME-DEADLINE": "PROPOSE",
+    "security::C-UI-CONSISTENCY": "PROPOSE",
+    "security::C-FORM-VALIDATION": "PROPOSE",
+    "intent::C-INTENT-ALTERNATIVES": "PROPOSE",
+    "intent::C-INTENT-CONSISTENCY": "PROPOSE",
+    "intent::C-INTENT-DECISION": "PROPOSE",
+    "intent::C-INTENT-TEAM": "PROPOSE",
+    "intent::C-INTENT-TIMELINE": "PROPOSE",
+    "observability::C-OBS-VOLUME": "PROPOSE",
+    "security::C-CFG-INVALID": "PROPOSE",
+    "security::C-CFG-MISSING": "PROPOSE",
+    "security::C-FORM-DEFAULTS": "PROPOSE",
+    "security::C-FORM-PASTE": "PROPOSE",
+    "security::C-TXT-EMPTY": "PROPOSE",
+    "observability::C-COLL-EMPTY": "PROPOSE",
+    "observability::C-L10N-EXPANSION": "PROPOSE",
+    "observability::C-NOT-DUPLICATE": "PROPOSE",
+    "observability::C-NOT-STALE": "PROPOSE",
+    "observability::C-SRCH-FILTER-STATE": "PROPOSE",
+    "observability::C-TIME-RELATIVE": "PROPOSE",
+    "observability::C-TXT-LONG": "PROPOSE",
+    "observability::C-TXT-TRUNCATE": "PROPOSE",
+    "observability::C-UI-EMPTY": "PROPOSE",
+    "observability::C-UI-FEEDBACK": "PROPOSE",
+    "observability::C-UI-LOADING": "PROPOSE",
+    "observability::C-UI-NAV-STATE": "PROPOSE",
+    "observability::C-UI-OVERFLOW": "PROPOSE",
+    "observability::C-UI-THEME": "PROPOSE",
+    "operator-ux::C-COLL-ORDER": "PROPOSE",
+    "operator-ux::C-OBS-VOLUME": "PROPOSE",
+    "operator-ux::C-SRCH-FILTER-STATE": "PROPOSE",
+    "operator-ux::C-SRCH-NONE": "PROPOSE",
+    "operator-ux::C-SRCH-SORT": "PROPOSE",
+    "persistence::C-NUM-DISPLAY": "PROPOSE",
+    "security::C-CFG-LIVE-CHANGE": "PROPOSE",
+    "security::C-CFG-SCOPE": "PROPOSE",
+    "security::C-NUM-DISPLAY": "PROPOSE"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "condition": "C-NET-CASCADE",
+      "conditionName": "Unbounded results and cascading failure",
+      "text": "What happens to Persistence when a dependency returns a million rows or becomes overloaded?",
+      "score": 0.525,
+      "cells": [
+        "persistence::C-NET-CASCADE"
+      ],
+      "components": [
+        "persistence"
+      ]
+    },
+    {
+      "id": "Q2",
+      "condition": "C-SENS-PROTECT",
+      "conditionName": "Sensitive data at rest and in transit",
+      "text": "How is sensitive data protected wherever Persistence stores or sends it?",
+      "score": 0.525,
+      "cells": [
+        "persistence::C-SENS-PROTECT"
+      ],
+      "components": [
+        "persistence"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "cell": "intent::C-INTENT-COMPLIANCE",
+      "text": "In the intent, list applicable regimes with an owner, or record 'none applicable' with the reasoning.",
+      "score": 0.4,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-AUDIT",
+      "text": "In Observability, write audit events to an append-only store with integrity protection and restricted access.",
+      "score": 0.4,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-SENSITIVE-LOGS",
+      "text": "In Observability, redact by field allowlist, scrub known secret patterns, and review log statements that dump objects.",
+      "score": 0.4,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DB-MIGRATION",
+      "text": "In Infrastructure, use expand-then-contract migrations, backfill in batches, and test migrations on a copy of production-shaped data.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-ROLLBACK",
+      "text": "In Infrastructure, keep releases backward compatible for one version, automate rollback, and separate schema changes from code releases.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-SUPPLY-CHAIN",
+      "text": "In Infrastructure, pin with lockfiles, run dependency scanning, mirror or vendor critical packages, and produce an SBOM.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-UPGRADE",
+      "text": "In Infrastructure, back up before migrating, migrate idempotently, and test upgrades from the last few versions.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-AUTH-OBJECT",
+      "text": "In Operator UX, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-FORM-DOUBLE-SUBMIT",
+      "text": "In Operator UX, disable the control while pending and send an idempotency key with the request.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-FORM-SERVER-TRUST",
+      "text": "In Operator UX, share one validation schema between client and server, and enforce on the server always.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-CASCADE",
+      "text": "In Operator UX, always paginate and cap result sizes, limit concurrency per dependency, and use load shedding and circuit breakers.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-RETRY",
+      "text": "In Operator UX, use idempotency keys for writes, retry only idempotent operations automatically, and back off exponentially with jitter.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-TIMEOUT",
+      "text": "In Operator UX, set connect and read timeouts, fail fast with a clear message, and isolate the call (bulkhead, circuit breaker).",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-TLS",
+      "text": "In Operator UX, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SENS-EXPOSURE",
+      "text": "In Operator UX, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SENS-PROTECT",
+      "text": "In Operator UX, use TLS everywhere, encrypt storage with managed keys, and restrict and audit access.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-AUTH-OBJECT",
+      "text": "In Performance and consistency, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-FORM-DOUBLE-SUBMIT",
+      "text": "In Performance and consistency, disable the control while pending and send an idempotency key with the request.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-FORM-SERVER-TRUST",
+      "text": "In Performance and consistency, share one validation schema between client and server, and enforce on the server always.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-CASCADE",
+      "text": "In Performance and consistency, always paginate and cap result sizes, limit concurrency per dependency, and use load shedding and circuit breakers.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-RETRY",
+      "text": "In Performance and consistency, use idempotency keys for writes, retry only idempotent operations automatically, and back off exponentially with jitter.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-TIMEOUT",
+      "text": "In Performance and consistency, set connect and read timeouts, fail fast with a clear message, and isolate the call (bulkhead, circuit breaker).",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-TLS",
+      "text": "In Performance and consistency, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-SENS-EXPOSURE",
+      "text": "In Performance and consistency, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-SENS-PROTECT",
+      "text": "In Performance and consistency, use TLS everywhere, encrypt storage with managed keys, and restrict and audit access.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-AUTH-OBJECT",
+      "text": "In Persistence, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-FORM-DOUBLE-SUBMIT",
+      "text": "In Persistence, disable the control while pending and send an idempotency key with the request.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-FORM-SERVER-TRUST",
+      "text": "In Persistence, share one validation schema between client and server, and enforce on the server always.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-RETRY",
+      "text": "In Persistence, use idempotency keys for writes, retry only idempotent operations automatically, and back off exponentially with jitter.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-TIMEOUT",
+      "text": "In Persistence, set connect and read timeouts, fail fast with a clear message, and isolate the call (bulkhead, circuit breaker).",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-TLS",
+      "text": "In Persistence, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SENS-EXPOSURE",
+      "text": "In Persistence, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.375,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-AI-COST-LATENCY",
+      "text": "In Operator UX, track tokens and cost per call, cache where valid, back off on throttling, and abstract the model id for replacement.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-AUTH-TENANT",
+      "text": "In Persistence, carry tenant context on every request, enforce it in the data layer, scope cache keys by tenant, and run cross-tenant tests.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-INJECTION",
+      "text": "In Persistence, use parameterized queries and allowlist dynamic identifiers like sort columns.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-LOST-UPDATE",
+      "text": "In Persistence, use optimistic concurrency (version or ETag check) and show a conflict resolution step.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-MIGRATION",
+      "text": "In Persistence, use expand-then-contract migrations, backfill in batches, and test migrations on a copy of production-shaped data.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-PARTIAL-WRITE",
+      "text": "In Persistence, use transactions, or an outbox / write-ahead pattern with idempotent replay.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-RESTORE",
+      "text": "In Persistence, define RPO/RTO, enable point-in-time recovery or versioned backups, and run periodic restore tests.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-UNAVAILABLE",
+      "text": "In Persistence, use connection pools with limits and timeouts, return a retriable error, and reconnect automatically.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DEP-ROLLBACK",
+      "text": "In Persistence, keep releases backward compatible for one version, automate rollback, and separate schema changes from code releases.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-SECRET",
+      "text": "In Security, use a secrets manager, redact secrets in config dumps and logs, and scan commits for secrets.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-DOUBLE-SUBMIT",
+      "text": "In Security, disable the control while pending and send an idempotency key with the request.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-SERVER-TRUST",
+      "text": "In Security, share one validation schema between client and server, and enforce on the server always.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-ROTATION",
+      "text": "In Security, support dual active keys during rotation, automate rotation, and keep a revocation runbook.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-UI-DESTRUCTIVE",
+      "text": "In Security, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "score": 0.3,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-BUDGET",
+      "text": "In the intent, state a monthly run-cost ceiling and a build budget, and wire alerts to them.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-DATA",
+      "text": "In the intent, write a short data statement: owner, location, retention, sync model, export/exit.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-INTEGRATIONS",
+      "text": "In the intent, list each integration with interface, credentials model, rate limits and owner.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-OPERATE",
+      "text": "In the intent, name an owner, a support channel, an availability target and an incident process.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-PLATFORM",
+      "text": "In the intent, publish a support matrix as part of the intent.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-PROBLEM",
+      "text": "In the intent, write one sentence for the problem and one for the outcome, and check every feature traces to them.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-ROLLOUT",
+      "text": "In the intent, define an MVP slice, a pilot group, and a staged rollout with rollback criteria.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-SCOPE",
+      "text": "In the intent, write an explicit non-goals list and revisit it at each release.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-SUCCESS",
+      "text": "In the intent, pick 1-3 metrics with baseline and target, and say how they are measured.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-USERS",
+      "text": "In the intent, list primary and secondary users with context, and name excluded users.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-INTENT-OPERATE",
+      "text": "In Observability, name an owner, a support channel, an availability target and an incident process.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-ALERTS",
+      "text": "In Observability, alert on symptoms (SLO burn) rather than causes, route by severity, and attach runbooks.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-CONSENT",
+      "text": "In Observability, document collected events, default to off where consent is required, and honour opt-out everywhere.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-CORRELATION",
+      "text": "In Observability, generate or propagate a trace id per request and include it in logs and error messages.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-HEALTH",
+      "text": "In Observability, separate liveness from readiness, include critical dependency checks in readiness, and alarm on user-facing SLIs.",
+      "score": 0.2667,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-AI-MODEL-CHANGE",
+      "text": "In Infrastructure, pin model ids, store prompts in version control, and gate changes on eval results.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-CFG-PARITY",
+      "text": "In Infrastructure, keep environment differences in config only, list them, and run CI against production-like settings.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-FIRST-RUN",
+      "text": "In Infrastructure, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-MIXED-VERSIONS",
+      "text": "In Infrastructure, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-OS-DIFF",
+      "text": "In Infrastructure, run CI on each target OS and architecture and avoid shell- or OS-specific assumptions.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-PARITY",
+      "text": "In Infrastructure, pin toolchains and lockfiles, build once and promote the same artifact, and run tests in a clean environment.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-RESOURCES",
+      "text": "In Infrastructure, measure resource use under load, set limits explicitly, and surface out-of-memory or timeout causes.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-DEP-RUNTIME",
+      "text": "In Infrastructure, publish a support matrix, check versions at startup (engines field, feature detection), and test the matrix in CI.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-FS-PLATFORM",
+      "text": "In Infrastructure, use platform path libraries, resolve home and config directories via the OS APIs, and run tests on each supported OS.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-INTENT-PLATFORM",
+      "text": "In Infrastructure, publish a support matrix as part of the intent.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-INTENT-ROLLOUT",
+      "text": "In Infrastructure, define an MVP slice, a pilot group, and a staged rollout with rollback criteria.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "infrastructure::C-OBS-HEALTH",
+      "text": "In Infrastructure, separate liveness from readiness, include critical dependency checks in readiness, and alarm on user-facing SLIs.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-LEAK",
+      "text": "In Observability, send minimal content with a link to view details after authentication.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-SENS-EXPOSURE",
+      "text": "In Observability, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-TXT-INJECTION",
+      "text": "In Observability, encode output per context (HTML, attribute, URL, terminal, CSV), strip control characters, and never use raw-HTML rendering for untrusted text.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-DESTRUCTIVE",
+      "text": "In Observability, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-COLL-PAGE-DRIFT",
+      "text": "In Operator UX, use cursor (keyset) pagination on a stable sort key instead of offsets.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-COLL-PARTIAL",
+      "text": "In Operator UX, render loaded items, show a 'n sources failed' banner with retry, and mark totals as partial.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-CONC-BACKPRESSURE",
+      "text": "In Operator UX, bound queues, apply backpressure or reject with retry hints, and alarm on queue depth.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-CONC-STALE-RESPONSE",
+      "text": "In Operator UX, tag requests with a sequence number or cancel superseded requests (AbortController) and ignore stale results.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-DEP-MIXED-VERSIONS",
+      "text": "In Operator UX, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-DUPLICATE",
+      "text": "In Operator UX, assign each charge or usage event a unique id, dedupe on it, and make ledger writes idempotent.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-RECONCILE",
+      "text": "In Operator UX, run a reconciliation check, surface differences with their cause, and treat unexplained drift as an error.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-REPRESENTATION",
+      "text": "In Operator UX, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-CONTRACT",
+      "text": "In Operator UX, version the API, follow tolerant-reader rules, run contract tests, and publish deprecation windows.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-ERROR-BODY",
+      "text": "In Operator UX, validate status, content type and schema; map errors to user-meaningful messages; log the raw response.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-OFFLINE",
+      "text": "In Operator UX, detect unreachability, show an offline state, serve cached data marked as cached, and retry with backoff.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-PARTIAL",
+      "text": "In Operator UX, verify length or checksum or end-of-stream marker, discard or resume partial data, and show the interruption.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NET-RATE-LIMIT",
+      "text": "In Operator UX, respect Retry-After, queue and back off, surface 'rate limited, retrying in N s', and apply limits to inbound traffic.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NOT-DELIVERY-FAIL",
+      "text": "In Operator UX, retry with backoff, track bounces and suppress invalid addresses, and show delivery status.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-OBS-CORRELATION",
+      "text": "In Operator UX, generate or propagate a trace id per request and include it in logs and error messages.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-SCOPE",
+      "text": "In Operator UX, apply authorization filters inside the search query and to counts and suggestions.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SYNC-OFFLINE-QUEUE",
+      "text": "In Operator UX, queue changes locally with ids, replay idempotently in order, and surface rejected changes.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-AI-COST-LATENCY",
+      "text": "In Performance and consistency, track tokens and cost per call, cache where valid, back off on throttling, and abstract the model id for replacement.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-COLL-PAGE-DRIFT",
+      "text": "In Performance and consistency, use cursor (keyset) pagination on a stable sort key instead of offsets.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-COLL-PARTIAL",
+      "text": "In Performance and consistency, render loaded items, show a 'n sources failed' banner with retry, and mark totals as partial.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-CONC-BACKPRESSURE",
+      "text": "In Performance and consistency, bound queues, apply backpressure or reject with retry hints, and alarm on queue depth.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-CONC-STALE-RESPONSE",
+      "text": "In Performance and consistency, tag requests with a sequence number or cancel superseded requests (AbortController) and ignore stale results.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-DEP-MIXED-VERSIONS",
+      "text": "In Performance and consistency, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-CONTRACT",
+      "text": "In Performance and consistency, version the API, follow tolerant-reader rules, run contract tests, and publish deprecation windows.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-ERROR-BODY",
+      "text": "In Performance and consistency, validate status, content type and schema; map errors to user-meaningful messages; log the raw response.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-OFFLINE",
+      "text": "In Performance and consistency, detect unreachability, show an offline state, serve cached data marked as cached, and retry with backoff.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-PARTIAL",
+      "text": "In Performance and consistency, verify length or checksum or end-of-stream marker, discard or resume partial data, and show the interruption.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NET-RATE-LIMIT",
+      "text": "In Performance and consistency, respect Retry-After, queue and back off, surface 'rate limited, retrying in N s', and apply limits to inbound traffic.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-NOT-DELIVERY-FAIL",
+      "text": "In Performance and consistency, retry with backoff, track bounces and suppress invalid addresses, and show delivery status.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-OBS-CORRELATION",
+      "text": "In Performance and consistency, generate or propagate a trace id per request and include it in logs and error messages.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "performance-and-consistency::C-SYNC-OFFLINE-QUEUE",
+      "text": "In Performance and consistency, queue changes locally with ids, replay idempotently in order, and surface rejected changes.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-AI-COST-LATENCY",
+      "text": "In Persistence, track tokens and cost per call, cache where valid, back off on throttling, and abstract the model id for replacement.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-COLL-PAGE-DRIFT",
+      "text": "In Persistence, use cursor (keyset) pagination on a stable sort key instead of offsets.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-COLL-PARTIAL",
+      "text": "In Persistence, render loaded items, show a 'n sources failed' banner with retry, and mark totals as partial.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-CONC-BACKPRESSURE",
+      "text": "In Persistence, bound queues, apply backpressure or reject with retry hints, and alarm on queue depth.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-CONC-STALE-RESPONSE",
+      "text": "In Persistence, tag requests with a sequence number or cancel superseded requests (AbortController) and ignore stale results.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DEP-MIXED-VERSIONS",
+      "text": "In Persistence, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-MONEY-REPRESENTATION",
+      "text": "In Persistence, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-CONTRACT",
+      "text": "In Persistence, version the API, follow tolerant-reader rules, run contract tests, and publish deprecation windows.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-ERROR-BODY",
+      "text": "In Persistence, validate status, content type and schema; map errors to user-meaningful messages; log the raw response.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-OFFLINE",
+      "text": "In Persistence, detect unreachability, show an offline state, serve cached data marked as cached, and retry with backoff.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-PARTIAL",
+      "text": "In Persistence, verify length or checksum or end-of-stream marker, discard or resume partial data, and show the interruption.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NET-RATE-LIMIT",
+      "text": "In Persistence, respect Retry-After, queue and back off, surface 'rate limited, retrying in N s', and apply limits to inbound traffic.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NOT-DELIVERY-FAIL",
+      "text": "In Persistence, retry with backoff, track bounces and suppress invalid addresses, and show delivery status.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-OBS-CORRELATION",
+      "text": "In Persistence, generate or propagate a trace id per request and include it in logs and error messages.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SYNC-OFFLINE-QUEUE",
+      "text": "In Persistence, queue changes locally with ids, replay idempotently in order, and surface rejected changes.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AI-DATA-LEAK",
+      "text": "In Security, classify and redact inputs, use providers with suitable data terms, isolate per-user context, and filter outputs.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AI-INJECTION",
+      "text": "In Security, separate instructions from data, limit tool permissions, require confirmation for consequential actions, and test with injection payloads.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-BRUTE",
+      "text": "In Security, apply rate limits with progressive delays, MFA, and breached-password checks; alert on spikes.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-RECOVERY",
+      "text": "In Security, provide verified reset flows, a documented break-glass procedure, and audit every recovery.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-ROLE-CHANGE",
+      "text": "In Security, keep access tokens short-lived, check permissions server-side per request, and revoke sessions on role change.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-TENANT",
+      "text": "In Security, carry tenant context on every request, enforce it in the data layer, scope cache keys by tenant, and run cross-tenant tests.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-ID-ENUMERABLE",
+      "text": "In Security, check authorization on every object access and prefer unguessable ids for externally visible references.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-INTG-TRUST",
+      "text": "In Security, apply least-privilege scopes, sandbox untrusted code, validate integration data, and show granted permissions.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-MONEY-REPRESENTATION",
+      "text": "In Security, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NET-TLS",
+      "text": "In Security, refuse the connection, explain the cause, and support configuring a custom CA bundle.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NOT-LEAK",
+      "text": "In Security, send minimal content with a link to view details after authentication.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-OBS-AUDIT",
+      "text": "In Security, write audit events to an append-only store with integrity protection and restricted access.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-OBS-SENSITIVE-LOGS",
+      "text": "In Security, redact by field allowlist, scrub known secret patterns, and review log statements that dump objects.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-EXPOSURE",
+      "text": "In Security, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SRCH-SCOPE",
+      "text": "In Security, apply authorization filters inside the search query and to counts and suggestions.",
+      "score": 0.25,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-UNSAVED",
+      "text": "In Security, warn on navigation with unsaved changes, autosave drafts locally, and restore after login.",
+      "score": 0.2333,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-CACHE-STALE",
+      "text": "In Persistence, set TTLs per data type, invalidate on write, and label cached values with their age.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-CONSTRAINT",
+      "text": "In Persistence, run a pre-check report, clean or quarantine violators, then enforce.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-DB-GROWTH",
+      "text": "In Persistence, define retention per data type, archive or purge on a schedule, index for the volume, and test with large datasets.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-ID-DANGLING",
+      "text": "In Persistence, show 'deleted item' or 'unknown' with the original id, keep history, and offer cleanup.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SENS-RESIDENCY",
+      "text": "In Persistence, pin storage and processing regions, list sub-processors, and block cross-region replication where restricted.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SRCH-STALE-INDEX",
+      "text": "In Persistence, bound index lag, filter results against the source on display, and reindex on failure.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-SYNC-SOURCE-OF-TRUTH",
+      "text": "In Persistence, declare the source of truth per data item, rebuild derived copies from it, and run a drift check.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-A11Y-ERRORS",
+      "text": "In Security, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-A11Y-KEYBOARD",
+      "text": "In Security, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-REAL-VALUES",
+      "text": "In Security, use permissive, standards-based validation (E.164, RFC 5322 basics) and avoid country-specific patterns unless the scope is one country.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-TXT-NAMES",
+      "text": "In Security, store names as one free-text field plus optional parts, never validate against a Latin-only pattern, and never auto-capitalize.",
+      "score": 0.2,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-QUALITY",
+      "text": "In the intent, pick the top quality attributes with measurable targets and record trade-offs.",
+      "score": 0.1867,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-RISKS",
+      "text": "In the intent, rank assumptions by risk and plan a cheap early test for the top ones.",
+      "score": 0.1867,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-SILENT-FAIL",
+      "text": "In Observability, log at warn/error with context for every handled failure, count skips and fallbacks as metrics, and alarm on rates.",
+      "score": 0.1867,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-OBJECT",
+      "text": "In Security, centralize authorization in a policy layer applied to every handler and add tests that try another user's objects.",
+      "score": 0.175,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-PROTECT",
+      "text": "In Security, use TLS everywhere, encrypt storage with managed keys, and restrict and audit access.",
+      "score": 0.175,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-ALT",
+      "text": "In Observability, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-CONTRAST",
+      "text": "In Observability, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-KEYBOARD",
+      "text": "In Observability, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-MOTION",
+      "text": "In Observability, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-REFLOW",
+      "text": "In Observability, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-A11Y-SR",
+      "text": "In Observability, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-CONC-MULTI-SESSION",
+      "text": "In Observability, broadcast changes (storage events, server push) or version-check writes, and refresh stale views.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-CONC-STALE-RESPONSE",
+      "text": "In Observability, tag requests with a sequence number or cancel superseded requests (AbortController) and ignore stale results.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-DEP-FIRST-RUN",
+      "text": "In Observability, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-L10N-RTL",
+      "text": "In Observability, use logical CSS properties, set dir per locale, and isolate embedded LTR runs.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-MONEY-OVERRUN",
+      "text": "In Observability, warn at thresholds (e.g. 50/80/100 percent), define hard vs soft limits, and show remaining headroom.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-DELIVERY-FAIL",
+      "text": "In Observability, retry with backoff, track bounces and suppress invalid addresses, and show delivery status.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-PREFERENCES",
+      "text": "In Observability, store preferences per type and channel, check before send, and include one-click unsubscribe.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-STORM",
+      "text": "In Observability, group related events, rate-limit per recipient, and offer digests and severity thresholds.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-SENS-CLIENT-RESIDUE",
+      "text": "In Observability, avoid persisting sensitive data client-side, encrypt what must persist, and clear storage and temp files on sign-out.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-CONSISTENCY",
+      "text": "In Observability, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-ERROR",
+      "text": "In Observability, show a scoped error with the cause, a retry button and a technical detail toggle; never a raw stack trace.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-STALE",
+      "text": "In Observability, show 'updated N ago', mark stale data after a threshold, and indicate failed refreshes.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-INTENT-BUDGET",
+      "text": "In Operator UX, state a monthly run-cost ceiling and a build budget, and wire alerts to them.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-L10N-CASE",
+      "text": "In Operator UX, use invariant-locale case folding for ids and keys; use the user's locale only for display and sorting.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-CURRENCY",
+      "text": "In Operator UX, carry currency with every amount, convert explicitly with a dated rate, and reject or flag currency-less amounts.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-ESTIMATE",
+      "text": "In Operator UX, label estimates, link to the method and assumptions, and show the authoritative source where available.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-OVERRUN",
+      "text": "In Operator UX, warn at thresholds (e.g. 50/80/100 percent), define hard vs soft limits, and show remaining headroom.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-PERIOD",
+      "text": "In Operator UX, use the billing source's period definition, document proration, and test usage near period edges.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-RATE-CHANGE",
+      "text": "In Operator UX, version rate tables with effective dates and store the rate id used on each computed amount.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-MONEY-UNKNOWN-RATE",
+      "text": "In Operator UX, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NUM-PRECISION",
+      "text": "In Operator UX, aggregate on unrounded (or integer minor-unit) values, round once for display, and allocate rounding remainders or label them.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-NUM-UNKNOWN-VS-ZERO",
+      "text": "In Operator UX, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-BROAD",
+      "text": "In Operator UX, require minimum query length where needed, cap results, paginate, and set query timeouts.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-SPECIAL",
+      "text": "In Operator UX, escape metacharacters, normalize case and diacritics for matching, cap query length, and test such queries.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-STALE-INDEX",
+      "text": "In Operator UX, bound index lag, filter results against the source on display, and reindex on failure.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-COLL-GROUP-SUM",
+      "text": "In Persistence, assign each item to exactly one primary group plus an 'other' group, or label views where items can count in several groups.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-L10N-FORMAT",
+      "text": "In Persistence, format with Intl APIs from canonical values and parse input with locale-aware parsers.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-MONEY-UNKNOWN-RATE",
+      "text": "In Persistence, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-BOUNDARY",
+      "text": "In Persistence, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-NONNUMERIC",
+      "text": "In Persistence, parse strictly, keep an explicit unknown state, and count rejected values.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-PRECISION",
+      "text": "In Persistence, aggregate on unrounded (or integer minor-unit) values, round once for display, and allocate rounding remainders or label them.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-UNITS",
+      "text": "In Persistence, name units in field names or types, convert at the boundary into one canonical unit, and show units next to every number.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-UNKNOWN-VS-ZERO",
+      "text": "In Persistence, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-ZERO",
+      "text": "In Persistence, guard every division, display 'n/a' with an explanation, and exclude it from further aggregation.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-UI-CONSISTENCY",
+      "text": "In Persistence, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-DEPROVISION",
+      "text": "In Security, revoke credentials on deactivation, reassign ownership, and keep audit references by immutable id.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-EXPIRED",
+      "text": "In Security, refresh tokens before expiry, catch 401s, re-authenticate, and replay or restore the pending action.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-AUTH-FORBIDDEN",
+      "text": "In Security, return a clear 'no access' state with who to ask; use 404 instead of 403 when existence itself is sensitive.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-OLD-VERSION",
+      "text": "In Security, version the config format, migrate on load with a backup, and warn about removed options.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-PARITY",
+      "text": "In Security, keep environment differences in config only, list them, and run CI against production-like settings.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-PRECEDENCE",
+      "text": "In Security, document precedence, and provide a 'show effective config' view with the source of each value.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-COLL-GROUP-SUM",
+      "text": "In Security, assign each item to exactly one primary group plus an 'other' group, or label views where items can count in several groups.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CONC-MULTI-SESSION",
+      "text": "In Security, broadcast changes (storage events, server push) or version-check writes, and refresh stale views.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-INTENT-DATA",
+      "text": "In Security, write a short data statement: owner, location, retention, sync model, export/exit.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-INTG-CREDS",
+      "text": "In Security, detect auth failures distinctly, mark the connection as needing reconnect, and pause dependent jobs.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-L10N-FORMAT",
+      "text": "In Security, format with Intl APIs from canonical values and parse input with locale-aware parsers.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-MONEY-UNKNOWN-RATE",
+      "text": "In Security, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-BOUNDARY",
+      "text": "In Security, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-NONNUMERIC",
+      "text": "In Security, parse strictly, keep an explicit unknown state, and count rejected values.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-PRECISION",
+      "text": "In Security, aggregate on unrounded (or integer minor-unit) values, round once for display, and allocate rounding remainders or label them.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-UNITS",
+      "text": "In Security, name units in field names or types, convert at the boundary into one canonical unit, and show units next to every number.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-UNKNOWN-VS-ZERO",
+      "text": "In Security, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-ZERO",
+      "text": "In Security, guard every division, display 'n/a' with an explanation, and exclude it from further aggregation.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-OBS-CONSENT",
+      "text": "In Security, document collected events, default to off where consent is required, and honour opt-out everywhere.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-CLIENT-RESIDUE",
+      "text": "In Security, avoid persisting sensitive data client-side, encrypt what must persist, and clear storage and temp files on sign-out.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-MINIMIZE",
+      "text": "In Security, list each data element with purpose and retention, drop unneeded fields, and automate deletion.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-RESIDENCY",
+      "text": "In Security, pin storage and processing regions, list sub-processors, and block cross-region replication where restricted.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-SENS-RIGHTS",
+      "text": "In Security, index personal data by subject id, provide export and delete jobs, and document how backups and logs are handled.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-TIME-DEADLINE",
+      "text": "In Security, compare against server time, define '>=' semantics at the edge, and warn ahead of hard deadlines.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-UI-CONSISTENCY",
+      "text": "In Security, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "score": 0.1667,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-VALIDATION",
+      "text": "In Security, validate inline and on submit, show field-level messages, preserve values, and focus the first error.",
+      "score": 0.14,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-ALTERNATIVES",
+      "text": "In the intent, list current alternatives and the specific advantage over each.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-CONSISTENCY",
+      "text": "In the intent, cross-check scope against budget, timeline and platforms, and note deliberate departures from conventions.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-DECISION",
+      "text": "In the intent, name the decision owner and approvers for scope, design and release.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-TEAM",
+      "text": "In the intent, record team size, skills and owner, and prefer technologies the team can operate.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "intent::C-INTENT-TIMELINE",
+      "text": "In the intent, list milestones, mark hard dates, and pre-agree the cut order.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-OBS-VOLUME",
+      "text": "In Observability, set log levels and sampling, rotate and expire logs, and monitor ingestion volume.",
+      "score": 0.1333,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-INVALID",
+      "text": "In Security, validate against a schema, reject unknown keys with a 'did you mean' hint, and fall back only where safe.",
+      "score": 0.1167,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-MISSING",
+      "text": "In Security, define defaults centrally, validate required settings at startup, and name the missing key and where to set it.",
+      "score": 0.1167,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-DEFAULTS",
+      "text": "In Security, mark required fields, choose least-surprise and least-privilege defaults, and leave consequential choices unselected.",
+      "score": 0.1,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-FORM-PASTE",
+      "text": "In Security, trim and normalize on input for structured fields (ids, emails, numbers); keep free text as typed.",
+      "score": 0.1,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-TXT-EMPTY",
+      "text": "In Security, trim for validation, store the original, and display a muted placeholder such as 'Untitled' when empty.",
+      "score": 0.1,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-COLL-EMPTY",
+      "text": "In Observability, render a specific empty state per cause with one call to action; never a blank area or a spinner.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-L10N-EXPANSION",
+      "text": "In Observability, avoid fixed widths, test with pseudo-localization that expands strings, and allow wrapping.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-DUPLICATE",
+      "text": "In Observability, dedupe on (event id, recipient, channel) before sending.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-NOT-STALE",
+      "text": "In Observability, resolve links at open time, show the current state, and retract or update notifications when possible.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-SRCH-FILTER-STATE",
+      "text": "In Observability, show filter chips with remove and clear-all, count matches per option, and persist filters in the URL.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-TIME-RELATIVE",
+      "text": "In Observability, re-render relative times on a timer, recompute 'today' at midnight, and show the absolute timestamp on hover.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-TXT-LONG",
+      "text": "In Observability, set a documented maximum, wrap or ellipsize with the full value available on demand, and use word-break for unbroken strings.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-TXT-TRUNCATE",
+      "text": "In Observability, use middle-ellipsis for paths and ids, expose the full text via tooltip and accessible name, and never truncate mid-grapheme.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-EMPTY",
+      "text": "In Observability, design an empty state with a one-line reason and a primary action.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-FEEDBACK",
+      "text": "In Observability, show immediate pressed or pending state, then a success or failure message.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-LOADING",
+      "text": "In Observability, show skeletons or spinners scoped to the loading region, progress for long operations, and a cancel option.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-NAV-STATE",
+      "text": "In Observability, encode view state in the URL or persisted state and restore it on load.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-OVERFLOW",
+      "text": "In Observability, use flexible layouts with wrapping, scroll containers for wide tables, and test with extreme content.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "observability::C-UI-THEME",
+      "text": "In Observability, use theme tokens, test both themes, and pair color with icons or text.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-COLL-ORDER",
+      "text": "In Operator UX, sort by the primary key then a unique id; document the default order.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-OBS-VOLUME",
+      "text": "In Operator UX, set log levels and sampling, rotate and expire logs, and monitor ingestion volume.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-FILTER-STATE",
+      "text": "In Operator UX, show filter chips with remove and clear-all, count matches per option, and persist filters in the URL.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-NONE",
+      "text": "In Operator UX, show 'no results for X with filters Y', a clear-filters action and suggestions; show errors separately.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "operator-ux::C-SRCH-SORT",
+      "text": "In Operator UX, use locale-aware collation with numeric option, put nulls last, and add a stable tiebreaker.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "persistence::C-NUM-DISPLAY",
+      "text": "In Persistence, use a locale-aware number formatter with compact notation for large values and significant-figure rules for small ones.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-LIVE-CHANGE",
+      "text": "In Security, reload atomically on change or mark 'restart required'.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-CFG-SCOPE",
+      "text": "In Security, label scope on each setting and store scopes separately.",
+      "score": 0.0833,
+      "flagged": false
+    },
+    {
+      "cell": "security::C-NUM-DISPLAY",
+      "text": "In Security, use a locale-aware number formatter with compact notation for large values and significant-figure rules for small ones.",
+      "score": 0.0833,
+      "flagged": false
+    }
+  ],
+  "assumed": 0,
+  "totals": {
+    "cells": 258,
+    "ask": 2,
+    "propose": 256,
+    "assume": 0,
+    "questions": 2
+  }
+}

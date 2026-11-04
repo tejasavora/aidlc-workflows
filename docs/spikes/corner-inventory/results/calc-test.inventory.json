@@ -1,0 +1,5102 @@
+{
+  "version": "corners-inventory/1",
+  "input": "calc-test",
+  "registryVersion": "corners-registry/1",
+  "configVersion": "corners-config/1",
+  "extractor": "structural/1",
+  "judge": "none",
+  "components": [
+    {
+      "id": "intent",
+      "name": "the intent",
+      "kind": "intent",
+      "text": "(489 chars)",
+      "source": "calc-test-project-description.json"
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i",
+      "name": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "kind": "component",
+      "text": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "source": "calc-test-project-description.json:clause:1"
+    },
+    {
+      "id": "constants-e",
+      "name": "constants (π, e)",
+      "kind": "component",
+      "text": "constants (π, e)",
+      "source": "calc-test-project-description.json:clause:2"
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a",
+      "name": "full expression input with operator precedence and parentheses",
+      "kind": "component",
+      "text": "full expression input with operator precedence and parentheses",
+      "source": "calc-test-project-description.json:clause:3"
+    },
+    {
+      "id": "persistent-searchable-history",
+      "name": "persistent searchable history",
+      "kind": "component",
+      "text": "persistent searchable history",
+      "source": "calc-test-project-description.json:clause:4"
+    },
+    {
+      "id": "memory-functions-m-m-mr-mc-ms",
+      "name": "memory functions (M+, M−, MR, MC, MS)",
+      "kind": "component",
+      "text": "memory functions (M+, M−, MR, MC, MS)",
+      "source": "calc-test-project-description.json:clause:5"
+    },
+    {
+      "id": "selectable-angle-mode-degrees-radians-gradians",
+      "name": "selectable angle mode (degrees/radians/gradians)",
+      "kind": "component",
+      "text": "selectable angle mode (degrees/radians/gradians)",
+      "source": "calc-test-project-description.json:clause:6"
+    },
+    {
+      "id": "decimal-safe-precision",
+      "name": "decimal-safe precision",
+      "kind": "component",
+      "text": "decimal-safe precision",
+      "source": "calc-test-project-description.json:clause:7"
+    },
+    {
+      "id": "customizable-themes",
+      "name": "customizable themes",
+      "kind": "component",
+      "text": "customizable themes",
+      "source": "calc-test-project-description.json:clause:8"
+    },
+    {
+      "id": "a-settings-screen",
+      "name": "a settings screen",
+      "kind": "component",
+      "text": "a settings screen",
+      "source": "calc-test-project-description.json:clause:9"
+    },
+    {
+      "id": "wcag-2",
+      "name": "WCAG 2",
+      "kind": "component",
+      "text": "WCAG 2",
+      "source": "calc-test-project-description.json:clause:10"
+    },
+    {
+      "id": "1-aa-accessible",
+      "name": "1 AA accessible",
+      "kind": "component",
+      "text": "1 AA accessible",
+      "source": "calc-test-project-description.json:clause:11"
+    },
+    {
+      "id": "unit-tested-calculation-engine",
+      "name": "unit-tested calculation engine",
+      "kind": "component",
+      "text": "unit-tested calculation engine",
+      "source": "calc-test-project-description.json:clause:12"
+    }
+  ],
+  "cells": [
+    {
+      "id": "intent::C-INTENT-ALTERNATIVES",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-ALTERNATIVES",
+      "conditionName": "Existing alternatives and differentiation",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent names how users solve the problem today without the intent and why they would switch.",
+      "question": "What do users do today instead of the intent, and why is the intent better enough to switch?",
+      "proposal": "In the intent, list current alternatives and the specific advantage over each.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.3333,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5083,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-BUDGET",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-BUDGET",
+      "conditionName": "Budget and cost ceiling",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent gives a build budget and a running-cost ceiling for the intent, with who is alerted when it is approached.",
+      "question": "How much may the intent cost to build and to run per month?",
+      "proposal": "In the intent, state a monthly run-cost ceiling and a build budget, and wire alerts to them.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-COMPLIANCE",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-COMPLIANCE",
+      "conditionName": "Compliance regime",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states which legal and compliance regimes apply to the intent (privacy, accessibility, financial, industry, export) or explicitly that none do.",
+      "question": "Which regulations or standards must the intent meet, and who confirmed that?",
+      "proposal": "In the intent, list applicable regimes with an owner, or record 'none applicable' with the reasoning.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "ISO29148",
+          "GDPR",
+          "WCAG",
+          "ASVS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 0.15,
+        "novelty": 0.5,
+        "blastRadius": 1,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.4775,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [
+          "wcag"
+        ],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-CONSISTENCY",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-CONSISTENCY",
+      "conditionName": "Claims consistent with the product's own promises",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "Every statement in the intent about the intent is consistent with the others (users, scope, platforms, budget, timeline) and with comparable products users already know, or the difference is deliberate and stated.",
+      "question": "Do any parts of the intent for the intent contradict each other, or contradict what users expect from similar products?",
+      "proposal": "In the intent, cross-check scope against budget, timeline and platforms, and note deliberate departures from conventions.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "HICCUPPS",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.3333,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5083,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-DATA",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-DATA",
+      "conditionName": "Data ownership, retention and sync",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states who owns the data the intent handles, where it lives, how long it is kept, whether it syncs across devices or users, and how a user leaves with it.",
+      "question": "Whose data does the intent handle, where is it stored, how long is it kept, and can users take it with them?",
+      "proposal": "In the intent, write a short data statement: owner, location, retention, sync model, export/exit.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "GDPR",
+          "TWELVE",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-DECISION",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-DECISION",
+      "conditionName": "Decision authority",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent names who decides scope, trade-offs and acceptance for the intent, and how disagreements are resolved.",
+      "question": "Who has the final say on what the intent includes and whether it is done?",
+      "proposal": "In the intent, name the decision owner and approvers for scope, design and release.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "ISO29148",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.3333,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5083,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-INTEGRATIONS",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-INTEGRATIONS",
+      "conditionName": "Integration constraints",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent lists the systems the intent must integrate with or must not depend on, with their access method, limits and ownership.",
+      "question": "What existing systems, data sources or tools must the intent work with, and on what terms?",
+      "proposal": "In the intent, list each integration with interface, credentials model, rate limits and owner.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "HTSM",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-OPERATE",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-OPERATE",
+      "conditionName": "Operating model and support",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states how the intent is operated after launch: who supports users, who is on call, the expected availability, and how incidents are handled.",
+      "question": "After launch, who keeps the intent running and answers users when it breaks?",
+      "proposal": "In the intent, name an owner, a support channel, an availability target and an incident process.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "WAF",
+          "SRE"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-PLATFORM",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-PLATFORM",
+      "conditionName": "Platform targets",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent names the platforms the intent must run on (OS, browsers, devices, runtimes, cloud/region, offline or online) and which are explicitly unsupported.",
+      "question": "On which operating systems, browsers, devices or environments must the intent run?",
+      "proposal": "In the intent, publish a support matrix as part of the intent.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "HTSM",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-PROBLEM",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-PROBLEM",
+      "conditionName": "Problem and desired outcome",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states the problem the intent exists to solve and the observable outcome for users when it is solved, independent of the chosen solution.",
+      "question": "What problem does the intent solve, and what will be different for users when it works?",
+      "proposal": "In the intent, write one sentence for the problem and one for the outcome, and check every feature traces to them.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-QUALITY",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-QUALITY",
+      "conditionName": "Quality targets",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states the quality targets that matter for the intent (performance, availability, security, usability, maintainability) with numbers where possible, and which are deliberately relaxed.",
+      "question": "How fast, available, secure and usable must the intent be, and which qualities matter least?",
+      "proposal": "In the intent, pick the top quality attributes with measurable targets and record trade-offs.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "ISO25010",
+          "ISO29148",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-RISKS",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-RISKS",
+      "conditionName": "Riskiest assumptions",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent lists the riskiest assumptions behind the intent and how each will be tested early.",
+      "question": "Which assumption, if wrong, would make the intent fail, and how will it be checked first?",
+      "proposal": "In the intent, rank assumptions by risk and plan a cheap early test for the top ones.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-ROLLOUT",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-ROLLOUT",
+      "conditionName": "Rollout and release slicing",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent defines the first usable slice of the intent, who gets it first, and how later slices are released and rolled back.",
+      "question": "What is the smallest version of the intent worth releasing, and to whom first?",
+      "proposal": "In the intent, define an MVP slice, a pilot group, and a staged rollout with rollback criteria.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-SCOPE",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-SCOPE",
+      "conditionName": "Scope boundary and non-goals",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent lists what is in scope and explicitly what is out of scope for the intent, so unstated features are not assumed.",
+      "question": "What will the intent deliberately not do?",
+      "proposal": "In the intent, write an explicit non-goals list and revisit it at each release.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "ISO29148",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-SUCCESS",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-SUCCESS",
+      "conditionName": "Measurable success criteria",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent defines measurable success criteria for the intent (metric, baseline, target, date) that a reviewer could check.",
+      "question": "How will anyone know the intent succeeded, in numbers?",
+      "proposal": "In the intent, pick 1-3 metrics with baseline and target, and say how they are measured.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-TEAM",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-TEAM",
+      "conditionName": "Team size, skills and ownership",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states who builds and maintains the intent, their size and skills, so design choices match the team that must operate them.",
+      "question": "Who will build and maintain the intent, and what technologies are they comfortable with?",
+      "proposal": "In the intent, record team size, skills and owner, and prefer technologies the team can operate.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "HTSM",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.3333,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5083,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-TIMELINE",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-TIMELINE",
+      "conditionName": "Timeline and fixed dates",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent states the timeline for the intent, which dates are fixed by external events, and what gets cut if time runs short.",
+      "question": "When must the intent be usable, and what is negotiable if the date is at risk?",
+      "proposal": "In the intent, list milestones, mark hard dates, and pre-agree the cut order.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "HTSM",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.3333,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5083,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "intent::C-INTENT-USERS",
+      "component": "intent",
+      "componentName": "the intent",
+      "condition": "C-INTENT-USERS",
+      "conditionName": "Target users and their context",
+      "kind": "framing",
+      "surfaces": [
+        "S-INTENT"
+      ],
+      "mustBeTrue": "The intent names who the intent is for (and who it is not for), their skill level, environment and frequency of use.",
+      "question": "Who exactly uses the intent, how often, with what skills and on what devices?",
+      "proposal": "In the intent, list primary and secondary users with context, and name excluded users.",
+      "source": {
+        "component": "calc-test-project-description.json",
+        "registry": [
+          "LEANCANVAS",
+          "HTSM",
+          "ISO29148"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-INTENT:(intent)"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-AI-MODEL-CHANGE",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-AI-MODEL-CHANGE",
+      "conditionName": "Model or prompt changes alter behaviour",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic pins the model version and versions its prompts, and any change to either is evaluated against the eval set before release.",
+      "question": "What happens to A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic when the model provider updates the model or someone edits a prompt?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin model ids, store prompts in version control, and gate changes on eval results.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "OWASP-LLM",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-CFG-PARITY",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-CFG-PARITY",
+      "conditionName": "Dev, CI and prod configuration differ",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic runs from the same code in every environment, with differences confined to declared configuration, so behaviour proven in dev or CI holds in production.",
+      "question": "What differs about A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic between a developer machine, CI and production, and is that declared?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, keep environment differences in config only, list them, and run CI against production-like settings.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "TWELVE",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DB-MIGRATION",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DB-MIGRATION",
+      "conditionName": "Schema migration with existing data and mixed versions",
+      "kind": "state",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's schema changes apply to existing data without loss, are reversible or forward-fixable, and old and new code can both run against the store during rollout.",
+      "question": "How does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic change its stored data shape when real data already exists and old code is still running?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, use expand-then-contract migrations, backfill in batches, and test migrations on a copy of production-shaped data.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "TWELVE",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 1,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.675,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-FIRST-RUN",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-FIRST-RUN",
+      "conditionName": "Fresh install with nothing configured",
+      "kind": "state",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic works on a fresh install with no prior data, cache, configuration or directories, and guides the user to a first useful result.",
+      "question": "What does a brand-new user of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic see on first run with no data?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "HTSM",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-MIXED-VERSIONS",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-MIXED-VERSIONS",
+      "conditionName": "Old and new versions run at once",
+      "kind": "state",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "During rollout, caching or partial updates, different versions of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic and its clients coexist without errors.",
+      "question": "What happens while some users or servers run the old version of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic and others the new one?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, design for N and N-1 compatibility, version messages and assets, and roll out progressively.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "WAF",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-OS-DIFF",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-OS-DIFF",
+      "conditionName": "OS and architecture behaviour differences",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic behaves the same across supported OS and CPU architectures regarding shells, line endings, file locking, case sensitivity, permissions and native binaries.",
+      "question": "Has A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic been run on every supported OS and CPU architecture, including ARM?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, run CI on each target OS and architecture and avoid shell- or OS-specific assumptions.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "HTSM",
+          "FALSE-PATHS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 0.15,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.2942,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [
+          "cross-platform"
+        ],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-PARITY",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-PARITY",
+      "conditionName": "Works locally, fails in CI or production",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic builds and passes its tests from a clean checkout in CI with pinned toolchain versions, and the artifact deployed is the one that was tested.",
+      "question": "Can A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic be built and tested from a clean machine, and is the deployed artifact the tested one?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin toolchains and lockfiles, build once and promote the same artifact, and run tests in a clean environment.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "TWELVE",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RESOURCES",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-RESOURCES",
+      "conditionName": "Resource limits of the target environment",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic runs within the memory, CPU, disk, file-handle and time limits of its smallest supported target, and fails clearly when a limit is hit.",
+      "question": "What are the memory, CPU and time limits where A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic runs, and what happens at them?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, measure resource use under load, set limits explicitly, and surface out-of-memory or timeout causes.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "WAF",
+          "NYGARD",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-ROLLBACK",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-ROLLBACK",
+      "conditionName": "Rolling back a release",
+      "kind": "state",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic can be rolled back to the previous version quickly, and data written by the new version remains readable by the old one.",
+      "question": "If a release of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is bad, how is it rolled back and what happens to data it already wrote?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, keep releases backward compatible for one version, automate rollback, and separate schema changes from code releases.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "WAF",
+          "TWELVE"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 1,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.675,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-RUNTIME",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-RUNTIME",
+      "conditionName": "Unsupported runtime, OS or browser version",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic declares its supported runtime, OS, browser and device versions, checks them at install or startup, and gives a clear message on unsupported ones.",
+      "question": "Which runtime, OS and browser versions does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic support, and what happens on others?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, publish a support matrix, check versions at startup (engines field, feature detection), and test the matrix in CI.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "HTSM",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-SUPPLY-CHAIN",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-SUPPLY-CHAIN",
+      "conditionName": "Dependency vulnerable, unpinned or removed",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's dependencies are pinned, scanned for known vulnerabilities, from trusted sources, and the build still works if an upstream package version is withdrawn.",
+      "question": "What happens to A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic if a dependency has a CVE, is compromised, or disappears from the registry?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, pin with lockfiles, run dependency scanning, mirror or vendor critical packages, and produce an SBOM.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "OWASP-TOP10",
+          "ASVS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 1,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.675,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-DEP-UPGRADE",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-DEP-UPGRADE",
+      "conditionName": "Upgrade over existing install and data",
+      "kind": "state",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "Upgrading A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic preserves user data, settings and history, and a failed upgrade leaves the previous version usable.",
+      "question": "What happens to existing data and settings when A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic is upgraded, and if the upgrade fails?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, back up before migrating, migrate idempotently, and test upgrades from the last few versions.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "HTSM",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 1,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.675,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-FS-PLATFORM",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-FS-PLATFORM",
+      "conditionName": "Path conventions differ by OS",
+      "kind": "environment",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic behaves the same on every supported OS with respect to path separators, drive letters, home directory resolution, case sensitivity and line endings.",
+      "question": "What should A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic do when it runs on an OS whose path rules differ from the developer's machine?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, use platform path libraries, resolve home and config directories via the OS APIs, and run tests on each supported OS.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "FALSE-PATHS",
+          "TWELVE",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 0.15,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.2942,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [
+          "cross-platform"
+        ],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-PLATFORM",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-INTENT-PLATFORM",
+      "conditionName": "Platform targets",
+      "kind": "framing",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "The intent names the platforms A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic must run on (OS, browsers, devices, runtimes, cloud/region, offline or online) and which are explicitly unsupported.",
+      "question": "On which operating systems, browsers, devices or environments must A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic run?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, publish a support matrix as part of the intent.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "HTSM",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-INTENT-ROLLOUT",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-INTENT-ROLLOUT",
+      "conditionName": "Rollout and release slicing",
+      "kind": "framing",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "The intent defines the first usable slice of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, who gets it first, and how later slices are released and rolled back.",
+      "question": "What is the smallest version of A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic worth releasing, and to whom first?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, define an MVP slice, a pilot group, and a staged rollout with rollback criteria.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "LEANCANVAS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-cross-platform-scientific-calculator-app-web-i::C-OBS-HEALTH",
+      "component": "a-cross-platform-scientific-calculator-app-web-i",
+      "componentName": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic",
+      "condition": "C-OBS-HEALTH",
+      "conditionName": "Health checks that lie",
+      "kind": "quality",
+      "surfaces": [
+        "S-DEPLOY"
+      ],
+      "mustBeTrue": "A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's health and readiness signals reflect whether it can actually do its job (dependencies reachable, queues draining), not just that the process is running.",
+      "question": "What does A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic's health check verify, and could it report healthy while users see failures?",
+      "proposal": "In A cross-platform scientific calculator app (web, iOS, Android) with standard arithmetic, separate liveness from readiness, include critical dependency checks in readiness, and alarm on user-facing SLIs.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:1",
+        "registry": [
+          "NYGARD",
+          "SRE",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.6667,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5917,
+      "evidence": {
+        "surfaceHits": [
+          "S-DEPLOY:platform",
+          "S-DEPLOY:ios",
+          "S-DEPLOY:android",
+          "S-DEPLOY:cross-platform"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-A11Y-ERRORS",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-A11Y-ERRORS",
+      "conditionName": "Errors identified and described accessibly",
+      "kind": "quality",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "Input errors in full expression input with operator precedence and parentheses are identified in text, programmatically associated with their fields, and announced, with a suggestion for correction.",
+      "question": "How does an assistive-technology user of full expression input with operator precedence and parentheses learn that a field is wrong and how to fix it?",
+      "proposal": "In full expression input with operator precedence and parentheses, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-A11Y-KEYBOARD",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-A11Y-KEYBOARD",
+      "conditionName": "Keyboard-only operation",
+      "kind": "quality",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "Every function of full expression input with operator precedence and parentheses is operable by keyboard alone in a logical order, with a visible focus indicator and no keyboard traps.",
+      "question": "Can a keyboard-only user reach and operate everything in full expression input with operator precedence and parentheses, and always see where focus is?",
+      "proposal": "In full expression input with operator precedence and parentheses, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-DEFAULTS",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-DEFAULTS",
+      "conditionName": "Defaults and required/optional clarity",
+      "kind": "interaction",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses's fields show which are required, have safe defaults where one exists, and never pre-select a choice the user would not expect or that costs money or shares data.",
+      "question": "Which fields in full expression input with operator precedence and parentheses are required, what are their defaults, and are any defaults risky?",
+      "proposal": "In full expression input with operator precedence and parentheses, mark required fields, choose least-surprise and least-privilege defaults, and leave consequential choices unselected.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "NIELSEN",
+          "GDPR"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-DOUBLE-SUBMIT",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-DOUBLE-SUBMIT",
+      "conditionName": "Double click or repeated submit",
+      "kind": "interaction",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "Submitting the same action twice in full expression input with operator precedence and parentheses (double click, retry after slow response, browser back and resubmit) never creates duplicates or double effects.",
+      "question": "What happens if a user clicks full expression input with operator precedence and parentheses's submit button twice?",
+      "proposal": "In full expression input with operator precedence and parentheses, disable the control while pending and send an idempotency key with the request.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "HENDRICKSON",
+          "RFC9110"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5813,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-PASTE",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-PASTE",
+      "conditionName": "Pasted input with hidden whitespace or formatting",
+      "kind": "data",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses accepts pasted values that include leading/trailing whitespace, line breaks, non-breaking spaces, smart quotes or rich formatting and normalizes them where the field's meaning allows.",
+      "question": "What should full expression input with operator precedence and parentheses do when a user pastes a value with trailing spaces, newlines or smart quotes?",
+      "proposal": "In full expression input with operator precedence and parentheses, trim and normalize on input for structured fields (ids, emails, numbers); keep free text as typed.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-REAL-VALUES",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-REAL-VALUES",
+      "conditionName": "Real-world values that fail naive validation",
+      "kind": "data",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses's validation accepts all legitimate real-world values (addresses without a street number, international phone numbers, plus-addressed emails, postcodes with letters) and rejects only what is truly invalid.",
+      "question": "Would full expression input with operator precedence and parentheses reject a valid address, phone number or email in some country?",
+      "proposal": "In full expression input with operator precedence and parentheses, use permissive, standards-based validation (E.164, RFC 5322 basics) and avoid country-specific patterns unless the scope is one country.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "FALSE-ADDR",
+          "FALSE-NAMES",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-SERVER-TRUST",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-SERVER-TRUST",
+      "conditionName": "Client-side checks bypassed",
+      "kind": "data",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "Every rule full expression input with operator precedence and parentheses enforces in the client (required fields, limits, allowed values, permissions) is also enforced on the server or trusted side.",
+      "question": "What happens if a request to full expression input with operator precedence and parentheses is crafted directly, skipping the UI's checks?",
+      "proposal": "In full expression input with operator precedence and parentheses, share one validation schema between client and server, and enforce on the server always.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "ASVS",
+          "OWASP-TOP10"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5813,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-UNSAVED",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-UNSAVED",
+      "conditionName": "Unsaved input lost on navigation or timeout",
+      "kind": "interaction",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses never silently discards a user's unsaved input on navigation, refresh, session expiry or error; it warns, autosaves a draft, or restores it after re-authentication.",
+      "question": "What happens to what a user typed in full expression input with operator precedence and parentheses if they navigate away or their session expires?",
+      "proposal": "In full expression input with operator precedence and parentheses, warn on navigation with unsaved changes, autosave drafts locally, and restore after login.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "NIELSEN",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-FORM-VALIDATION",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-FORM-VALIDATION",
+      "conditionName": "Invalid input feedback",
+      "kind": "interaction",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "When input to full expression input with operator precedence and parentheses is invalid, full expression input with operator precedence and parentheses says which field, what is wrong and how to fix it, keeps everything the user entered, and moves focus to the first error.",
+      "question": "What does full expression input with operator precedence and parentheses do when a user submits invalid input?",
+      "proposal": "In full expression input with operator precedence and parentheses, validate inline and on submit, show field-level messages, preserve values, and focus the first error.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "NIELSEN",
+          "WCAG",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-TXT-EMPTY",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-TXT-EMPTY",
+      "conditionName": "Empty or whitespace-only text",
+      "kind": "data",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses treats empty, whitespace-only and missing text consistently, and never displays a blank where a placeholder or 'untitled' label is needed.",
+      "question": "What should full expression input with operator precedence and parentheses do when a name, title or description is empty or only spaces?",
+      "proposal": "In full expression input with operator precedence and parentheses, trim for validation, store the original, and display a muted placeholder such as 'Untitled' when empty.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-TXT-NAMES",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-TXT-NAMES",
+      "conditionName": "Names that break assumptions",
+      "kind": "data",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "full expression input with operator precedence and parentheses accepts and displays personal or entity names with apostrophes, hyphens, spaces, single words, very short or very long forms, non-Latin scripts and mixed case without rejecting, splitting or 'correcting' them.",
+      "question": "What should full expression input with operator precedence and parentheses do with a name like \"O'Brien\", '李', 'María-José de la Cruz' or a single-word name?",
+      "proposal": "In full expression input with operator precedence and parentheses, store names as one free-text field plus optional parts, never validate against a Latin-only pattern, and never auto-capitalize.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "FALSE-NAMES",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "full-expression-input-with-operator-precedence-a::C-UI-DESTRUCTIVE",
+      "component": "full-expression-input-with-operator-precedence-a",
+      "componentName": "full expression input with operator precedence and parentheses",
+      "condition": "C-UI-DESTRUCTIVE",
+      "conditionName": "Destructive action without confirmation or undo",
+      "kind": "interaction",
+      "surfaces": [
+        "S-FORM"
+      ],
+      "mustBeTrue": "Any action in full expression input with operator precedence and parentheses that deletes, overwrites or sends something irreversibly requires confirmation naming what will be affected, or offers undo.",
+      "question": "What protects a user of full expression input with operator precedence and parentheses from deleting or overwriting the wrong thing?",
+      "proposal": "In full expression input with operator precedence and parentheses, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:3",
+        "registry": [
+          "NIELSEN",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5813,
+      "evidence": {
+        "surfaceHits": [
+          "S-FORM:input"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-COLL-ORDER",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-COLL-ORDER",
+      "conditionName": "Unstable or undefined ordering",
+      "kind": "data",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "Every list persistent searchable history returns or shows has a defined order with a deterministic tiebreaker, so the same data always appears in the same order.",
+      "question": "In what order does persistent searchable history list items, and what happens when two items tie on the sort key?",
+      "proposal": "In persistent searchable history, sort by the primary key then a unique id; document the default order.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "HTSM",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-L10N-CASE",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-L10N-CASE",
+      "conditionName": "Locale-sensitive case mapping and collation",
+      "kind": "data",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "persistent searchable history uses locale-independent case folding for identifiers and locale-aware rules only for display, so e.g. the Turkish dotted/dotless i does not break matching or keys.",
+      "question": "Does persistent searchable history lowercase or compare identifiers in a way that changes under a Turkish or German locale?",
+      "proposal": "In persistent searchable history, use invariant-locale case folding for ids and keys; use the user's locale only for display and sorting.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "UNICODE",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-BROAD",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-BROAD",
+      "conditionName": "Very broad or expensive queries",
+      "kind": "quality",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "A very broad, empty or expensive query in persistent searchable history returns quickly with a bounded, paginated result and cannot be used to overload the system.",
+      "question": "What happens when someone searches persistent searchable history for a single letter or with no filter at all?",
+      "proposal": "In persistent searchable history, require minimum query length where needed, cap results, paginate, and set query timeouts.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "NYGARD",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-FILTER-STATE",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-FILTER-STATE",
+      "conditionName": "Filter combinations and visibility",
+      "kind": "interaction",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "Active filters in persistent searchable history are always visible and individually removable, combinations that exclude everything are explained, and the filter state persists or resets by a stated rule.",
+      "question": "Can a user of persistent searchable history always see which filters are applied and why the list is empty?",
+      "proposal": "In persistent searchable history, show filter chips with remove and clear-all, count matches per option, and persist filters in the URL.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "NIELSEN",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-NONE",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-NONE",
+      "conditionName": "No results",
+      "kind": "state",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "When a search or filter in persistent searchable history returns nothing, persistent searchable history says so, shows the active query and filters, and offers ways to broaden; it distinguishes 'no matches' from 'search failed'.",
+      "question": "What does persistent searchable history show when a search or filter matches nothing?",
+      "proposal": "In persistent searchable history, show 'no results for X with filters Y', a clear-filters action and suggestions; show errors separately.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "NIELSEN",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-SCOPE",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-SCOPE",
+      "conditionName": "Results include items the caller may not see",
+      "kind": "data",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "persistent searchable history's search results, counts, suggestions and snippets include only items the caller is authorized to see.",
+      "question": "Could persistent searchable history's search, autocomplete or result counts reveal items the user has no access to?",
+      "proposal": "In persistent searchable history, apply authorization filters inside the search query and to counts and suggestions.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "ASVS",
+          "OWASP-TOP10"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6813,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-SORT",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-SORT",
+      "conditionName": "Sorting with ties, nulls and locale collation",
+      "kind": "data",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "Sorting in persistent searchable history places missing values consistently, orders text by the user's locale collation and numbers numerically, and breaks ties deterministically.",
+      "question": "Where do blanks go when sorting in persistent searchable history, and does 'item10' sort after 'item9'?",
+      "proposal": "In persistent searchable history, use locale-aware collation with numeric option, put nulls last, and add a stable tiebreaker.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "HENDRICKSON",
+          "UNICODE"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-SPECIAL",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-SPECIAL",
+      "conditionName": "Special characters, case and diacritics in queries",
+      "kind": "data",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "persistent searchable history's search treats quotes, regex metacharacters, wildcards, slashes, very long queries, case and accents predictably and never errors or injects on them.",
+      "question": "What does persistent searchable history do with a query like 'C++', '\"foo', '.*' or 'café' vs 'cafe'?",
+      "proposal": "In persistent searchable history, escape metacharacters, normalize case and diacritics for matching, cap query length, and test such queries.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "HENDRICKSON",
+          "UNICODE"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "persistent-searchable-history::C-SRCH-STALE-INDEX",
+      "component": "persistent-searchable-history",
+      "componentName": "persistent searchable history",
+      "condition": "C-SRCH-STALE-INDEX",
+      "conditionName": "Search index lags data",
+      "kind": "state",
+      "surfaces": [
+        "S-SEARCH"
+      ],
+      "mustBeTrue": "When persistent searchable history's search index lags the source data, newly changed or deleted items are handled sensibly (deleted items not shown as live) and the lag is bounded and known.",
+      "question": "How long after a change does persistent searchable history's search reflect it, and can it show deleted items?",
+      "proposal": "In persistent searchable history, bound index lag, filter results against the source on display, and reindex on failure.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:4",
+        "registry": [
+          "HICCUPPS",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-SEARCH:searchable"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-COLL-GROUP-SUM",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-COLL-GROUP-SUM",
+      "conditionName": "Group totals and grand total disagree",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "In decimal-safe precision, the sum of group subtotals equals the grand total; items that fall in several groups or none are handled by a stated rule and visible.",
+      "question": "Do decimal-safe precision's per-group numbers add up to its overall number, and where do items in two or zero groups go?",
+      "proposal": "In decimal-safe precision, assign each item to exactly one primary group plus an 'other' group, or label views where items can count in several groups.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-L10N-FORMAT",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-L10N-FORMAT",
+      "conditionName": "Locale-specific dates, numbers and currency",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "decimal-safe precision displays dates, times, numbers and currency in the user's locale while storing and exchanging them in a locale-independent canonical form, and parses user input per locale.",
+      "question": "Does decimal-safe precision show and accept '1.234,5' and '31/12' correctly for users who write them that way?",
+      "proposal": "In decimal-safe precision, format with Intl APIs from canonical values and parse input with locale-aware parsers.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "UNICODE",
+          "RFC3339"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-MONEY-REPRESENTATION",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-MONEY-REPRESENTATION",
+      "conditionName": "Money in floating point",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "decimal-safe precision represents money as integer minor units or fixed-point decimals with a currency, and rounds only at defined points using a stated rule.",
+      "question": "How does decimal-safe precision store and round money amounts?",
+      "proposal": "In decimal-safe precision, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "GOLDBERG",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 0.15,
+        "novelty": 0.5,
+        "blastRadius": 0.75,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.415,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [
+          "decimal"
+        ],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-MONEY-UNKNOWN-RATE",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-MONEY-UNKNOWN-RATE",
+      "conditionName": "Usage with no known price",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When decimal-safe precision meets usage for an item with no known price (new product, new model, unknown SKU), it shows the cost as unknown and flags it instead of treating it as free or guessing silently.",
+      "question": "What should decimal-safe precision do with usage of something it has no price for?",
+      "proposal": "In decimal-safe precision, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HICCUPPS",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.65,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-BOUNDARY",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-BOUNDARY",
+      "conditionName": "Boundary, negative and overflowing values",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "decimal-safe precision behaves correctly at and just past every numeric boundary it relies on (0, 1, negative values, maximum sizes, integer overflow, inclusive vs exclusive limits).",
+      "question": "What should decimal-safe precision do with a value of -1, 0, exactly the limit, one past the limit, or a value larger than 2^53?",
+      "proposal": "In decimal-safe precision, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-DISPLAY",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-DISPLAY",
+      "conditionName": "Large, tiny and locale-formatted numbers",
+      "kind": "quality",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "decimal-safe precision formats numbers readably across magnitudes (1, 1,234, 1.2M, 0.0004) and in the user's locale conventions without changing their meaning.",
+      "question": "What should decimal-safe precision display for 0.00004, 12,345,678 or a value in a locale that uses ',' as the decimal separator?",
+      "proposal": "In decimal-safe precision, use a locale-aware number formatter with compact notation for large values and significant-figure rules for small ones.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.25,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4875,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-NONNUMERIC",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-NONNUMERIC",
+      "conditionName": "Non-numeric value where a number is expected",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When a number decimal-safe precision reads is null, empty, NaN, a string, or uses an unexpected format, decimal-safe precision treats it as unknown and reports it, never coercing it silently to 0.",
+      "question": "What should decimal-safe precision do when a numeric field arrives as null, '', 'N/A' or '1,234'?",
+      "proposal": "In decimal-safe precision, parse strictly, keep an explicit unknown state, and count rejected values.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-PRECISION",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-PRECISION",
+      "conditionName": "Rounding makes parts and totals disagree",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Totals decimal-safe precision shows equal the sum of the parts it shows, or the difference is explicitly labelled as rounding; floating-point artefacts such as 0.30000000000000004 never reach the user.",
+      "question": "What should decimal-safe precision do when rounded line items do not add up to the rounded total?",
+      "proposal": "In decimal-safe precision, aggregate on unrounded (or integer minor-unit) values, round once for display, and allocate rounding remainders or label them.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "GOLDBERG",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 0.15,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.2525,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [
+          "precision",
+          "decimal"
+        ],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-UNITS",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-UNITS",
+      "conditionName": "Implicit or mismatched units",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Every quantity decimal-safe precision stores, exchanges or displays carries an explicit unit, and conversions (ms vs s, bytes vs KiB vs KB, tokens vs characters, per-hour vs per-month) are done in one place.",
+      "question": "What should decimal-safe precision do when one source reports durations in seconds and another in milliseconds?",
+      "proposal": "In decimal-safe precision, name units in field names or types, convert at the boundary into one canonical unit, and show units next to every number.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HTSM",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-UNKNOWN-VS-ZERO",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-UNKNOWN-VS-ZERO",
+      "conditionName": "Unknown conflated with zero",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "decimal-safe precision keeps 'unknown', 'not applicable' and 'zero' as different states end to end, and never displays a missing value as 0.",
+      "question": "What should decimal-safe precision show when a value could not be determined, as opposed to being truly zero?",
+      "proposal": "In decimal-safe precision, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HICCUPPS",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-NUM-ZERO",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-NUM-ZERO",
+      "conditionName": "Zero and empty denominators",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When a ratio, average or percentage computed by decimal-safe precision has a zero or empty denominator, decimal-safe precision shows a defined value such as 'n/a' and never NaN, Infinity or a crash.",
+      "question": "What should decimal-safe precision show for an average or percentage when there are zero items?",
+      "proposal": "In decimal-safe precision, guard every division, display 'n/a' with an explanation, and exclude it from further aggregation.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HENDRICKSON",
+          "GOLDBERG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "decimal-safe-precision::C-UI-CONSISTENCY",
+      "component": "decimal-safe-precision",
+      "componentName": "decimal-safe precision",
+      "condition": "C-UI-CONSISTENCY",
+      "conditionName": "Same fact shown differently in two places",
+      "kind": "quality",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Wherever decimal-safe precision shows the same fact (a total, a status, a name) in more than one place, the values agree, use the same units and rounding, and update together.",
+      "question": "Does decimal-safe precision show any number or status in more than one place, and can they ever disagree?",
+      "proposal": "In decimal-safe precision, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:7",
+        "registry": [
+          "HICCUPPS",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:decimal",
+          "S-NUM:precision"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-ALT",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-ALT",
+      "conditionName": "Text alternatives for images and charts",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Every image, icon-only button and chart in a settings screen has a text alternative; charts also offer the underlying data in an accessible table or summary.",
+      "question": "How does a user who cannot see a settings screen's charts or icons get the same information?",
+      "proposal": "In a settings screen, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-CONTRAST",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-CONTRAST",
+      "conditionName": "Contrast and color-only meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Text and meaningful graphics in a settings screen meet WCAG contrast ratios (4.5:1 text, 3:1 large text and UI parts) and no information is conveyed by color alone.",
+      "question": "Does a settings screen meet contrast requirements, and is every color-coded meaning also given by text or shape?",
+      "proposal": "In a settings screen, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-KEYBOARD",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-KEYBOARD",
+      "conditionName": "Keyboard-only operation",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Every function of a settings screen is operable by keyboard alone in a logical order, with a visible focus indicator and no keyboard traps.",
+      "question": "Can a keyboard-only user reach and operate everything in a settings screen, and always see where focus is?",
+      "proposal": "In a settings screen, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-MOTION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-MOTION",
+      "conditionName": "Motion, flashing and time limits",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen respects reduced-motion preferences, never flashes more than three times per second, and lets users pause auto-updating content and extend time limits.",
+      "question": "Does a settings screen auto-animate, auto-refresh or time out in ways a user cannot control?",
+      "proposal": "In a settings screen, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-REFLOW",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-REFLOW",
+      "conditionName": "Zoom, text resize and reflow",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen remains usable at 200% text size and reflows without two-dimensional scrolling at a 320 CSS px width (400% zoom), except for content that requires it such as data tables.",
+      "question": "Does a settings screen still work when a user zooms to 400% or enlarges text?",
+      "proposal": "In a settings screen, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-A11Y-SR",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-A11Y-SR",
+      "conditionName": "Screen reader names, roles and live updates",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Every control and region in a settings screen exposes an accessible name, role and value, and dynamic changes (loading, errors, new data) are announced to screen readers.",
+      "question": "What does a screen reader user hear when using a settings screen, including when content updates?",
+      "proposal": "In a settings screen, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-INVALID",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-INVALID",
+      "conditionName": "Configuration value invalid",
+      "kind": "data",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "a settings screen validates every configuration value against a schema at load time and reports the key, the bad value and the expected form.",
+      "question": "What does a settings screen do with a setting that has a wrong type, out-of-range value or typo in its name?",
+      "proposal": "In a settings screen, validate against a schema, reject unknown keys with a 'did you mean' hint, and fall back only where safe.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-LIVE-CHANGE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-LIVE-CHANGE",
+      "conditionName": "Settings change while running",
+      "kind": "state",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "When a setting changes while a settings screen is running, a settings screen either applies it safely without restart or clearly says a restart is needed; it never runs with half-applied settings.",
+      "question": "Does a settings change take effect immediately in a settings screen, and is the user told if a restart is needed?",
+      "proposal": "In a settings screen, reload atomically on change or mark 'restart required'.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-MISSING",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-MISSING",
+      "conditionName": "Configuration absent",
+      "kind": "state",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "When configuration a settings screen needs is absent, a settings screen uses a documented default or fails at startup with a message naming the missing setting, never later with an obscure error.",
+      "question": "What does a settings screen do when a setting is not provided?",
+      "proposal": "In a settings screen, define defaults centrally, validate required settings at startup, and name the missing key and where to set it.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-OLD-VERSION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-OLD-VERSION",
+      "conditionName": "Old configuration format after upgrade",
+      "kind": "state",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "After an upgrade, a settings screen reads configuration written by earlier versions, migrates it or explains what changed, and never silently drops a user's settings.",
+      "question": "What happens to a user's existing settings file when a settings screen is upgraded and its format changes?",
+      "proposal": "In a settings screen, version the config format, migrate on load with a backup, and warn about removed options.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HTSM",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-PARITY",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-PARITY",
+      "conditionName": "Dev, CI and prod configuration differ",
+      "kind": "environment",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "a settings screen runs from the same code in every environment, with differences confined to declared configuration, so behaviour proven in dev or CI holds in production.",
+      "question": "What differs about a settings screen between a developer machine, CI and production, and is that declared?",
+      "proposal": "In a settings screen, keep environment differences in config only, list them, and run CI against production-like settings.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-PRECEDENCE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-PRECEDENCE",
+      "conditionName": "Several config sources disagree",
+      "kind": "data",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "When the same setting is supplied by several sources (defaults, file, environment, flags, UI, per-user), a settings screen applies one documented precedence order and can show the effective value and where it came from.",
+      "question": "If a setting is set in two places, which one does a settings screen use, and can the user see why?",
+      "proposal": "In a settings screen, document precedence, and provide a 'show effective config' view with the source of each value.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-SCOPE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-SCOPE",
+      "conditionName": "Global, project and user scopes",
+      "kind": "data",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "a settings screen makes clear whether each setting applies globally, per project/workspace or per user, and changing one scope does not unexpectedly change another.",
+      "question": "At what scope does each setting in a settings screen apply?",
+      "proposal": "In a settings screen, label scope on each setting and store scopes separately.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HTSM",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CFG-SECRET",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CFG-SECRET",
+      "conditionName": "Secrets in configuration",
+      "kind": "data",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "Secrets used by a settings screen are loaded from a secret store or protected environment at runtime, are never committed, logged or shown in config views, and can be rotated.",
+      "question": "Where do a settings screen's secrets live, and could they end up in source control, logs or screenshots?",
+      "proposal": "In a settings screen, use a secrets manager, redact secrets in config dumps and logs, and scan commits for secrets.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "TWELVE",
+          "ASVS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6813,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-COLL-EMPTY",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-COLL-EMPTY",
+      "conditionName": "Empty collection",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "When a collection in a settings screen has no items, a settings screen says so, says why if known (none exist, filtered out, not loaded, no access), and offers the next action.",
+      "question": "What should a settings screen show when there are zero items?",
+      "proposal": "In a settings screen, render a specific empty state per cause with one call to action; never a blank area or a spinner.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CONC-MULTI-SESSION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CONC-MULTI-SESSION",
+      "conditionName": "Same user in several tabs or devices",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "When the same user has a settings screen open in several tabs, windows or devices, actions in one are reflected or safely rejected in the others, and none acts on stale state.",
+      "question": "What happens when a user changes something in a settings screen in one tab while another tab is open?",
+      "proposal": "In a settings screen, broadcast changes (storage events, server push) or version-check writes, and refresh stale views.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HTSM",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-CONC-STALE-RESPONSE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-CONC-STALE-RESPONSE",
+      "conditionName": "Older response overwrites newer state",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "When a settings screen has several requests in flight for the same view or item, only the latest request's result is applied; slower earlier responses are discarded.",
+      "question": "What happens in a settings screen when a user changes a filter twice quickly and the first response arrives last?",
+      "proposal": "In a settings screen, tag requests with a sequence number or cancel superseded requests (AbortController) and ignore stale results.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-DEP-FIRST-RUN",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-DEP-FIRST-RUN",
+      "conditionName": "Fresh install with nothing configured",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen works on a fresh install with no prior data, cache, configuration or directories, and guides the user to a first useful result.",
+      "question": "What does a brand-new user of a settings screen see on first run with no data?",
+      "proposal": "In a settings screen, create needed directories, use defaults, and show onboarding with a sample or first step.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HTSM",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-L10N-EXPANSION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-L10N-EXPANSION",
+      "conditionName": "Translated text is longer",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen's layout accommodates translated strings up to roughly twice the English length without clipping, overlap or truncating meaning.",
+      "question": "Will a settings screen's labels and buttons still fit when translated into German or Finnish?",
+      "proposal": "In a settings screen, avoid fixed widths, test with pseudo-localization that expands strings, and allow wrapping.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "UNICODE",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-L10N-RTL",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-L10N-RTL",
+      "conditionName": "Right-to-left languages",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "In right-to-left locales a settings screen mirrors layout and directional icons and renders mixed-direction text (numbers, paths, code) correctly.",
+      "question": "Does a settings screen work in Arabic or Hebrew, including mixed RTL and LTR content?",
+      "proposal": "In a settings screen, use logical CSS properties, set dir per locale, and isolate embedded LTR runs.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "UNICODE"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-SENS-CLIENT-RESIDUE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-SENS-CLIENT-RESIDUE",
+      "conditionName": "Sensitive data left on the client",
+      "kind": "data",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen does not leave sensitive data in browser storage, temp files, crash dumps, clipboard history or caches beyond what is required, and clears it on sign-out.",
+      "question": "What sensitive data does a settings screen leave behind on a device after use or sign-out?",
+      "proposal": "In a settings screen, avoid persisting sensitive data client-side, encrypt what must persist, and clear storage and temp files on sign-out.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "ASVS",
+          "OWASP-TOP10"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-SENS-EXPOSURE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-SENS-EXPOSURE",
+      "conditionName": "Sensitive data shown, exported or put in URLs",
+      "kind": "data",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen masks sensitive values in UI and exports by default, never puts secrets or personal data in URLs, and excludes them from caches, screenshots and shared links.",
+      "question": "Where could a settings screen accidentally show or leak sensitive values (screens, exports, URLs, referrers)?",
+      "proposal": "In a settings screen, mask by default with reveal-on-demand, keep sensitive data in request bodies, and set no-store cache headers.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "ASVS",
+          "OWASP-TOP10"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6813,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-SENS-ROTATION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-SENS-ROTATION",
+      "conditionName": "Leaked secret must be rotated",
+      "kind": "state",
+      "surfaces": [
+        "S-CONFIG"
+      ],
+      "mustBeTrue": "Every secret or key used by a settings screen can be rotated without downtime, and a suspected leak has a documented, practised revocation procedure.",
+      "question": "If one of a settings screen's keys or tokens leaked today, how fast could it be replaced?",
+      "proposal": "In a settings screen, support dual active keys during rotation, automate rotation, and keep a revocation runbook.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "ASVS",
+          "WAF"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6813,
+      "evidence": {
+        "surfaceHits": [
+          "S-CONFIG:settings"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-SRCH-FILTER-STATE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-SRCH-FILTER-STATE",
+      "conditionName": "Filter combinations and visibility",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Active filters in a settings screen are always visible and individually removable, combinations that exclude everything are explained, and the filter state persists or resets by a stated rule.",
+      "question": "Can a user of a settings screen always see which filters are applied and why the list is empty?",
+      "proposal": "In a settings screen, show filter chips with remove and clear-all, count matches per option, and persist filters in the URL.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-TIME-RELATIVE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-TIME-RELATIVE",
+      "conditionName": "Relative times go stale",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Relative times shown by a settings screen ('5 minutes ago', 'today') stay correct while a view is left open and across midnight, and the absolute time is available.",
+      "question": "What should a settings screen show when a page saying '2 minutes ago' has been open for an hour, or crosses midnight?",
+      "proposal": "In a settings screen, re-render relative times on a timer, recompute 'today' at midnight, and show the absolute timestamp on hover.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "FALSE-TIME",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-TXT-INJECTION",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-TXT-INJECTION",
+      "conditionName": "Markup or control sequences in text",
+      "kind": "data",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Text a settings screen displays or forwards is treated as data: HTML, script, markdown links, ANSI escape codes and formula prefixes (=, +, -, @ in spreadsheets) are escaped for the destination context and never executed.",
+      "question": "What should a settings screen do when user-provided or external text contains HTML, script tags, terminal escape codes or spreadsheet formulas?",
+      "proposal": "In a settings screen, encode output per context (HTML, attribute, URL, terminal, CSV), strip control characters, and never use raw-HTML rendering for untrusted text.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "OWASP-TOP10",
+          "ASVS",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5813,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-TXT-LONG",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-TXT-LONG",
+      "conditionName": "Very long text with or without spaces",
+      "kind": "data",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen stores and displays text far longer than typical (thousands of characters, or one unbroken word or URL) without breaking layout, storage limits or performance.",
+      "question": "What should a settings screen do with a 5,000-character title or a 300-character string with no spaces?",
+      "proposal": "In a settings screen, set a documented maximum, wrap or ellipsize with the full value available on demand, and use word-break for unbroken strings.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-TXT-TRUNCATE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-TXT-TRUNCATE",
+      "conditionName": "Truncation hides what distinguishes items",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "When a settings screen shortens text for display, items that differ only in the truncated part remain distinguishable (full value on hover or focus, or middle-ellipsis for paths and ids).",
+      "question": "What should a settings screen do when two long labels share the same first 40 characters?",
+      "proposal": "In a settings screen, use middle-ellipsis for paths and ids, expose the full text via tooltip and accessible name, and never truncate mid-grapheme.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-CONSISTENCY",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-CONSISTENCY",
+      "conditionName": "Same fact shown differently in two places",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Wherever a settings screen shows the same fact (a total, a status, a name) in more than one place, the values agree, use the same units and rounding, and update together.",
+      "question": "Does a settings screen show any number or status in more than one place, and can they ever disagree?",
+      "proposal": "In a settings screen, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HICCUPPS",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-DESTRUCTIVE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-DESTRUCTIVE",
+      "conditionName": "Destructive action without confirmation or undo",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Any action in a settings screen that deletes, overwrites or sends something irreversibly requires confirmation naming what will be affected, or offers undo.",
+      "question": "What protects a user of a settings screen from deleting or overwriting the wrong thing?",
+      "proposal": "In a settings screen, offer undo for reversible actions and an explicit, specific confirmation for irreversible ones.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.625,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5813,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-EMPTY",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-EMPTY",
+      "conditionName": "Empty view",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen's empty view explains why there is nothing to show and what the user can do next, distinct from loading and error views.",
+      "question": "What does a settings screen show when there is nothing to display yet?",
+      "proposal": "In a settings screen, design an empty state with a one-line reason and a primary action.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-ERROR",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-ERROR",
+      "conditionName": "Error view",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "When a settings screen fails to load or act, it shows what failed in plain language, how to recover (retry, fix input, contact), and keeps the rest of the screen usable.",
+      "question": "What does a settings screen show when its data fails to load or an action fails?",
+      "proposal": "In a settings screen, show a scoped error with the cause, a retry button and a technical detail toggle; never a raw stack trace.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "ISO25010"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-FEEDBACK",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-FEEDBACK",
+      "conditionName": "Action gives no visible result",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "Every user action in a settings screen produces visible feedback within about 100 ms (pressed state, progress, or result), and success and failure are both reported.",
+      "question": "How does a user of a settings screen know their click or command did something?",
+      "proposal": "In a settings screen, show immediate pressed or pending state, then a success or failure message.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-LOADING",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-LOADING",
+      "conditionName": "Loading state",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "While a settings screen waits for data, it shows a loading indicator in place (not a blank screen or a false 'no data'), and long waits show progress or a way to cancel.",
+      "question": "What does a settings screen show while its data is loading, and after 10 seconds of loading?",
+      "proposal": "In a settings screen, show skeletons or spinners scoped to the loading region, progress for long operations, and a cancel option.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-NAV-STATE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-NAV-STATE",
+      "conditionName": "Back, refresh and deep links",
+      "kind": "interaction",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen's meaningful view state (selected item, filters, tab) survives refresh, works with back/forward, and can be shared as a link where appropriate.",
+      "question": "What happens to a settings screen's view when the user presses back, refreshes, or opens a copied link?",
+      "proposal": "In a settings screen, encode view state in the URL or persisted state and restore it on load.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-OVERFLOW",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-OVERFLOW",
+      "conditionName": "Content overflow, wrapping and small viewports",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen's layout holds when content is much longer, wider or more numerous than designed, at narrow viewports and at 200% zoom: nothing overlaps, clips silently or becomes unreachable.",
+      "question": "What does a settings screen look like with very long labels, many columns, or a 320 px wide window?",
+      "proposal": "In a settings screen, use flexible layouts with wrapping, scroll containers for wide tables, and test with extreme content.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "HENDRICKSON",
+          "WCAG",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-STALE",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-STALE",
+      "conditionName": "Displayed data is out of date",
+      "kind": "state",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen shows when its displayed data was last updated and indicates when it may be stale or a refresh failed, so users never mistake old data for current.",
+      "question": "How does a user of a settings screen know whether what they see is current?",
+      "proposal": "In a settings screen, show 'updated N ago', mark stale data after a threshold, and indicate failed refreshes.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "NIELSEN",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.5292,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "a-settings-screen::C-UI-THEME",
+      "component": "a-settings-screen",
+      "componentName": "a settings screen",
+      "condition": "C-UI-THEME",
+      "conditionName": "Dark mode, high contrast and color meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-UI"
+      ],
+      "mustBeTrue": "a settings screen remains legible in light, dark and high-contrast modes and never relies on color alone to convey status.",
+      "question": "Does a settings screen work in dark mode and high-contrast mode, and is status readable without color?",
+      "proposal": "In a settings screen, use theme tokens, test both themes, and pair color with icons or text.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:9",
+        "registry": [
+          "WCAG",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-UI:screen"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-ALT",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-ALT",
+      "conditionName": "Text alternatives for images and charts",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every image, icon-only button and chart in WCAG 2 has a text alternative; charts also offer the underlying data in an accessible table or summary.",
+      "question": "How does a user who cannot see WCAG 2's charts or icons get the same information?",
+      "proposal": "In WCAG 2, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-CONTRAST",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-CONTRAST",
+      "conditionName": "Contrast and color-only meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Text and meaningful graphics in WCAG 2 meet WCAG contrast ratios (4.5:1 text, 3:1 large text and UI parts) and no information is conveyed by color alone.",
+      "question": "Does WCAG 2 meet contrast requirements, and is every color-coded meaning also given by text or shape?",
+      "proposal": "In WCAG 2, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-ERRORS",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-ERRORS",
+      "conditionName": "Errors identified and described accessibly",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Input errors in WCAG 2 are identified in text, programmatically associated with their fields, and announced, with a suggestion for correction.",
+      "question": "How does an assistive-technology user of WCAG 2 learn that a field is wrong and how to fix it?",
+      "proposal": "In WCAG 2, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-KEYBOARD",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-KEYBOARD",
+      "conditionName": "Keyboard-only operation",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every function of WCAG 2 is operable by keyboard alone in a logical order, with a visible focus indicator and no keyboard traps.",
+      "question": "Can a keyboard-only user reach and operate everything in WCAG 2, and always see where focus is?",
+      "proposal": "In WCAG 2, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-MOTION",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-MOTION",
+      "conditionName": "Motion, flashing and time limits",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "WCAG 2 respects reduced-motion preferences, never flashes more than three times per second, and lets users pause auto-updating content and extend time limits.",
+      "question": "Does WCAG 2 auto-animate, auto-refresh or time out in ways a user cannot control?",
+      "proposal": "In WCAG 2, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-REFLOW",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-REFLOW",
+      "conditionName": "Zoom, text resize and reflow",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "WCAG 2 remains usable at 200% text size and reflows without two-dimensional scrolling at a 320 CSS px width (400% zoom), except for content that requires it such as data tables.",
+      "question": "Does WCAG 2 still work when a user zooms to 400% or enlarges text?",
+      "proposal": "In WCAG 2, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-A11Y-SR",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-A11Y-SR",
+      "conditionName": "Screen reader names, roles and live updates",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every control and region in WCAG 2 exposes an accessible name, role and value, and dynamic changes (loading, errors, new data) are announced to screen readers.",
+      "question": "What does a screen reader user hear when using WCAG 2, including when content updates?",
+      "proposal": "In WCAG 2, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "wcag-2::C-UI-THEME",
+      "component": "wcag-2",
+      "componentName": "WCAG 2",
+      "condition": "C-UI-THEME",
+      "conditionName": "Dark mode, high contrast and color meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "WCAG 2 remains legible in light, dark and high-contrast modes and never relies on color alone to convey status.",
+      "question": "Does WCAG 2 work in dark mode and high-contrast mode, and is status readable without color?",
+      "proposal": "In WCAG 2, use theme tokens, test both themes, and pair color with icons or text.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:10",
+        "registry": [
+          "WCAG",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:wcag"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-ALT",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-ALT",
+      "conditionName": "Text alternatives for images and charts",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every image, icon-only button and chart in 1 AA accessible has a text alternative; charts also offer the underlying data in an accessible table or summary.",
+      "question": "How does a user who cannot see 1 AA accessible's charts or icons get the same information?",
+      "proposal": "In 1 AA accessible, add alt text and aria-labels, and pair each chart with a data table or text summary.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-CONTRAST",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-CONTRAST",
+      "conditionName": "Contrast and color-only meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Text and meaningful graphics in 1 AA accessible meet WCAG contrast ratios (4.5:1 text, 3:1 large text and UI parts) and no information is conveyed by color alone.",
+      "question": "Does 1 AA accessible meet contrast requirements, and is every color-coded meaning also given by text or shape?",
+      "proposal": "In 1 AA accessible, check contrast with tooling for all themes and add labels, icons or patterns alongside color.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-ERRORS",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-ERRORS",
+      "conditionName": "Errors identified and described accessibly",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Input errors in 1 AA accessible are identified in text, programmatically associated with their fields, and announced, with a suggestion for correction.",
+      "question": "How does an assistive-technology user of 1 AA accessible learn that a field is wrong and how to fix it?",
+      "proposal": "In 1 AA accessible, use aria-describedby and aria-invalid on fields, an error summary at the top, and focus management.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-KEYBOARD",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-KEYBOARD",
+      "conditionName": "Keyboard-only operation",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every function of 1 AA accessible is operable by keyboard alone in a logical order, with a visible focus indicator and no keyboard traps.",
+      "question": "Can a keyboard-only user reach and operate everything in 1 AA accessible, and always see where focus is?",
+      "proposal": "In 1 AA accessible, use native interactive elements, manage focus for dialogs and menus, and test the full flow with Tab/Shift-Tab/Enter/Escape.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-MOTION",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-MOTION",
+      "conditionName": "Motion, flashing and time limits",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "1 AA accessible respects reduced-motion preferences, never flashes more than three times per second, and lets users pause auto-updating content and extend time limits.",
+      "question": "Does 1 AA accessible auto-animate, auto-refresh or time out in ways a user cannot control?",
+      "proposal": "In 1 AA accessible, honour prefers-reduced-motion, provide pause for auto-updating regions, and warn before timeouts with an extend option.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-REFLOW",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-REFLOW",
+      "conditionName": "Zoom, text resize and reflow",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "1 AA accessible remains usable at 200% text size and reflows without two-dimensional scrolling at a 320 CSS px width (400% zoom), except for content that requires it such as data tables.",
+      "question": "Does 1 AA accessible still work when a user zooms to 400% or enlarges text?",
+      "proposal": "In 1 AA accessible, use relative units and responsive layouts, and test at 200% and 400% zoom.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-A11Y-SR",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-A11Y-SR",
+      "conditionName": "Screen reader names, roles and live updates",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "Every control and region in 1 AA accessible exposes an accessible name, role and value, and dynamic changes (loading, errors, new data) are announced to screen readers.",
+      "question": "What does a screen reader user hear when using 1 AA accessible, including when content updates?",
+      "proposal": "In 1 AA accessible, use semantic HTML and ARIA only where needed, label controls, and use live regions for status changes.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.4167,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.6292,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "1-aa-accessible::C-UI-THEME",
+      "component": "1-aa-accessible",
+      "componentName": "1 AA accessible",
+      "condition": "C-UI-THEME",
+      "conditionName": "Dark mode, high contrast and color meaning",
+      "kind": "quality",
+      "surfaces": [
+        "S-A11Y"
+      ],
+      "mustBeTrue": "1 AA accessible remains legible in light, dark and high-contrast modes and never relies on color alone to convey status.",
+      "question": "Does 1 AA accessible work in dark mode and high-contrast mode, and is status readable without color?",
+      "proposal": "In 1 AA accessible, use theme tokens, test both themes, and pair color with icons or text.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:11",
+        "registry": [
+          "WCAG",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.2083,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4771,
+      "evidence": {
+        "surfaceHits": [
+          "S-A11Y:accessible"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-COLL-GROUP-SUM",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-COLL-GROUP-SUM",
+      "conditionName": "Group totals and grand total disagree",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "In unit-tested calculation engine, the sum of group subtotals equals the grand total; items that fall in several groups or none are handled by a stated rule and visible.",
+      "question": "Do unit-tested calculation engine's per-group numbers add up to its overall number, and where do items in two or zero groups go?",
+      "proposal": "In unit-tested calculation engine, assign each item to exactly one primary group plus an 'other' group, or label views where items can count in several groups.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-L10N-FORMAT",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-L10N-FORMAT",
+      "conditionName": "Locale-specific dates, numbers and currency",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "unit-tested calculation engine displays dates, times, numbers and currency in the user's locale while storing and exchanging them in a locale-independent canonical form, and parses user input per locale.",
+      "question": "Does unit-tested calculation engine show and accept '1.234,5' and '31/12' correctly for users who write them that way?",
+      "proposal": "In unit-tested calculation engine, format with Intl APIs from canonical values and parse input with locale-aware parsers.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "UNICODE",
+          "RFC3339"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-MONEY-REPRESENTATION",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-MONEY-REPRESENTATION",
+      "conditionName": "Money in floating point",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "unit-tested calculation engine represents money as integer minor units or fixed-point decimals with a currency, and rounds only at defined points using a stated rule.",
+      "question": "How does unit-tested calculation engine store and round money amounts?",
+      "proposal": "In unit-tested calculation engine, store integer minor units plus ISO 4217 currency, use decimal arithmetic, and document rounding (e.g. half-even at invoice line).",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "GOLDBERG",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.75,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.7125,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-MONEY-UNKNOWN-RATE",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-MONEY-UNKNOWN-RATE",
+      "conditionName": "Usage with no known price",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When unit-tested calculation engine meets usage for an item with no known price (new product, new model, unknown SKU), it shows the cost as unknown and flags it instead of treating it as free or guessing silently.",
+      "question": "What should unit-tested calculation engine do with usage of something it has no price for?",
+      "proposal": "In unit-tested calculation engine, mark as 'price unknown', exclude from totals or show totals as partial, and alert so the price table is updated.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HICCUPPS",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 1,
+        "priorFindings": 0
+      },
+      "score": 0.65,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-BOUNDARY",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-BOUNDARY",
+      "conditionName": "Boundary, negative and overflowing values",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "unit-tested calculation engine behaves correctly at and just past every numeric boundary it relies on (0, 1, negative values, maximum sizes, integer overflow, inclusive vs exclusive limits).",
+      "question": "What should unit-tested calculation engine do with a value of -1, 0, exactly the limit, one past the limit, or a value larger than 2^53?",
+      "proposal": "In unit-tested calculation engine, list the boundaries per field, validate ranges, use big integers or decimals where values can exceed safe ranges, and test each edge.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-DISPLAY",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-DISPLAY",
+      "conditionName": "Large, tiny and locale-formatted numbers",
+      "kind": "quality",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "unit-tested calculation engine formats numbers readably across magnitudes (1, 1,234, 1.2M, 0.0004) and in the user's locale conventions without changing their meaning.",
+      "question": "What should unit-tested calculation engine display for 0.00004, 12,345,678 or a value in a locale that uses ',' as the decimal separator?",
+      "proposal": "In unit-tested calculation engine, use a locale-aware number formatter with compact notation for large values and significant-figure rules for small ones.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HENDRICKSON",
+          "HTSM"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.25,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.4875,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-NONNUMERIC",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-NONNUMERIC",
+      "conditionName": "Non-numeric value where a number is expected",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When a number unit-tested calculation engine reads is null, empty, NaN, a string, or uses an unexpected format, unit-tested calculation engine treats it as unknown and reports it, never coercing it silently to 0.",
+      "question": "What should unit-tested calculation engine do when a numeric field arrives as null, '', 'N/A' or '1,234'?",
+      "proposal": "In unit-tested calculation engine, parse strictly, keep an explicit unknown state, and count rejected values.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-PRECISION",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-PRECISION",
+      "conditionName": "Rounding makes parts and totals disagree",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Totals unit-tested calculation engine shows equal the sum of the parts it shows, or the difference is explicitly labelled as rounding; floating-point artefacts such as 0.30000000000000004 never reach the user.",
+      "question": "What should unit-tested calculation engine do when rounded line items do not add up to the rounded total?",
+      "proposal": "In unit-tested calculation engine, aggregate on unrounded (or integer minor-unit) values, round once for display, and allocate rounding remainders or label them.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "GOLDBERG",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-UNITS",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-UNITS",
+      "conditionName": "Implicit or mismatched units",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Every quantity unit-tested calculation engine stores, exchanges or displays carries an explicit unit, and conversions (ms vs s, bytes vs KiB vs KB, tokens vs characters, per-hour vs per-month) are done in one place.",
+      "question": "What should unit-tested calculation engine do when one source reports durations in seconds and another in milliseconds?",
+      "proposal": "In unit-tested calculation engine, name units in field names or types, convert at the boundary into one canonical unit, and show units next to every number.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HTSM",
+          "HICCUPPS"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-UNKNOWN-VS-ZERO",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-UNKNOWN-VS-ZERO",
+      "conditionName": "Unknown conflated with zero",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "unit-tested calculation engine keeps 'unknown', 'not applicable' and 'zero' as different states end to end, and never displays a missing value as 0.",
+      "question": "What should unit-tested calculation engine show when a value could not be determined, as opposed to being truly zero?",
+      "proposal": "In unit-tested calculation engine, model absence explicitly (null or a tagged state), render it as 'unknown' with a reason, and exclude it from sums or flag sums as partial.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HICCUPPS",
+          "HENDRICKSON"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-NUM-ZERO",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-NUM-ZERO",
+      "conditionName": "Zero and empty denominators",
+      "kind": "data",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "When a ratio, average or percentage computed by unit-tested calculation engine has a zero or empty denominator, unit-tested calculation engine shows a defined value such as 'n/a' and never NaN, Infinity or a crash.",
+      "question": "What should unit-tested calculation engine show for an average or percentage when there are zero items?",
+      "proposal": "In unit-tested calculation engine, guard every division, display 'n/a' with an explanation, and exclude it from further aggregation.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HENDRICKSON",
+          "GOLDBERG"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    },
+    {
+      "id": "unit-tested-calculation-engine::C-UI-CONSISTENCY",
+      "component": "unit-tested-calculation-engine",
+      "componentName": "unit-tested calculation engine",
+      "condition": "C-UI-CONSISTENCY",
+      "conditionName": "Same fact shown differently in two places",
+      "kind": "quality",
+      "surfaces": [
+        "S-NUM"
+      ],
+      "mustBeTrue": "Wherever unit-tested calculation engine shows the same fact (a total, a status, a name) in more than one place, the values agree, use the same units and rounding, and update together.",
+      "question": "Does unit-tested calculation engine show any number or status in more than one place, and can they ever disagree?",
+      "proposal": "In unit-tested calculation engine, derive each displayed fact from one selector or query and reuse the same formatter.",
+      "source": {
+        "component": "calc-test-project-description.json:clause:12",
+        "registry": [
+          "HICCUPPS",
+          "NIELSEN"
+        ]
+      },
+      "factors": {
+        "ambiguity": 1,
+        "novelty": 0.5,
+        "blastRadius": 0.5,
+        "regulatory": 0,
+        "priorFindings": 0
+      },
+      "score": 0.55,
+      "evidence": {
+        "surfaceHits": [
+          "S-NUM:unit",
+          "S-NUM:calculation"
+        ],
+        "resolvedHits": [],
+        "hedgeHits": [],
+        "priorFindings": []
+      }
+    }
+  ],
+  "stats": {
+    "components": 13,
+    "conditions": 219,
+    "cells": 133,
+    "cellsByKind": {
+      "framing": 20,
+      "environment": 9,
+      "state": 18,
+      "quality": 36,
+      "interaction": 12,
+      "data": 38
+    }
+  }
+}
