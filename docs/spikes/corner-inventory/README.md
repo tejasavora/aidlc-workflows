@@ -109,3 +109,21 @@ model; recall at every lane; structural recall (covered by any cell, ignoring sc
   lane asks at most `maxQuestions` (5 / 15 / 40); overflow becomes flagged PROPOSE.
 - Note on C1b: with a quantile cut, C1b (<= 20% high) holds by construction for `feature` (15%).
   It is kept as a criterion so the results file states it rather than leaving it implied.
+
+## Addendum A (2026-10-02, registered AFTER the v1 results above were known, BEFORE this experiment ran)
+
+v1 broke C1 (feature recall 0/8). The design's own answer is §6: rows and priorities learned from
+earlier findings. Exploratory test **E1**, registered here before it runs:
+
+- **Library**: every numbered finding in two earlier projects' registers, both dated before the
+  cockpit defects: `~/Desktop/aidlc/sap-build-project/SAP-PLUGIN-DEFECTS.md` (mtime 2026-09-18) and
+  `amazon/internal/vl-experiment/SMOKE-FINDINGS.md` (mtime 2026-08-14). A blind judge, who is not
+  shown the cockpit defects, maps each finding to 0-2 registry conditions. Everything else (registry,
+  config v1, inputs, judges' coverage verdicts) is unchanged.
+- **E1 holds** if v1 feature recall on the cockpit rises from 0/8 to >= 3/8 with the library.
+  Also reported: C2 on the new high set (new cells labelled by the same FP judge), and the effect on
+  C4/C5 for calc-test and tinyurl.
+- This is a test of the mechanism (does a corner library move the right cells?), not of the
+  library's generality: both registers come from the same person's AI-DLC work, so they share a
+  domain with the cockpit. That is the situation §6 describes (an org's own history), not a
+  cross-org transfer.
