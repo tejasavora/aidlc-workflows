@@ -127,3 +127,30 @@ earlier findings. Exploratory test **E1**, registered here before it runs:
   library's generality: both registers come from the same person's AI-DLC work, so they share a
   domain with the cockpit. That is the situation §6 describes (an org's own history), not a
   cross-org transfer.
+
+## Results (written after the evaluation; the sections above are unchanged)
+
+Full write-up: `aidlc-platform/docs/design/closing-the-corners/spike-1-results.md`. Metrics:
+`results/metrics.md` (v1, pre-registered) and `results-e1/metrics.md` (E1).
+
+| # | Verdict | Number |
+|---|---|---|
+| C1 | BROKEN | 0/8 recalled (random flagger of the same size: 3.84/8; any covering cell, ignoring score: 7/8) |
+| C1b | HELD (by construction) | 15.0% of cells high |
+| C2 | BROKEN | 58.7% of high cells irrelevant |
+| C3 | HELD (by the question cap) | 15 vs 134 / 79 real content questions |
+| C4 | BROKEN | 1 lost informative question per run (demoted to PROPOSE) |
+| C5 | BROKEN | 10/62 divergent questions routed to ASK |
+| C6 | HELD | t401/t402 34/34 pass through the heavy-slot gate; v1 outputs regenerate byte-identically at HEAD (cockpit, tinyurl) |
+| E1 | HELD | feature recall 0/8 -> 5/8 with a corner library from two earlier registers; irrelevant 58.7% -> 26.5% |
+
+How to reproduce:
+
+```
+bun core/tools/aidlc-corners.ts validate
+bun core/tools/aidlc-corners.ts inventory docs/spikes/corner-inventory/inputs/cockpit-intent.md --name cockpit --out /tmp/c.json
+bun core/tools/aidlc-corners.ts plan      docs/spikes/corner-inventory/inputs/cockpit-intent.md --name cockpit --lane feature
+bun core/tools/aidlc-corners.ts asks      <intent-dir>
+bun docs/spikes/corner-inventory/eval.ts               # v1 metrics
+bun docs/spikes/corner-inventory/eval.ts --variant e1  # E1 metrics (inventory built with --library judges/library-e1.json)
+```

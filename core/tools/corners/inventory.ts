@@ -91,7 +91,6 @@ export function buildInventory(docs: InputDoc[], opts: BuildOptions): Inventory 
   const library = opts.library ?? [];
   const components: Component[] = [intentComponent(docs), ...extractor.extract(docs)];
   const intentRegulated = intentIsRegulated(components[0].text, REGULATED_TERMS);
-  const surfacesById = new Map(registry.surfaces.map((s) => [s.id, s]));
   const conditions = [...registry.conditions].sort((a, b) => a.id.localeCompare(b.id));
 
   const cells: Cell[] = [];

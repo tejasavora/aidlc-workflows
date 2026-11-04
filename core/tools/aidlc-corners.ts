@@ -104,4 +104,5 @@ function usage(): number {
   return 2;
 }
 
-if (import.meta.main) process.exit(main(process.argv.slice(2)));
+// exitCode, not exit(): exit() can cut off a large piped stdout before it flushes
+if (import.meta.main) process.exitCode = main(process.argv.slice(2));

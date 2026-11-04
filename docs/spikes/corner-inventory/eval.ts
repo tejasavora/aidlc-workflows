@@ -201,7 +201,6 @@ for (const run of ["calc-test", "tinyurl"]) {
     const divergent = routed.filter((x) => x.value === "divergent");
     pooled.divergent += divergent.length;
     pooled.divergentAsk += divergent.filter((x) => x.route === "ASK").length;
-    const askConds = new Set(plan.questions.map((q) => q.condition));
     const touched = new Set(routed.flatMap((x) => x.conds));
     const added = plan.questions.filter((q) => !touched.has(q.condition));
     const avoidedDefault = routed.filter((x) => x.value === "default" && x.route !== "ASK").length;
