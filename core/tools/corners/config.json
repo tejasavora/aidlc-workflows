@@ -1,0 +1,28 @@
+{
+  "version": "corners-config/1",
+  "_note": "Frozen with the pre-registration (docs/spikes/corner-inventory/README.md). Weights sum to 1. Factor definitions are in core/tools/corners/score.ts.",
+  "weights": {
+    "ambiguity": 0.35,
+    "novelty": 0.15,
+    "blastRadius": 0.25,
+    "regulatory": 0.1,
+    "priorFindings": 0.15
+  },
+  "factors": {
+    "ambiguity": { "addressed": 0.15, "hedged": 0.6, "silent": 1.0 },
+    "novelty": { "default": 0.5, "known": 0.2, "unknown": 0.8 },
+    "exposureSaturation": 4,
+    "priorFindingsSaturation": 2
+  },
+  "lanes": {
+    "express": { "highQuantile": 0.05, "proposeQuantile": 0.2, "minHighScore": 0.55, "maxQuestions": 5 },
+    "feature": { "highQuantile": 0.15, "proposeQuantile": 0.45, "minHighScore": 0.5, "maxQuestions": 15 },
+    "enterprise": { "highQuantile": 0.3, "proposeQuantile": 1.0, "minHighScore": 0.45, "maxQuestions": 40 }
+  },
+  "ceremonyModel": {
+    "_note": "Human asks that are not content questions, under the guess-first model this spike assumes. Reported, not a criterion.",
+    "express": { "perRun": 2, "perPhase": 0, "perStage": 0 },
+    "feature": { "perRun": 1, "perPhase": 2, "perStage": 0 },
+    "enterprise": { "perRun": 1, "perPhase": 1, "perStage": 1 }
+  }
+}
