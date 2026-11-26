@@ -1,0 +1,19 @@
+{
+  "name": "flex-practices",
+  "version": "0.1.0",
+  "description": "Keeps project.md Mandated and Forbidden rules free of duplicates, with stable rule ids, supersede and remove through a typed-line approval, a rule history outside memory, MEMORY_EDIT audit notes, and a practices lint.",
+  "author": { "name": "AWS AIDLC" },
+  "dependencies": ["core"],
+  "aidlc": {
+    "contributes": {
+      "overlays": "contributions/",
+      "tools": "tools/"
+    },
+    "commands": {
+      "flex-practices": {
+        "script": "tools/flex-practices.ts",
+        "description": "List rule ids, dedupe, supersede or remove a project rule, and lint practices memory"
+      }
+    }
+  }
+}
